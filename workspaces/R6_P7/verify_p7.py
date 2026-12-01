@@ -8,7 +8,7 @@ import json
 import subprocess
 import sys
 import zipfile
-from collections import defaultdict
+from collections import Counter, defaultdict
 from dataclasses import dataclass
 from datetime import datetime
 from decimal import Decimal, ROUND_HALF_UP
@@ -74,6 +74,12 @@ def reconcile(raw):
         if seen != expected.keys():
             raise ValueError(f"{filename}: missing {expected.keys() - seen}")
         print(f"PASS {filename}: {len(seen)} distinct groups")
+
+    lodging_count, lodging_net = category[("INT", "LODGING-HOTELS,MOTELS,RESORTS-NOT CLASSIFIED")]
+    if (lodging_count, lodging_net, percent(lodging_net, country[("INT",)][1])) != (
+        146, Decimal("68404.67"), Decimal("27.36")
+    ):
+        raise ValueError("The international lodging benchmark differs from the right-hand analysis")
 
     april = monthly[("All", "2018-04")][1]
     june = monthly[("All", "2018-06")][1]
@@ -202,7 +208,23 @@ def reconcile_seminar(raw, workbook):
         raise ValueError("Category bridge does not explain the full company decline")
     ranked = sorted(bridge, key=lambda k: -bridge[k]["AprilMinusJuneUSD"])
     if [k[0] for k in ranked[:3]] != ["AIRLINES", "HOTELS/MOTELS/INNS/RESORT", "EATING PLACES, RESTAURANTS"]:
-        raise ValueError("The categories shown in the two comparison charts do not match the three largest declines")
+        raise ValueError("The categories shown in the April–June comparison table do not match the three largest declines")
+    if (bridge[("AIRLINES",)]["ShareOfNetDeclinePct"], decline) != (Decimal("68.83"), Decimal("146680.31")):
+        raise ValueError("The airline contribution to the company decline differs from the analysis")
+    airline = flow[("2018-06", "AIRLINES")]
+    if (airline["ChargePostings"], airline["ChargesUSD"], airline["CreditPostings"],
+        airline["CreditsUSD"], airline["NetUSD"]) != (
+        40, Decimal("9526.13"), 2, Decimal("-13067.12"), Decimal("-3540.99")
+    ):
+        raise ValueError("The June airline charges and credits differ from the analysis")
+    count_order = sorted(states, key=lambda state: -states[state].count)
+    value_order = sorted(states, key=lambda state: -states[state].net)
+    if count_order[4] != ("TX",) or value_order[1] != ("TX",):
+        raise ValueError("Texas posting and net-spend ranks differ from the analysis")
+    if (percent(states[("IL",)].count, us.count), percent(states[("IL",)].net, us.net)) != (
+        Decimal("51.84"), Decimal("38.24")
+    ):
+        raise ValueError("The Illinois shares differ from the analysis")
     if workbook:
         check_m2(workbook, country, months)
 
@@ -212,34 +234,64 @@ def check_report():
         if hashlib.sha256(archive.read("DataModel")).hexdigest() != MODEL_SHA:
             raise ValueError("Embedded model differs from the fixed M1 model")
         layout = json.loads(archive.read("Report/Layout").decode("utf-16-le"))
-    pages = [page for page in layout["sections"] if "Problem 7" in page["displayName"]]
     with zipfile.ZipFile(ROOT / "Assignment_3" / "Group Project Assignment 3 - POWER BI FILE.pbix") as starter:
-        starter_pages = json.loads(starter.read("Report/Layout").decode("utf-16-le"))["sections"]
-    if layout["sections"][:6] != starter_pages[:6]:
-        raise ValueError("A page outside M6's scope has changed")
-    if [p["displayName"] for p in pages] != [
-        "Problem 7 Your own dashboard", "Problem 7 Country detail",
-        "Problem 7 State and city", "Problem 7 Spending drivers",
-    ]:
-        raise ValueError("Expected all four P7 pages in viewing order")
-    detail_filters = json.loads(pages[1]["filters"])
-    country_filters = [f for f in detail_filters if f["expression"].get("Column", {}).get("Property") == "COUNTRY"]
-    if len(country_filters) != 1 or "filter" in country_filters[0]:
-        raise ValueError("Country drill-through must accept either country without a saved value")
-    if not any(pod.get("boundSection") == pages[1]["name"] and country_filters[0]["name"] in pod.get("parameters", "")
-               for pod in layout.get("pods", [])):
-        raise ValueError("Missing COUNTRY drill-through binding")
-    word_counts = []
-    for page in pages:
-        text = []
-        for container in page["visualContainers"]:
-            visual = json.loads(container["config"])["singleVisual"]
-            if visual["visualType"] == "textbox":
-                text.append(extract_textbox_text(visual))
-        word_counts.append(count_english_words(" ".join(text)))
-    if not all(word_counts) or sum(word_counts) > 600:
-        raise ValueError(f"P7 textbox word counts are {word_counts}")
-    print(f"PASS M1 model and P7 text: {word_counts}, {sum(word_counts)} words in total")
+        official = json.loads(starter.read("Report/Layout").decode("utf-16-le"))["sections"]
+    pages = layout["sections"]
+    if len(pages) != 7 or pages[:6] != official[:6]:
+        raise ValueError("Expected the six official P1–P6 pages and exactly one P7 page")
+    page, template = pages[-1], official[6]
+    for key in ("name", "displayName", "ordinal", "width", "height", "displayOption", "filters"):
+        if page[key] != template[key]:
+            raise ValueError(f"Official primary P7 page differs at {key}")
+    if json.loads(layout["config"])["activeSectionIndex"] != 6:
+        raise ValueError("The file must open on the single P7 dashboard")
+    if any(p.get("boundSection") not in {s["name"] for s in pages} for p in layout.get("pods", [])):
+        raise ValueError("A drill-through binding still targets a removed page")
+
+    original = template["visualContainers"][0]
+    original_cfg = json.loads(original["config"])
+    boxes = [(box, json.loads(box["config"])) for box in page["visualContainers"]]
+    right = [(box, cfg) for box, cfg in boxes if cfg["name"] == original_cfg["name"]]
+    if len(right) != 1:
+        raise ValueError("The original right-hand analysis textbox is missing or duplicated")
+    right_box, right_cfg = right[0]
+    # Compare the complete native textbox, including margins, position, style and tab order,
+    # after accounting for its one intended change, the English paragraphs.
+    right_text = extract_textbox_text(right_cfg["singleVisual"])
+    paragraphs = original_cfg["singleVisual"]["objects"]["general"][0]["properties"]["paragraphs"]
+    right_cfg["singleVisual"]["objects"]["general"][0]["properties"]["paragraphs"] = paragraphs
+    if right_cfg != original_cfg or {k:v for k,v in right_box.items() if k != "config"} != {
+        k:v for k,v in original.items() if k != "config"
+    }:
+        raise ValueError("The official right-hand textbox shell or formatting differs")
+
+    left = [(box, cfg["singleVisual"]) for box, cfg in boxes if box is not right_box]
+    if Counter(vis["visualType"] for _, vis in left) != {"tableEx": 5, "clusteredBarChart": 2, "lineChart": 1, "textbox": 1}:
+        raise ValueError("Expected the header and eight native data visuals on the left")
+    us_only = 0
+    words = count_english_words(right_text)
+    for i, (box, vis) in enumerate(left):
+        x, y, w, h = (box[k] for k in ("x", "y", "width", "height"))
+        if min(x, y) < 0 or min(w, h) <= 0 or x+w > right_box["x"] or y+h > page["height"]:
+            raise ValueError("A left-hand visual exceeds the official analysis boundary or page")
+        for other, _ in left[:i]:
+            if (x < other["x"] + other["width"] and other["x"] < x+w and
+                y < other["y"] + other["height"] and other["y"] < y+h):
+                raise ValueError("Two left-hand visuals overlap")
+        for item in json.loads(box.get("filters") or "[]"):
+            if item["expression"].get("Column", {}).get("Property") == "COUNTRY":
+                values = item["filter"]["Where"][0]["Condition"]["In"]["Values"]
+                if values != [[{"Literal": {"Value": "'USA'"}}]]:
+                    raise ValueError("An unexpected saved country restriction exists")
+                us_only += 1
+        if vis["visualType"] == "textbox":
+            words += count_english_words(extract_textbox_text(vis))
+    if us_only != 3 or any(label not in right_text for label in ("Country mix", "US review coverage", "Fiscal year-end")):
+        raise ValueError("Check the geographic scope or the three English analysis paragraphs")
+    if words > 600:
+        raise ValueError(f"The P7 textboxes contain {words} words")
+    print("PASS official one-page layout, native right textbox, 8 data visuals, USA geography and fixed M1 model")
+    print(f"PASS English textbox words: {count_english_words(right_text)} on the right, {words} across P7")
 
 
 if __name__ == "__main__":
