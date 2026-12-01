@@ -2,6 +2,8 @@
 
 版本：2026-12-01 R3。面向首次使用 MS Power BI 的组员；本手册是执行与交接说明，不保证固定工时或成绩。八位成员按 [AGENTS.md](AGENTS.md) 使用 `role/M1`–`role/M8` 固定分支与独立目录，AI 仅协助对应成员。设备预设为 **`1 macOS + 7 Windows`**（`Member 2` 为 **macOS**，其余 `Member 1, 3–8` 为 **Windows**）；若小组实际设备分布不同，由组长按“不改字段名与度量值口径”的原则调配人员。统一以 [02 Power BI 技术蓝图](02_最终版PowerBI架构蓝图与技术规范.md) 的页面命名、字段汇总规则及度量值 `M01`–`M11` 为准；当前角色编号尚未绑定真实同学姓名，D5 待确认。
 
+当前输入以[M1 基线与桌面证据](https://github.com/ccbin0910-rgb/BUSI2111-AIS_CW_3/blob/94081a527e810a0236cf5873dcca6a48bc20de00/workspaces/R1_Baseline/Model_Baseline_Freeze.md)（`role/M1@94081a5`）为准。M1 的 D1–D3 已有数据和部分桌面证据。使用税前 AMOUNT、精确类别 AIRLINES 及实际国家值 USA/INT。下方操作用于复现、签收及补测。M1 的状态为 PARTIAL，M2、M6、M8 仍需分别交回证据。以下核数使用 PBIX 内嵌缓存。重新计算视觉时保留原作者 Excel 来源设置，避免触发指向原机路径的外部数据刷新。
+
 ## 0. 一页交接清单
 
 | 角色 | OS 环境 | 收到什么 | 做什么 / 交什么 | 如何验收 | 独立复核人 | 卡住找谁 |
@@ -48,9 +50,9 @@
   1. 复制原件至本地非同步目录，重命名为 `v0_Baseline_Inspected.pbix`，用 Power BI Desktop 打开（勿直接改动 `Assignment_3/` 原件）。
   2. **核实 `D1`**：在 `Model view` 与 `Table view` 记录 `TRANSACTIONS` 精确总行数、11 个字段的实际 Data Type 与 Format，并在 Fields 窗格逐一点击已有度量值 `ScatterAverageAmount`、`ScatterNumberTransactions`、`Scattersumamount`，复制其真实 DAX 表达式及检查是否还存在未在布局使用的隐藏度量值/计算列。
   3. **核实 `D2`**：在临时测试页新建两张 Card 对比 `SUM(TRANSACTIONS[AMOUNT])` 与 `SUMX(TRANSACTIONS, TRANSACTIONS[AMOUNT] + TRANSACTIONS[TAX])`，确认哪一个精确等于指南 p.4 示例 **`6,876,303.63`**；核实 `COUNTROWS(TRANSACTIONS) = 49008` 与 `DISTINCTCOUNT(TRANSACTIONS[EMPID]) = 464`（核对完即删除该临时测试页，保持原 8 页结构干净）。
-  4. **核实 `D3`**：检查 `CATEGORY` 列去重值中航空类别的准确拼写（如 `"Airlines"` vs `"AIRLINES"`），检查 `COUNTRY` 列去重取值（`'US'` vs `'USA'` vs `'INT'`）；切换至 `Page 7 (Problem 7 (if needed))`，截屏记录右侧 `Filters on this page` 中预置的 `TRANSACTIONS.COUNTRY IN ('USA')` 实际返回行数（0 行还是美国行）。
+  4. **核验 D3。** 从 M1 固定提交读取 `AIRLINES`、`USA` 和 `INT` 的实际取值。P7 备用页的 USA 条件在 Desktop 的 Drill-through 区。基线记录保留，M6 在自己的副本实测直接打开和从不同来源钻取的结果。
   5. **锁定基线汇总属性**：在 `Table view` / `Column tools` 选中 `EMPID`、`TRANSACTION NUMBER (T#)`、`ZIP`，统一将 `Summarization` 设为 **`Don't summarize`**（金额 `AMOUNT`、`TAX` 保持两位小数格式），保存为 `v0_Baseline_Inspected.pbix`。
-  6. **导出摘要给 `Member 2`（macOS）**：在临时或专用导出视图通过视觉对象右上角 `... -> Export data` 导出文件夹 `Baseline_Summary_Exports/`（至少含：① 全量总笔数/总金额/总税额/去重员工数；② 按 `CATEGORY` 汇总的笔数、`SUM(AMOUNT)`、`SUM(TAX)`；③ 按 `COUNTRY` 汇总的笔数与金额；④ `CATEGORY` 含航空且 `AMOUNT < 0` 的明细表；⑤ `2017-07-01` 至 `2018-06-30` 按 `EMPID` 汇总金额且降序表；⑥ 全表最小/最大 `DATE` 与空值/异常值扫描），并撰写 `Model_Baseline_Freeze.md`。
+  6. **导出摘要给 `Member 2`（macOS）**：在临时或专用导出视图通过视觉对象右上角 `... -> Export data` 导出文件夹 `Baseline_Summary_Exports/`（至少含：① 全量总笔数/总金额/总税额/去重员工数；② 按 `CATEGORY` 汇总的笔数、`SUM(AMOUNT)`、`SUM(TAX)`；③ 按 `COUNTRY` 汇总的笔数与金额；④ `CATEGORY = "AIRLINES"` 且 `AMOUNT < 0` 的明细表；⑤ `2017-07-01` 至 `2018-06-30` 按 `EMPID` 汇总金额且降序表；⑥ 全表最小/最大 `DATE` 与空值/异常值扫描），并撰写 `Model_Baseline_Freeze.md`。
 - **独立复核人（Independent Cross-Reviewer）**：`Member 2`（核对导出摘要表完整性与 `D2` 试算数字）、`Member 8`（复核 `v0_Baseline_Inspected.pbix` 能干净打开且未删原始数据行）。
 - **验收检查**：`D1`–`D3` 均有清晰截图与原文/DAX 摘录；`Baseline_Summary_Exports/` 覆盖 P1–P5 独立复算所需全部维度；`v0` 保留原始 8 个画布页、无地图、ID 列均设为 `Don't summarize`。
 
@@ -99,7 +101,7 @@ AI Prompt：
 - **输入清单**：`v0_Baseline_Inspected.pbix`、`KPI_Calculation_Spec.md`、`Reconciliation_Workbook.xlsx`、[02 技术蓝图](02_最终版PowerBI架构蓝图与技术规范.md) §2/§7（`M01`–`M04`）。
 - **具体操作与交付物**：
   1. 复制 `v0_Baseline_Inspected.pbix` 为 `v1_P1_P3.pbix`（在个人本地目录操作）。
-  2. 按照 `02` 第七节与 `KPI_Calculation_Spec.md` 新建显式度量值：`M01 Total Transactions`、`M02 Total Amount Spent`（按 `D2` 确认口径；若 P1 为含税而 P3 为税前，另建 `M02b_AmountOnly = SUM(TRANSACTIONS[AMOUNT])`）、`M03 Average Amount per Transaction`、`M04 Total Cardholders`。金额统一设为两位小数（`$#,##0.00` 或 `#,##0.00`），整数设为 `#,##0`。
+  2. 按照 `02` 第七节与 `KPI_Calculation_Spec.md` 新建显式度量值：`M01 Total Transactions`、`M02 Total Amount Spent`（税前 `SUM(TRANSACTIONS[AMOUNT])`，对齐 M1 固定基线）、`M03 Average Amount per Transaction`、`M04 Total Cardholders`。金额统一设为两位小数（`$#,##0.00` 或 `#,##0.00`），整数设为 `#,##0`。
   3. **构建 `Page 0 (Problem 1)`**：添加 4 张 `Card` 视觉对象分别绑定 `M01`–`M04`，调整字号与标题清晰度，确认精确显示 **`49008`**（或 `49,008`）、**`6,876,303.63`**、**`140.31`**、**`464`**（参见指南 p.4 示例）。
   4. **构建 `Page 1 (Problem 2)`**：添加 `Table` 视觉对象，拖入 `TRANSACTIONS[CATEGORY]` 与 `M02`，点击列头按 `M02` **从高到低（降序）**排序，核对 Total 行等于 P1 总支出。
   5. **构建 `Page 2 (Problem 3)`**：添加 `Table` 视觉对象，拖入 `TRANSACTIONS[CATEGORY]`、`M01 Total Transactions`、`TOTAL EXPENSES ($AMOUNT)`（使用 `SUM(AMOUNT)` 口径）及税前笔均额（税前总额除以已核准的交易笔数），按 `M01 Total Transactions` **从高到低（降序）**排序。
@@ -127,7 +129,7 @@ AI Prompt：
   2. **构建 `Page 3 (Problem 4)`**：
      - 新建 `M05 Airline Return Transactions`（按 `D3` 实测确认的航空 `CATEGORY` 拼写及 `TRANSACTIONS[AMOUNT] < 0`）。
      - **左表（员工汇总）**：放入 `TRANSACTIONS[EMPID]`（确认 `Don't summarize`）与 `M05`，在 `Filters on this visual` 设置 `Airline Return Transactions is greater than or equal to 3`，按 `M05` 降序排列。核对结果必须恰好为 `348 (20)`、`362 (6)`、`198 (3)`（指南 p.5）。
-     - **右表（明细下钻）**：放入 `TRANSACTION NUMBER (T#)`（确认 `Don't summarize`）、`MERCHANT`、`DATE`、`AMOUNT`。**关键防错**：在右表的 `Filters on this visual` 同样加入 `CATEGORY = "<Airlines实测拼写>"` 与 `AMOUNT < 0`，否则点击左表员工时会把该员工的普通航空消费或非航空交易也带入右表！
+     - **右表（明细下钻）**：放入 `TRANSACTION NUMBER (T#)`（确认 `Don't summarize`）、`MERCHANT`、`DATE`、`AMOUNT`。**关键防错**：在右表的 `Filters on this visual` 同样加入 `CATEGORY = "AIRLINES"` 与 `AMOUNT < 0`，否则点击左表员工时会把该员工的普通航空消费或非航空交易也带入右表！
      - **检查交互模式**：选中左表 → `Format -> Edit interactions`，确保对右表的图标是 **Filter（漏斗）** 而非 Highlight（高亮柱），避免出现未选中行灰显而非精准下钻。点击 `EMPID = 198` 实测右表仅显示 `9124 (-181.79)`、`33878 (-2,005.21)`、`33879 (-1,930.21)`。
   3. **构建 `Page 4 (Problem 5)`**：
      - 新建 `M06 FY17_18 Total Spent`（显式 `DATESBETWEEN(TRANSACTIONS[DATE], DATE(2017,7,1), DATE(2018,6,30))`）与官方点名自建的 **`M07 OVERSPENT`**（按 `EMPID` 聚合后与 `50000` 比较，遵循 `02` §7.2 `HASONEVALUE` 或 `SUMX` 规范）。
@@ -177,7 +179,7 @@ AI Prompt：
 - **输入清单**：`v0_Baseline_Inspected.pbix`、`Model_Baseline_Freeze.md`、`P6_P7_Narratives_Draft.md`（来自 `Member 2`）、[02 技术蓝图](02_最终版PowerBI架构蓝图与技术规范.md) §7/§9（`E1`–`E4`、`M08`–`M11`）。
 - **具体操作与交付物**：
   1. 复制 `v0_Baseline_Inspected.pbix` 为 `v1_P7.pbix`。
-  2. **第一优先级——审计并处置 `D3` 陷阱**：切换到 `Page 7 (Problem 7 (if needed))`，检查右侧 `Filters on this page` 中预置的 **`TRANSACTIONS.COUNTRY IN ('USA')`**。结合 `Member 1` 查明的 `COUNTRY` 真实取值（`'US'` vs `'USA'` vs `'INT'`），做出明确处置：
+  2. **检查 D3 的钻取范围。** 在 `Problem 7 (if needed)` 的 Drill-through 区核对 `COUNTRY` 与保留所有筛选器设置，分别直接打开和从不同国家钻入。记录图表笔数及分母，对照 M1 的 USA 47,791、INT 1,217。
      - 若分析全公司或对比美国与国际交易，**移除仅保留 `USA` 的页面筛选器**，对照 `COUNTRY` 导出验证两类均纳入；
      - 若仅分析美国交易，在确认实际编码后保留对应筛选，并在标题和分析文字标注范围。每张图记录筛选前后笔数。备用页按需使用，清理空白占位。
   3. **选择有证据支持的业务问题**（紧扣 `Grading Rubrics` `Data analysis 25` 需 **至少 2 条有价值发现** 与 `Creative and Critical Thinking 25` 需易下钻/美观/创新）：
@@ -244,7 +246,7 @@ AI Prompt：
 | `U05` | Problem 4 航空退货下钻 | 检查左表人数与笔数；依次点击 `348`、`362`、`198` 观察右表联动 | 左表仅 `348 (20)`、`362 (6)`、`198 (3)`；点击 `198` 时右表精准 Filter 出 `9124 / 33878 / 33879` 3 笔（非灰显 Highlight） |
 | `U06` | Problem 5 财年与 `OVERSPENT` | 审查 `M06`/`M07` DAX 公式、`Page 4` 视觉筛选、排序及 Total 行 | 严格限定 `2017-07-01..2018-06-30` 与 `$50,000` 阈值；超标员工与金额同 `Member 2` 零偏差；按 `OVERSPENT` 降序 |
 | `U07` | Problem 6 散点图与筛选 | 检查 `Page 5 (Problem 6 Analysis)` 散点图属性、筛选器与文本框 | 保留 `ScatterNumberTransactions >= 100`；点位数值与 P3 对应类别吻合；分析含 `>=2` 条洞察且无遮挡 |
-| `U08` | Problem 7 `COUNTRY` 筛选与交互 | 在全部已使用的 P7 页面逐一核对页面筛选及切片器/下钻交互 | `COUNTRY IN ('USA')` 陷阱已明确清除或标明范围；所有切片器、交叉筛选与 Tooltip 响应正常无报错或空白 |
+| `U08` | Problem 7 `COUNTRY` 筛选与交互 | 在 P7 实际使用的页面检查页面与钻取区筛选。分别从页签进入、从来源页钻入，核对国家范围及笔数 | `COUNTRY IN ('USA')` 陷阱已明确清除或标明范围；所有切片器、交叉筛选与 Tooltip 响应正常无报错或空白 |
 | `U09` | 禁用地图全局扫描 | 逐页检查报表中所有页面的全部视觉对象类型 | 零 `Map` / `Filled Map` / `Azure Map` 控件（100% 符合指南 p.3 与 Week 8 教程 p.5） |
 | `U10` | 文本词数与数字真实性 | 分别汇集 P6、P7 各自所有页面的解释文字，用 Word 或脚本按题计词并核对图表数字 | 两段各自严格 **`<= 600 words`**；文中每项金额/百分比/笔数均可在当前刷新图表直接找到，无“占位废话”残留 |
 | `U11` | **跨机 Windows 打开复测** | 在**另一台 Windows 电脑**本地非同步盘打开最终 `GroupNo_dataanalytics.pbix`，切换全部页面与切片器 | 无断链、无缺失字体/控件警示、无需额外本地文件链接、所有页面加载完整 |

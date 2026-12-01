@@ -26,7 +26,7 @@
 
 ## 当前进度
 
-GitHub 已有 `main`、`role/M1`–`role/M8` 及两条 Agent 辅助分支。各角色以交接方给出的固定提交为准。当前共享材料尚无组员交付或回执可供签收。目前文档是 `DOCS_ONLY` 规划；D1–D3 的 Power BI Desktop 实测、D4 提交要求核对及 D5 真实组员认领仍待完成。
+GitHub 已有 `main`、八条成员分支和两条辅助分支。[M1 基线与桌面证据](https://github.com/ccbin0910-rgb/BUSI2111-AIS_CW_3/blob/94081a527e810a0236cf5873dcca6a48bc20de00/workspaces/R1_Baseline/Model_Baseline_Freeze.md)（`role/M1@94081a5`，`PARTIAL`）已交付数据导出与桌面查询。M2 的正式对账、M6 的 P7 钻取实测、M8 的跨机签收及 D4、D5 仍待完成。
 
 ## 文件导航
 
@@ -46,4 +46,4 @@ GitHub 已有 `main`、`role/M1`–`role/M8` 及两条 Agent 辅助分支。各�
 | [scripts/](scripts/README.md) | CW3 自动化静态核验脚本（链接、SHA-256、SQL 日志、`.pbix` 禁地图与 `<=600` 词）与 [GitHub Actions](.github/workflows/cw3-checks.yml) |
 | [Assignment_3/](Assignment_3/) | Moodle 原始指南、评分标准和起始 `.pbix` |
 
-原件还包括 `Week_07/`、`Week_08/`、`Lab/`，来源与 SHA-256 见 [source_manifest.json](source_manifest.json)。起始 `.pbix` 的二进制 DataModel 尚未用 Power BI Desktop 验证，不能用静态文档替代运行验收。
+原件还包括 `Week_07/`、`Week_08/`、`Lab/`，来源与 SHA-256 见 [source_manifest.json](source_manifest.json)。基线金额和枚举已有 M1 查询与导出证据，最终报表按 03 的用例验收。

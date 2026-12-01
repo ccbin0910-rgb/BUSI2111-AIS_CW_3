@@ -1,23 +1,23 @@
 # NASDAX P-Card｜Power BI 架构蓝图与技术规范（工作版）
 
-版本：2026-12-01 R2。保留“最终版”命名以便对齐 CW2 交付文档结构，不代表已通过 Windows Power BI Desktop 实测验收。本规范以 [指南原文](<Assignment_3/Group Project Assignment 3 - MS POWER BI.pdf>)、[评分标准](<Assignment_3/Grading Rubrics Assignment 3 - MS POWER BI.pdf>)、[起始 .pbix](<Assignment_3/Group Project Assignment 3 - POWER BI FILE.pbix>) 与 `Week_08` / `Lab/Session 3` 为依据，是组内推荐实现方案而非唯一官方模板；所有尚未在 Windows Power BI Desktop 打开 `DataModel` 验证的内部属性一律标注为 `待核实`。
+版本：2026-12-01 R3。保留“最终版”命名以便对齐 CW2 交付文档结构，不代表已通过 Windows Power BI Desktop 实测验收。本规范以 [指南原文](<Assignment_3/Group Project Assignment 3 - MS POWER BI.pdf>)、[评分标准](<Assignment_3/Grading Rubrics Assignment 3 - MS POWER BI.pdf>)、[起始 .pbix](<Assignment_3/Group Project Assignment 3 - POWER BI FILE.pbix>) 与 `Week_08` / `Lab/Session 3` 为依据，是组内推荐实现方案而非唯一官方模板；所有尚未在 Windows Power BI Desktop 打开 `DataModel` 验证的内部属性一律标注为 `待核实`。
 
 ## 一、依据、假设与提交门槛
 
 官方指南明确要求基于提供的起始 `.pbix`（`Group Project Assignment 3 - POWER BI FILE.pbix`，指南正文称为 `GroupNo_dataanalytics_template.pbix`）完成 7 个分析问题，并于 `2026-12-11 15:00` 前向 Moodle 提交命名为 `GroupNo_dataanalytics.pbix` 的单个 Power BI 文件（占总成绩 10%，见指南 p.1, p.3–6；`Lab/Session 3` Slide 16）。官方明确规定**无需提取或清洗数据**（p.1；`Lab/Session 3` Slide 8）、**无需或不应创建地图**（p.3；`Week_08/week8_powerBI_productsales.pdf` p.5），且 Problem 6 与 Problem 7 的文字解释**各自不得超过 600 词**（p.5–6）。
 
 对 `Assignment_3/Group Project Assignment 3 - POWER BI FILE.pbix`（1,509,383 字节）的直接 ZIP/UTF-16LE 解析已确认以下事实：
-- ZIP 含 10 个条目，**不含 `DataMashup`（无 Power Query M 脚本）也不含明文 `DataModelSchema`**；`Metadata` 显示 `CreatedFromRelease: 2024.09`。
+- ZIP 没有独立 `DataMashup` 条目。M1 在模型分区中读取了 Excel 来源、提升表头和类型转换三个 Power Query 步骤。分析使用文件内的缓存。
 - `DiagramLayout` 仅包含 1 张表节点：`TRANSACTIONS`。
 - `Report/Layout` 已定义 **8 个画布页面（`1280×720`）**：Page 0–4（`Problem 1`–`Problem 5`，当前均为空白）、Page 5（`Problem 6 Analysis`，含既有 `scatterChart` 与文本框）、Page 6（`Problem 7 Your own dashboard`，含占位文本框）、Page 7（`Problem 7 (if needed)`，含占位文本框及一条预置页面筛选器 `TRANSACTIONS.COUNTRY IN ('USA')`）。
-- `DataModel`（1,503,098 字节）为 XPress9 压缩的二进制 ABF 文件，在无 Windows Power BI Desktop / `pbixray` 环境下无法直接读取列数据类型、精确行数与既有序量公式。
+- [M1 基线与桌面证据](https://github.com/ccbin0910-rgb/BUSI2111-AIS_CW_3/blob/94081a527e810a0236cf5873dcca6a48bc20de00/workspaces/R1_Baseline/Model_Baseline_Freeze.md)读取了压缩模型，提供逐行导出、元数据和桌面查询截图。模型含一个业务表及两张系统日期表。
 
 **本方案设计假设与待核实门槛**：
 - **核心模型选择**：保持起始 `.pbix` 的**单表 `TRANSACTIONS` 模型**作为基线，不强行拆分为多张 3NF 表（Power BI 分析模型优先星型或宽表汇总，且官方已明确无需清洗/重构数据源）。如 Problem 7 需要按财年/月度切片，优先在 DAX 或自带日期层次上验证；仅在确实必要时才考虑新增轻量断开/辅助日期表 `DimDate_FY`（`设计假设`，见第二节与第五节）。
 - **核心待核实清单（`D1`–`D5`，与 `00` 保持一致）**：
-  - `D1`：二进制 `DataModel` 中 `ScatterAverageAmount`、`ScatterNumberTransactions`、`Scattersumamount` 的准确 DAX 公式、各列数据类型/格式及全表精确行数。
-  - `D2`：Problem 1/2/5 的“Total ($) amount spent”与“Total $ amount spent”究竟使用 `SUM(AMOUNT)` 还是 `SUM(AMOUNT + TAX)`（以能否精确复现指南 p.4 示例 `6,876,303.63` 为准）。
-  - `D3`：`CATEGORY` 中航空类别的确切拼写（如 `"Airlines"` vs `"AIRLINES"`）及 `COUNTRY` 列去重取值（`'US'` vs `'USA'` vs `'INT'`），以及 Page 7 预置筛选器 `COUNTRY IN ('USA')` 的处置决定。
+  - `D1`：M1 核实 49,008 行、11 列、交易号唯一和三个 Scatter 度量。仍待列属性截图及 TAX 格式保存、重开确认。
+  - `D2`：税前 `SUM(AMOUNT) = 6,876,303.63`，含税为 `6,906,588.47`。使用税前基准，须取得 M2 独立回执。
+  - `D3`：航空精确值 `AIRLINES`。源数据含 `USA` 47,791 笔、`INT` 1,217 笔。P7 备用页的 USA 条件在桌面钻取区显示，M6 待实测进入路径。
   - `D4`：正式组号 `GroupNo` 及 Moodle 是否仅提交单个 `.pbix`（指南仅写 `GroupNo_dataanalytics`，仓库 `handoff_logs/schema.sql` 保留了 `v_ai_coversheet_ledger` 以防课程要求 AI 声明表）。
   - `D5`：8 人中 `1 macOS (Member 2) + 7 Windows` 的真实成员认领与跨机截图/表格交接流程确认。
 
@@ -88,7 +88,7 @@ erDiagram
 | 指南 p.3 Table 1 #11 | `AMOUNT`（Transaction amount before tax） | `TRANSACTIONS[AMOUNT]` | 核心金额字段；正数为消费，负数为退货/退款（Problem 4） |
 | 指南 p.4 Problem 1 | 4 项全量 KPI，Cards 展示 | Page 0：`M01`–`M04` 绑定 4 张 Card | 与示例 `49008 / 6,876,303.63 / 140.31 / 464` 对齐（`D2`） |
 | 指南 p.4 Problem 2 | 每类别总支出 Table，高→低排序 | Page 1：Table（`CATEGORY`, `M02`）按 `M02` 降序 | 明确要求按总支出降序 |
-| 指南 p.4 Problem 3 | 每类别笔数、总 `$AMOUNT`、笔均，按笔数高→低 | Page 2：Table（`CATEGORY`, `M01`, `M02_AmountOnly`, `M03`）按 `M01` 降序 | 原文写 `$AMOUNT`；若 `M02` 本身为 `SUM(AMOUNT)` 则完全统一 |
+| 指南 p.4 Problem 3 | 每类别笔数、总 `$AMOUNT`、笔均，按笔数高→低 | Page 2：Table（`CATEGORY`, `M01`, `M02`, `M03`）按 `M01` 降序 | 原文写 `$AMOUNT`；`M02` 已按税前 `SUM(AMOUNT)` 与 M1 基线对齐 |
 | 指南 p.5 Problem 4 | 航空退货 `>=3` 次员工表 + 交易明细下钻表 | Page 3：左表（`EMPID`, `M05`）+ 右表（`T#`, `MERCHANT`, `DATE`, `AMOUNT`） | 利用 Power BI 原生交叉筛选实现点击员工联动明细 |
 | 指南 p.5 Problem 5；Lab Slide 13 | FY17-18 超 `$50,000` 员工、总支出、自建 `OVERSPENT` 度量值、降序 | Page 4：Table（`EMPID`, `M06`, `M07`）筛选 `M07 > 0` 按 `M07` 降序 | 明确要求新建简单 DAX 度量值 `OVERSPENT` |
 | 指南 p.5–6 Problem 6 | 散点图（`>=100` 笔）+ `>=2` 条洞察（`<=600` 词） | Page 5：保留预置 `scatterChart` + 右侧 `textbox` | 最高分档 Rubric 要求两条可落地的决策洞察 |
@@ -99,27 +99,27 @@ erDiagram
 **全局格式化与汇总约定**：
 1. 依据 `Week_08/week8_powerBI_productsales.pdf`（pp.4, 9），Power BI 会把所有数字类型字段默认设置为 `SUM (∑)`。因此凡属于**识别码或地理编码**的列（`EMPID`、`TRANSACTION NUMBER (T#)`、`ZIP`），必须在 `Column tools -> Summarization` 中统一设为 **`Don't summarize`**。
 2. 金额类字段及度量值（`AMOUNT`、`TAX`、`Total Amount Spent`、`Average Amount`、`OVERSPENT`）统一显示为两位小数（`$#,##0.00` 或 `#,##0.00`，对齐指南 p.4–5 示例样式 `6,876,303.63`、`-2,005.21`）；交易笔数与人数采用整数格式（`#,##0` 或 `0`）。
-3. 依据指南 p.1 与 `Lab/Session 3` Slide 8，**不在 Power Query 中过滤行、合并外部网页表或删除负值**（起始 `.pbix` 亦无 `DataMashup`）；所有字段名称保持原样，避免破坏已有 `Scatter*` 度量值引用。
+3. 依据指南 p.1 与 `Lab/Session 3` Slide 8，**不在 Power Query 中过滤行、合并外部网页表或删除负值**；所有字段名称保持原样，避免破坏已有 `Scatter*` 度量值引用。
 
-### `TRANSACTIONS` 表 11 字段数据字典（起始 `DataModel` 内部类型待 `D1` 桌面端确认）
+### `TRANSACTIONS` 表 11 个字段及起始模型属性
 
-| # | Field Name（官方 Table 1） | 官方业务含义（指南 p.3） | 预期数据类型与格式 | 默认汇总设置 | 主要用途（Problems） | 当前核实状态 |
+| # | Field Name（官方 Table 1） | 官方业务含义（指南 p.3） | 模型类型与显示约定 | 默认汇总设置 | 主要用途（Problems） | 当前核实状态 |
 |---|---|---|---|---|---|---|
-| 1 | `CITY` | Merchant's city | Text | `Don't summarize` | P7 区域集中度探索（非地图） | 列名引自 Table 1；`DataModel` 属性 `待核实 (D1)` |
-| 2 | `CATEGORY` | Merchant's category | Text | `Don't summarize` | P2, P3, P4 (`Airlines`), P6 散点分组, P7 | 航空字面大小写 `待核实 (D3)` |
-| 3 | `COUNTRY` | Merchant's country (`US` / `INT`) | Text | `Don't summarize` | 区分境内/境外交易；Page 7 筛选器 | 去重取值 `'US'` vs `'USA'` `待核实 (D3)` |
-| 4 | `DATE` | Bank posting date (may lag occurrence by days) | Date (`Short Date`) | `Don't summarize` | P4 明细, P5 `2017-07-01..2018-06-30`, P7 趋势 | 最小/最大日期边界 `待核实 (D1)` |
-| 5 | `EMPID` | Unique employee ID | Whole Number 或 Text | **`Don't summarize`** | P1 持卡人计数, P4, P5, P7 持卡人行为 | 原类型若为数字须手动关闭求和（`D1`） |
-| 6 | `MERCHANT` | Merchant name charging the card | Text | `Don't summarize` | P4 右侧明细表, P7 商户集中度与议价 | `DataModel` 属性 `待核实 (D1)` |
+| 1 | `CITY` | Merchant's city | Text | `Don't summarize` | P7 区域集中度探索（非地图） | M1 已读取模型元数据 |
+| 2 | `CATEGORY` | Merchant's category | Text | `Don't summarize` | P2, P3, P4 (`AIRLINES`), P6 散点分组, P7 | 精确匹配 `AIRLINES` |
+| 3 | `COUNTRY` | Merchant's country (`US` / `INT`) | Text | `Don't summarize` | 区分境内/境外交易；Page 7 筛选器 | 模型取值 `USA`、`INT` |
+| 4 | `DATE` | Bank posting date (may lag occurrence by days) | DateTime（显示为日期） | `Don't summarize` | P4 明细, P5 `2017-07-01..2018-06-30`, P7 趋势 | 2017-03-01 至 2018-11-30 |
+| 5 | `EMPID` | Unique employee ID | Text | **`Don't summarize`** | P1 持卡人计数, P4, P5, P7 持卡人行为 | 模型为文本，已设不汇总 |
+| 6 | `MERCHANT` | Merchant name charging the card | Text | `Don't summarize` | P4 右侧明细表, P7 商户集中度与议价 | M1 已读取模型元数据 |
 | 7 | `STATE` | Merchant's state | Text | `Don't summarize` | P7 非地图州别对比 | 含国际特殊编码（指南 p.3） |
-| 8 | `TRANSACTION NUMBER (T#)` | Unique transaction identifier | Whole Number 或 Text | **`Don't summarize`** | P4 右侧明细表, 笔数去重核验 | 列名与唯一性 `待核实 (D1)` |
-| 9 | `TAX` | Taxes charged (sales/entertainment tax) | Decimal / Fixed Decimal (`#,##0.00`) | `Sum`（仅作度量值原料） | `D2` 口径校验, P7 税费占比/免税异常 | 是否计入 P1 总额 `待核实 (D2)` |
-| 10 | `ZIP` | Merchant's city zip code | Text 或 Whole Number | **`Don't summarize`** | 辅助商户地理文本 | 若为数字严禁求和（`D1`） |
-| 11 | `AMOUNT` | Transaction amount before tax (negative = return) | Decimal / Fixed Decimal (`#,##0.00`) | `Sum`（建议改用显式度量值） | P1–P7 全部金额与退货（`< 0`）计算 | 含负值；与 `TAX` 关系 `待核实 (D2)` |
+| 8 | `TRANSACTION NUMBER (T#)` | Unique transaction identifier | Text | **`Don't summarize`** | P4 右侧明细表, 笔数去重核验 | 49,008 个唯一且非空的交易号 |
+| 9 | `TAX` | Taxes charged (sales/entertainment tax) | Double（显示两位小数） | `Sum`（仅作度量值原料） | `D2` 口径校验, P7 税费占比/免税异常 | 税额单列，显示格式仍待保存、重开 |
+| 10 | `ZIP` | Merchant's city zip code | Text | **`Don't summarize`** | 辅助商户地理文本 | 保留文本与前导零 |
+| 11 | `AMOUNT` | Transaction amount before tax (negative = return) | Double（显示两位小数） | `Sum`（建议改用显式度量值） | P1–P7 全部金额与退货（`< 0`）计算 | 含 898 笔负值，P1 使用税前金额 |
 
 > [!CAUTION]
 > **三个必须在动工前排除的建模与配置陷阱**：  
-> 1. **Page 7 预置页面筛选器陷阱（`D3`）**：起始 `.pbix` 的第 7 页（`Problem 7 (if needed)`）含隐藏状态之外的页面筛选器 `TRANSACTIONS.COUNTRY IN ('USA')`，而指南 p.3 声称分类为 `US` 与 `INT`。若直接使用第 7 页而不检查右侧 `Filters on this page`，所有图表可能静默归零或丢失国际交易！  
+> 1. **P7 备用页的国家范围（D3）。** 固定布局记录 `COUNTRY IN ('USA')`。M1 在 Desktop 的钻取区看到该条件且保留所有筛选器已开启。M6 分别核查直接打开与实际钻取，并记录是否排除了 1,217 笔 INT 交易。
 > 2. **数值 ID 自动求和陷阱**：拖入 `EMPID` 或 `TRANSACTION NUMBER (T#)` 到 Table 视觉对象时，必须第一时间检查字段下拉菜单确认为 `Don't summarize`，否则会算出荒谬的员工号之和（`Week_08/week8_powerBI_productsales.pdf` p.4, 9）。  
 > 3. **财年边界混淆陷阱**：数据跨越 `2017-03-01` 至 `2018-11-30`，而 Problem 5 仅统计 `2017-07-01` 至 `2018-06-30`；禁止用全年或全数据集代替 2017-2018 财年。
 
@@ -166,38 +166,36 @@ Power BI 作业使用真实全量数据集（无自编小样本），因此“�
 
 | 检查项 | 官方基准或独立验算逻辑 | 当前状态 |
 |---|---|---|
-| Problem 1 四张 Card | 必须精确匹配 `49008`、`6,876,303.63`、`140.31`、`464`；同时借此反推 `6,876,303.63` 属于 `AMOUNT` 还是 `AMOUNT+TAX` | `待核实（D1/D2，需 Member 1 桌面端运行）` |
+| Problem 1 四张 Card | `49,008`、`6,876,303.63`、`140.31`、`464`。税前对应示例，含税为 `6,906,588.47`。 | M1 桌面查询与源行复算一致，待 M2、M8 签收 |
 | Problem 2 & 3 类别汇总 | P2 按 D2 核实的支出口径与 P1 对账，按总额降序。P3 按 `CATEGORY` 独立核对税前 `SUM(AMOUNT)`、交易笔数和税前笔均额，按笔数降序。全量类别笔数合计 `49,008`，仅在税口径相同时才将 P3 金额与 P1 对齐 | `待核实（由 Member 2 用导出 CSV 独立重算校验）` |
 | Problem 4 航空退货下钻 | 左表仅显示 `348 (20)`、`362 (6)`、`198 (3)` 共 3 人；点击 `198` 时右表精确显示上述 3 笔（合计 `-4,117.21`） | 官方样本已知；待 Windows 桌面端点击联动实测 |
-| Problem 5 FY17-18 `OVERSPENT` | 仅取 `2017-07-01 <= DATE <= 2018-06-30`；按 `EMPID` 聚合总额 `> 50,000`；`OVERSPENT = FY总额 - 50,000`；按 `OVERSPENT` 降序 | 具体超标员工名单与金额 `待核实（需 Member 1/2 对账）` |
-| Problem 6 散点图筛选 | 仅含 `ScatterNumberTransactions >= 100` 的类别；X/Y 坐标与 Problem 3 对应类别笔数与均额一致 | 预置视觉已在 `Report/Layout`；内部公式 `待核实 (D1)` |
+| Problem 5 FY17-18 `OVERSPENT` | 仅取 `2017-07-01 <= DATE <= 2018-06-30`；按 `EMPID` 聚合总额 `> 50,000`；`OVERSPENT = FY总额 - 50,000`；按 `OVERSPENT` 降序 | M1 的 05b 导出与本报告复算均为 10 人，待 M2 签收 |
+| Problem 6 散点图筛选 | 仅含 `ScatterNumberTransactions >= 100` 的类别；X/Y 坐标与 Problem 3 对应类别笔数与均额一致 | M1 提供内置公式，源行期望 70 个类别。M5 待核验图上点位 |
 | Problem 7 词数与口径 | 自主仪表板指标与全表/`COUNTRY` 口径自洽（如保留 `'USA'`/`'US'` 筛选必须在文字明确界定范围）；P7 全部页面的解释文字合计 `<= 600` | 待 `Member 6` 与 `Member 2` 产出后由 `Member 8` 核查 |
 
 ## 七、DAX 度量值与计算规范（M01–M11）
 
-### 7.1 起始 `.pbix` 已内置度量值（实测于 `Report/Layout`，公式待 `D1` 核实）
+### 7.1 M1 桌面查询确认的内置度量值
 
-- `ScatterAverageAmount`（用于 Page 5 散点图 Y 轴）— 内部 DAX 公式 `待核实（需 Windows Power BI Desktop 打开确认）`
-- `ScatterNumberTransactions`（用于 Page 5 散点图 X 轴及 `>= 100` 视觉筛选器）— 内部 DAX 公式 `待核实`
-- `Scattersumamount`（用于 Page 5 散点图数据点颜色渐变 `#fae99f`→`#be4a47`）— 内部 DAX 公式 `待核实`
+- `ScatterAverageAmount = AVERAGE(TRANSACTIONS[AMOUNT])`，对应散点图纵轴。
+- `ScatterNumberTransactions = COUNT(TRANSACTIONS[TRANSACTION NUMBER (T#)])`，对应横轴及至少 100 笔的门槛。
+- `Scattersumamount = SUM(TRANSACTIONS[AMOUNT])`，用类别税前总额着色。
 
 ### 7.2 核心业务度量值（Problems 1–5 必备）
 
-> 建议新建一个空白度量值展示表 `_Measures`（`Enter Data` 创建空表并隐藏占位列，仅作 `设计假设` 便于管理），或在 `TRANSACTIONS` 表下建立明确命名且统一格式的度量值。若 `D2` 确认总支出仅含 `AMOUNT`，所有 `[Total Amount Spent]` 直接引用 `TRANSACTIONS[AMOUNT]`；若 `D2` 确认含税，则将 `M02` 改为 `SUMX(TRANSACTIONS, TRANSACTIONS[AMOUNT] + TRANSACTIONS[TAX])`，P3 另用税前 `M02b_AmountOnly = SUM(TRANSACTIONS[AMOUNT])`，其笔均额用 `DIVIDE([M02b_AmountOnly], [Total Transactions])`。M1 先核实交易号唯一、金额空值及分母，M2 按同一范围逐类别复算。
+> 可在 `TRANSACTIONS` 或组内选用的 `_Measures` 中保存显式度量。当前基线下 P1、P2、P3、P5 用税前 `SUM(AMOUNT)`。P3 笔均用税前总额除以对应交易笔数。M2 按同一范围独立复算。
 
 #### M01 `Total Transactions`
 ```dax
 Total Transactions =
 COUNTROWS ( TRANSACTIONS )
 ```
-*(说明：若 `D1` 验证 `TRANSACTION NUMBER (T#)` 存在重复拆分行而非 1 行 = 1 笔交易，再评估是否改用 `DISTINCTCOUNT(TRANSACTIONS[TRANSACTION NUMBER (T#)])`；基线假设 1 行 = 1 笔，应等于 `49,008`。)*
+*(M1 源行导出有 49,008 个唯一且非空的 T#，在本基线上 `COUNTROWS` 与交易号计数一致。)*
 
-#### M02 `Total Amount Spent`（待 `D2` 确认税前/含税）
+#### M02 `Total Amount Spent`（税前）
 ```dax
 Total Amount Spent =
 SUM ( TRANSACTIONS[AMOUNT] )
--- 若 D2 实测 6,876,303.63 为含税总额，则替换为：
--- SUMX ( TRANSACTIONS, TRANSACTIONS[AMOUNT] + TRANSACTIONS[TAX] )
 ```
 
 #### M03 `Average Amount per Transaction`
@@ -218,11 +216,11 @@ DISTINCTCOUNT ( TRANSACTIONS[EMPID] )
 Airline Return Transactions =
 CALCULATE (
     [Total Transactions],
-    TRANSACTIONS[CATEGORY] = "Airlines", -- D3 待核实准确大小写
+    TRANSACTIONS[CATEGORY] = "AIRLINES", -- 精确匹配 M1 导出的类别
     TRANSACTIONS[AMOUNT] < 0
 )
 ```
-*(说明：Problem 4 左表放入 `EMPID` 与 `Airline Return Transactions`，并在左表的 Visual-level filter 设置 `Airline Return Transactions >= 3`。右表放入 `TRANSACTION NUMBER (T#)`、`MERCHANT`、`DATE`、`AMOUNT`，并在右表的 Visual-level filter 设置 `CATEGORY = "Airlines"` 且 `AMOUNT < 0`，确保点击左表某个 `EMPID` 时右表只列出该员工符合条件的航空退货明细，而非混入其普通航空消费。)*
+*(说明：Problem 4 左表放入 `EMPID` 与 `Airline Return Transactions`，并在左表的 Visual-level filter 设置 `Airline Return Transactions >= 3`。右表放入 `TRANSACTION NUMBER (T#)`、`MERCHANT`、`DATE`、`AMOUNT`，并在右表的 Visual-level filter 设置 `CATEGORY = "AIRLINES"` 且 `AMOUNT < 0`，确保点击左表某个 `EMPID` 时右表只列出该员工符合条件的航空退货明细，而非混入其普通航空消费。)*
 
 #### M06 `FY17_18 Total Spent`（用于 Problem 5）
 ```dax
@@ -278,7 +276,7 @@ Return Rate % =
 DIVIDE ( [Return Transaction Count], [Total Transactions] )
 ```
 
-#### M11 `International Spend Share %`（依赖 `D3` 核实 `'INT'` 取值）
+#### M11 `International Spend Share %`（M1 已核实 `'INT'` 取值）
 ```dax
 International Spend Share % =
 DIVIDE (
@@ -300,7 +298,7 @@ DIVIDE (
    - **页面/视觉筛选器显式审查**：
      - Page 5（Problem 6）必须保留 `ScatterNumberTransactions >= 100` 且未意外加其他时间/国家过滤。
      - Page 7（Problem 7）必须显式处理 `TRANSACTIONS.COUNTRY IN ('USA')` 筛选器（`D3`），绝不允许“未察觉有页面筛选器就在图上按全公司口径解读”。
-     - Page 3（Problem 4）必须核查左表点击员工后，右表是 **Filter** 模式而非 Highlight 灰显模式，且右表同样过滤为航空退货（`CATEGORY = Airlines` & `AMOUNT < 0`）。
+     - Page 3（Problem 4）必须核查左表点击员工后，右表是 **Filter** 模式而非 Highlight 灰显模式，且右表同样过滤为航空退货（`CATEGORY = AIRLINES` & `AMOUNT < 0`）。
      - Page 4（Problem 5）必须核查 FY17-18 边界为闭区间 `2017-07-01..2018-06-30`，且 `OVERSPENT` 计算先按员工按财年汇总再减 `50,000`。
 3. **输出与跨环境复核控制（`Member 7`–`8` 负责）**：
    - **独立数值复算**：Problem 1–5 全部数字需与 `Member 2` 的 Excel/Python 对账表零差异（或解释清楚四舍五入尾差）。
