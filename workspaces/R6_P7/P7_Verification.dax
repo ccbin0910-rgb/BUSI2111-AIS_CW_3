@@ -1,0 +1,63 @@
+// Export: Country_scope.csv
+EVALUATE
+VAR AmountAll = CALCULATE([Scattersumamount], REMOVEFILTERS(TRANSACTIONS[COUNTRY]))
+VAR ByCountry =
+    SUMMARIZECOLUMNS(
+        TRANSACTIONS[COUNTRY],
+        "N", [ScatterNumberTransactions],
+        "Net", [Scattersumamount],
+        "Avg", [ScatterAverageAmount]
+    )
+RETURN
+    UNION(
+        SELECTCOLUMNS(ByCountry, "Country", TRANSACTIONS[COUNTRY],
+            "Transactions", [N], "NetUSD", ROUND([Net], 2),
+            "AverageUSD", ROUND([Avg], 2), "SpendSharePct", ROUND(100 * DIVIDE([Net], AmountAll), 2)),
+        ROW("Country", "All", "Transactions", [ScatterNumberTransactions],
+            "NetUSD", ROUND(AmountAll,2), "AverageUSD", ROUND([ScatterAverageAmount],2), "SpendSharePct", 100)
+    )
+ORDER BY [Country]
+
+// Export: FY_monthly.csv
+EVALUATE
+VAR Period = DATESBETWEEN(TRANSACTIONS[DATE], DATE(2017,7,1), DATE(2018,6,30))
+VAR ByCountry =
+    SUMMARIZECOLUMNS(
+        TRANSACTIONS[COUNTRY],
+        'LocalDateTable_e03ca898-628b-4ae4-a338-1def64fff02c'[Year],
+        'LocalDateTable_e03ca898-628b-4ae4-a338-1def64fff02c'[MonthNo],
+        Period, "N", [ScatterNumberTransactions], "Net", [Scattersumamount], "Avg", [ScatterAverageAmount]
+    )
+VAR Company =
+    SUMMARIZECOLUMNS(
+        'LocalDateTable_e03ca898-628b-4ae4-a338-1def64fff02c'[Year],
+        'LocalDateTable_e03ca898-628b-4ae4-a338-1def64fff02c'[MonthNo],
+        Period, "N", [ScatterNumberTransactions], "Net", [Scattersumamount], "Avg", [ScatterAverageAmount]
+    )
+RETURN
+    UNION(
+        SELECTCOLUMNS(ByCountry, "Country", TRANSACTIONS[COUNTRY],
+            "PostingMonth", FORMAT(DATE([Year],[MonthNo],1),"yyyy-MM"), "Transactions", [N],
+            "NetUSD", ROUND([Net],2), "AverageUSD", ROUND([Avg],2)),
+        SELECTCOLUMNS(Company, "Country", "All",
+            "PostingMonth", FORMAT(DATE([Year],[MonthNo],1),"yyyy-MM"), "Transactions", [N],
+            "NetUSD", ROUND([Net],2), "AverageUSD", ROUND([Avg],2))
+    )
+ORDER BY [Country], [PostingMonth]
+
+// Export: Category_detail.csv
+EVALUATE
+VAR ByCountry =
+    SUMMARIZECOLUMNS(TRANSACTIONS[COUNTRY], TRANSACTIONS[CATEGORY],
+        "N", [ScatterNumberTransactions], "Net", [Scattersumamount], "Avg", [ScatterAverageAmount])
+VAR Company =
+    SUMMARIZECOLUMNS(TRANSACTIONS[CATEGORY],
+        "N", [ScatterNumberTransactions], "Net", [Scattersumamount], "Avg", [ScatterAverageAmount])
+RETURN
+    UNION(
+        SELECTCOLUMNS(ByCountry, "Country", TRANSACTIONS[COUNTRY], "Category", TRANSACTIONS[CATEGORY],
+            "Transactions", [N], "NetUSD", ROUND([Net],2), "AverageUSD", ROUND([Avg],2)),
+        SELECTCOLUMNS(Company, "Country", "All", "Category", TRANSACTIONS[CATEGORY],
+            "Transactions", [N], "NetUSD", ROUND([Net],2), "AverageUSD", ROUND([Avg],2))
+    )
+ORDER BY [Country], [NetUSD] DESC, [Category]
