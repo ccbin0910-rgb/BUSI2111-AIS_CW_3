@@ -61,3 +61,77 @@ RETURN
             "Transactions", [N], "NetUSD", ROUND([Net],2), "AverageUSD", ROUND([Avg],2))
     )
 ORDER BY [Country], [NetUSD] DESC, [Category]
+
+// Export: US_States.csv
+EVALUATE
+VAR Domestic = TREATAS({"USA"}, TRANSACTIONS[COUNTRY])
+VAR BaseCount = CALCULATE([ScatterNumberTransactions], Domestic)
+VAR BaseNet = CALCULATE([Scattersumamount], Domestic)
+VAR States = SUMMARIZECOLUMNS(TRANSACTIONS[STATE], Domestic,
+    "N", [ScatterNumberTransactions], "Net", [Scattersumamount])
+RETURN
+    SELECTCOLUMNS(States, "State", TRANSACTIONS[STATE], "Transactions", [N],
+        "NetUSD", ROUND([Net],2), "USPostingsPct", ROUND(100 * DIVIDE([N],BaseCount),2),
+        "USNetPct", ROUND(100 * DIVIDE([Net],BaseNet),2))
+ORDER BY [Transactions] DESC, [State]
+
+// Export: US_Cities.csv
+EVALUATE
+VAR Domestic = TREATAS({"USA"}, TRANSACTIONS[COUNTRY])
+VAR BaseCount = CALCULATE([ScatterNumberTransactions], Domestic)
+VAR BaseNet = CALCULATE([Scattersumamount], Domestic)
+VAR Cities = SUMMARIZECOLUMNS(TRANSACTIONS[STATE], TRANSACTIONS[CITY], Domestic,
+    "N", [ScatterNumberTransactions], "Net", [Scattersumamount])
+RETURN
+    SELECTCOLUMNS(Cities, "State", TRANSACTIONS[STATE], "City", TRANSACTIONS[CITY],
+        "Transactions", [N], "NetUSD", ROUND([Net],2),
+        "USPostingsPct", ROUND(100 * DIVIDE([N],BaseCount),2),
+        "USNetPct", ROUND(100 * DIVIDE([Net],BaseNet),2))
+ORDER BY [Transactions] DESC, [State], [City]
+
+// Export: Posting_Drivers.csv
+EVALUATE
+VAR Months = FILTER(ALL(TRANSACTIONS[DATE]), YEAR(TRANSACTIONS[DATE]) = 2018
+    && MONTH(TRANSACTIONS[DATE]) IN {4,6})
+VAR Activity =
+    SUMMARIZECOLUMNS(TRANSACTIONS[CATEGORY],
+        'LocalDateTable_e03ca898-628b-4ae4-a338-1def64fff02c'[MonthNo], Months,
+        "N", [ScatterNumberTransactions], "Net", [Scattersumamount],
+        "PositiveN", CALCULATE([ScatterNumberTransactions], TRANSACTIONS[AMOUNT] > 0),
+        "PositiveNet", CALCULATE([Scattersumamount], TRANSACTIONS[AMOUNT] > 0),
+        "NegativeN", CALCULATE([ScatterNumberTransactions], TRANSACTIONS[AMOUNT] < 0),
+        "NegativeNet", CALCULATE([Scattersumamount], TRANSACTIONS[AMOUNT] < 0),
+        "ZeroN", CALCULATE([ScatterNumberTransactions], TRANSACTIONS[AMOUNT] = 0))
+RETURN
+    SELECTCOLUMNS(Activity, "PostingMonth", FORMAT(DATE(2018,[MonthNo],1),"yyyy-MM"),
+        "Category", TRANSACTIONS[CATEGORY], "Transactions", [N], "NetUSD", ROUND([Net],2),
+        "ChargePostings", COALESCE([PositiveN],0), "ChargesUSD", ROUND(COALESCE([PositiveNet],0),2),
+        "CreditPostings", COALESCE([NegativeN],0), "CreditsUSD", ROUND(COALESCE([NegativeNet],0),2),
+        "ZeroPostings", COALESCE([ZeroN],0))
+ORDER BY [PostingMonth], [Category]
+
+// Export: Category_Bridge.csv
+EVALUATE
+VAR April = DATESBETWEEN(TRANSACTIONS[DATE], DATE(2018,4,1), DATE(2018,4,30))
+VAR June = DATESBETWEEN(TRANSACTIONS[DATE], DATE(2018,6,1), DATE(2018,6,30))
+VAR Decline = CALCULATE([Scattersumamount], April) - CALCULATE([Scattersumamount], June)
+VAR ByCategory = SUMMARIZECOLUMNS(TRANSACTIONS[CATEGORY],
+    "Apr", CALCULATE([Scattersumamount], April),
+    "Jun", CALCULATE([Scattersumamount], June))
+RETURN
+    SELECTCOLUMNS(ByCategory, "Category", TRANSACTIONS[CATEGORY],
+        "AprilNetUSD", ROUND(COALESCE([Apr],0),2), "JuneNetUSD", ROUND(COALESCE([Jun],0),2),
+        "AprilMinusJuneUSD", ROUND([Apr] - [Jun],2),
+        "ShareOfNetDeclinePct", ROUND(100 * DIVIDE([Apr] - [Jun],Decline),2))
+ORDER BY [AprilMinusJuneUSD] DESC, [Category]
+
+// Export: June_Airline_Credits.csv
+EVALUATE
+VAR CreditRows = FILTER(TRANSACTIONS, TRANSACTIONS[CATEGORY] = "AIRLINES"
+    && TRANSACTIONS[DATE] >= DATE(2018,6,1) && TRANSACTIONS[DATE] < DATE(2018,7,1)
+    && TRANSACTIONS[AMOUNT] < 0)
+RETURN
+    SELECTCOLUMNS(CreditRows, "PostingDate", FORMAT(TRANSACTIONS[DATE],"yyyy-MM-dd"),
+        "TransactionID", TRANSACTIONS[TRANSACTION NUMBER (T#)], "Merchant", TRANSACTIONS[MERCHANT],
+        "CreditsUSD", ROUND(TRANSACTIONS[AMOUNT],2))
+ORDER BY [PostingDate], [TransactionID]
