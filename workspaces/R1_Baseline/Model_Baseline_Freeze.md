@@ -1,6 +1,6 @@
 # M1 模型基线盘点与冻结说明
 
-状态：PARTIAL。二进制提取、Decimal 独立复算、Power BI Desktop DAX 查询、所需列属性截图，以及 TAX 两位小数格式保存后关闭重开复核均已完成。页面筛选/交互的桌面实测及 M2/M8 独立签收仍未完成。文件名中的 Inspected 不代表完整交接验收通过。
+状态：M1 本轮基线收尾 PASS；全组最终验收仍待 M8。D1–D3、列属性、TAX 保存重开、原第八页 USA 筛选下的实际交易计数及保存后数据一致性均已核实。M2 独立数据对账已发布且由 M1 核对采纳。M6 最终国家范围决定及其成品交互、M8 跨机验收仍待对应成员完成，不计作已通过。交接见 `HANDOFF_PLAN.md`。
 
 ## 来源及范围
 
@@ -8,7 +8,7 @@
 - 原 PBIX SHA-256：`6b228bb0060bf57709c0b79d0822f531dcb376de975273caf681e3dfb65ddc26`。
 - 用户下载的 PBIX 与仓库原件字节完全一致；用户提供的 PDF 与仓库指南也完全一致（SHA-256 `0bfc16fe4e770faf2ff742c5c62c81bdc3e13c6fd7450287e8f4e73c3e7678db`）。
 - 实际方法：PBIXRay 0.15.5 读取嵌入的 VertiPaq 数据和元数据；Python Decimal 对导出原始行聚合；PDF 第 3–5 页已渲染目视核对。
-- `v0_Baseline_Inspected.pbix` 目前为原件的无损副本，未改数据、查询、度量值、筛选器及页面。
+- `v0_Baseline_Inspected.pbix` 是经 Power BI Desktop 保存的基线副本；TAX 显示格式改为 `0.00`，Desktop 将报表存储升级为 Report/definition 结构，文件并非与原件字节相同。重新提取确认原始数据、Power Query 和三个度量值均保持一致，八个原页面保留。完整证据见 `Saved_Baseline_Verification.json`；交付 SHA-256 为 `721421d52963c9965e9343a10fd64f5e5cb25d579693ebbbca2409b613c0ec0b`。
 - 老师要求：按指南完成 7 题，无需清洗数据，P6/P7 各不超过 600 词。成员一分工、冻结文档、CSV、固定分支是组内协作安排，并非额外评分要求。
 
 ## D1：实际模型
@@ -47,7 +47,7 @@ Scattersumamount = sum(TRANSACTIONS[AMOUNT])
 | 平均 AMOUNT（两位小数） | 140.31 |
 | 不重复 EMPID | 464 |
 
-指南 p.4 的总额及平均值对应 **AMOUNT 税前金额**。推荐 P1/P2/P3/P5 统一使用 SUM(AMOUNT)，保留负值。已有 Scatter 公式也使用 AMOUNT。此结论已有数据证据；按组内 SOP，仍需桌面查询截图及 M2 独立复核后正式签收。
+指南 p.4 的总额及平均值对应 **AMOUNT 税前金额**。推荐 P1/P2/P3/P5 统一使用 SUM(AMOUNT)，保留负值。已有 Scatter 公式也使用 AMOUNT。Desktop 查询证据见 `Evidence/01_Desktop_KPI.png`；M2 固定提交 `f525e815ac090e09356561952ca2df3a45f93547` 已独立复算，M1 核对输入哈希并复跑其脚本，七组对账均无差异，见 `M2_Receipt_Verification.json`。
 
 ## D3：类别及国家
 
@@ -75,12 +75,14 @@ Scattersumamount = sum(TRANSACTIONS[AMOUNT])
 
 ## 桌面验收清单（未执行项目不得勾为 PASS）
 
-1. 打开副本，截图记录应用版本及 8 页标签；不刷新数据源。
-2. 在 DAX 查询视图运行 Desktop_Validation.dax；将结果截图保存到 Evidence/，核对 49,008、6,876,303.63、30,284.84、464、47,791、1,217。
+1. 已打开副本，八页标签见 Evidence/13，不刷新数据源。此次未单独归档 Desktop 版本画面；M8 应在独立打开回执中记录其实际版本。
+2. Desktop DAX 查询已执行并截图，核对 49,008、6,876,303.63、30,284.84、464、47,791、1,217；见 Evidence/01–04 和 Desktop_Validation.dax。
 3. 已在 Power BI Desktop Column tools 复核 EMPID、TRANSACTION NUMBER (T#)、ZIP 与 TAX；TAX 为 Decimal number、小数位 2，保存交付 PBIX、关闭并重新打开后仍为两位小数（`Evidence/10_TAX_2dp_Reopened.png`）。模型元数据/Scatter 公式/系统日期表检查见上文。
-4. 在原索引 7 页面检查 USA 页面筛选器；用同条件查询验证笔数。不要把 DAX 查询的上下文当作已验证页面交互。
-5. 检查 8 页、无地图、P6 scatter >=100；无临时测试页。关闭文件后重新提取，确认原始 49,008 行及 3 个 Scatter 公式未变化。
-6. M2 独立复算，M8 独立打开并签收。当前二者均 NOT_RUN。
+4. 已在原索引 7 页面确认 COUNTRY=USA 位于 Drill-through 区域；普通页面/全报表筛选区为空。该页临时表格使用现有 `ScatterNumberTransactions`，实际显示 47,791。证据为 `Evidence/11_Page8_USA_Drillthrough.png`、`12_Page8_USA_47791_TemporaryVisual.png`。测试后两次撤销，临时视觉对象已消失，见 `13_Page8_Restored_8Pages.png`，随后关闭 Desktop。此项验证当前目标页筛选结果，不代表已测试未来 M6 的所有跨页钻取路径。
+5. 已重新读取关闭后的磁盘 PBIX：49,008×11 全部单元格与原件逐项相同，三个 Scatter DAX 和 Power Query 相同；8 个原页面、4 个原视觉对象、无地图、无临时验证表。P6 的 >=100 门槛保留在报表定义；其实际交互及最终分析由 M5 验收。执行方法见 `verify_saved_baseline.py`，结果见 `Saved_Baseline_Verification.json`。保存后的列属性另存 `Baseline_Summary_Exports/09_Saved_Column_Metadata.csv`，原 08 文件为最初提取快照。
+6. M2 数据复算已完成并采纳；M8 独立跨机打开仍 NOT_RUN。M6 范围决定待回执。详见 `HANDOFF_PLAN.md`。
+
+本地 CSV checkout 可能因 Git 的 CRLF 转换与 Git blob 字节不同。M2 对账所用固定提交 94081a5 的原始 CSV blob SHA-256 为 `d8e6becdb9e66578f4493b6d19cc53b3e4619434289207fcc4bddbe50872ca56`；本次按该 blob 原字节重跑 M2 脚本，未用换行不同的本地文件冒充相同哈希。
 
 ## 口头自检
 
