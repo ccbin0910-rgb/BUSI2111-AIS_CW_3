@@ -1,0 +1,29 @@
+name: CW3 Repository Checks
+
+on:
+  push:
+    branches:
+      - main
+      - "agent/**"
+      - "role/**"
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate SQL handoff logs
+        run: python -X utf8 handoff_logs/query_logs.py --check --summary
+
+      - name: Run CW3 static repository verification
+        run: python -X utf8 scripts/verify_cw3_repo.py

@@ -26,14 +26,14 @@ AI 可以协助编写 DAX 度量值、梳理验证步骤、组织独立对账表
 | Week 7：SQL 查询与聚合逻辑（`WHERE`、`GROUP BY`、`ORDER BY`、`COUNT/SUM/AVG`） | 将 Power BI 表格、排序与 DAX 过滤条件映射回清晰的条件过滤与分组聚合逻辑（先 `WHERE` 过滤航空与负值，再 `GROUP BY EMPID` 并 `HAVING >= 3`），确保逻辑零歧义 | 解释“按笔筛选”与“按人聚合后筛选（`>=3` 或 `>50000`）”的区别 |
 | Week 8 & Lab 3：大数据 4 V's（`Veracity`）、Wave III SSBI 与 `Data Process Chain` | 围绕“真实可信数据 → 指标建模 → 可视化分析 → 洞察决策”展开；遵循无需清洗数据、禁用地图及 `<=600` 词限制，所有洞察必须绑定报表实际观测数值 | 用 `Data Process Chain` 串起从 `TRANSACTIONS` 到 Problem 6/7 结论的推理链 |
 
-依据定位：
+依据定位（外部早期课程档案以路径文本注明出处，本仓库原件提供相对链接）：
 
-- [Module Outline 教育目的与学习成果](<D:/AIS/Week02_2026-10-12_to_18/markdown/Course_support/Module Outline BUSI2111 26-27.md:92>)；[Assignment 3 考核详情与推荐教材](<D:/AIS/Week02_2026-10-12_to_18/markdown/Course_support/Module Outline BUSI2111 26-27.md:195>)。
-- [Week 1：Self-Service BI 与分析技能](<D:/AIS/Week01_2026-10-05_to_11/markdown/Week 1 - Lecture slides [BUSI2111].md:242>)；[Week 2：AI 风险与 DOGE 数据质量警示](<D:/AIS/Week02_2026-10-12_to_18/markdown/Week02/Week 2 - Lecture slides [BUSI2111].md:246>)。
-- [Week 3：控制分类与输入/处理/输出控制](<D:/AIS/Week03_2026-10-19_to_25/markdown/Week 3 - Lecture slides [BUSI2111].md:158>)；[Week 4：EUC 风险、测试与简化原则](<D:/AIS/Week04_2026-10-26_to_11-01/markdown/Week04/3-Week-4-Lecture-slides-BUSI2111-.md:51>)。
-- [Week 5：事件粒度与基数](<D:/AIS/Week05_2026-11-02_to_08/markdown/Week 5 - Lecture slides [BUSI2111].md:37>)；[Week 6：列规则与数据一致性](<D:/AIS/Week06_2026-11-09_to_15/markdown/Week 6 - Lecture slides [BUSI2111].md:254>)。
-- `Week_07/Week 7 - Lecture slides [BUSI2111].pdf`（SQL 分组与排序逻辑）；`Week_08/Week 8 - Lecture slides [BUSI2111].pdf`（Slides 10–11, 23–29：`Veracity`、SSBI、`Data Process Chain`）；`Week_08/week8_powerBI_productsales.pdf`（pp.4–5, 9：`Don't summarize`、地图限制）。
-- `Assignment_3/Group Project Assignment 3 - MS POWER BI.pdf`（pp.1–6）、`Grading Rubrics Assignment 3 - MS POWER BI.pdf`（p.1）及 `Lab/Session 3 - Lab slides [BUSI2111].pdf`（Slides 4–17）。
+- 外部课程基线 `D:/AIS/Week02_2026-10-12_to_18/markdown/Course_support/Module Outline BUSI2111 26-27.md`（L92 教育目的与学习成果；L195 Assignment 3 考核详情与推荐教材）。
+- 外部 Week 1–2 通用讲义：`D:/AIS/Week01_2026-10-05_to_11/markdown/Week 1 - Lecture slides [BUSI2111].md`（L242：Self-Service BI 与分析技能）；`D:/AIS/Week02_2026-10-12_to_18/markdown/Week02/Week 2 - Lecture slides [BUSI2111].md`（L246：AI 风险与 DOGE 数据质量警示）。
+- 外部 Week 3–4 通用讲义：`D:/AIS/Week03_2026-10-19_to_25/markdown/Week 3 - Lecture slides [BUSI2111].md`（L158：控制分类与输入/处理/输出控制）；`D:/AIS/Week04_2026-10-26_to_11-01/markdown/Week04/3-Week-4-Lecture-slides-BUSI2111-.md`（L51：EUC 风险、测试与简化原则）。
+- 外部 Week 5–6 通用讲义：`D:/AIS/Week05_2026-11-02_to_08/markdown/Week 5 - Lecture slides [BUSI2111].md`（L37：事件粒度与基数）；`D:/AIS/Week06_2026-11-09_to_15/markdown/Week 6 - Lecture slides [BUSI2111].md`（L254：列规则与数据一致性）。
+- 仓库原件：[Week 7 讲义](<Week_07/Week 7 - Lecture slides [BUSI2111].pdf>)（SQL 分组与排序逻辑）；[Week 8 讲义](<Week_08/Week 8 - Lecture slides [BUSI2111].pdf>)（Slides 10–11, 23–29：`Veracity`、SSBI、`Data Process Chain`）；[Week 8 Power BI 教程](Week_08/week8_powerBI_productsales.pdf)（pp.4–5, 9：`Don't summarize`、地图限制）。
+- 仓库原件：[指南 PDF](<Assignment_3/Group Project Assignment 3 - MS POWER BI.pdf>)（pp.1–6）、[评分标准 PDF](<Assignment_3/Grading Rubrics Assignment 3 - MS POWER BI.pdf>)（p.1）及 [Lab Session 3 讲义](<Lab/Session 3 - Lab slides [BUSI2111].pdf>)（Slides 4–17）。
 
 ## 三、可直接复制给 AI 的主 Prompt
 

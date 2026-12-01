@@ -8,8 +8,11 @@ __pycache__/
 Thumbs.db
 desktop.ini
 ~$*
-*.tmp
+**/*.tmp
 *.bak
 *.laccdb
 *.ldb
 **/*_Test.accdb
+
+# Local Antigravity session runtime archives (keep on local D drive only, never push to GitHub)
+workspaces/Antigravity/session_archive_*/

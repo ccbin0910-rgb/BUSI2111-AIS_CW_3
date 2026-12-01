@@ -42,6 +42,7 @@ GitHub 已有 `main`、`role/M1`–`role/M8` 及两条 Agent 辅助分支。八�
 | [05 AI 边界](05_AI思考约束边界_课程对齐Prompt.md) | AI 协助与验证边界 |
 | [workspaces/](workspaces/README.md) | 八人独立目录与交接模板；Agent 辅助目录另列 |
 | [handoff_logs/](handoff_logs/schema.sql) | 只追加 SQL 交接日志与检查脚本 |
+| [scripts/](scripts/README.md) | CW3 自动化静态核验脚本（链接、SHA-256、SQL 日志、`.pbix` 禁地图与 `<=600` 词）与 [GitHub Actions](.github/workflows/cw3-checks.yml) |
 | [Assignment_3/](Assignment_3/) | Moodle 原始指南、评分标准和起始 `.pbix` |
 
 原件还包括 `Week_07/`、`Week_08/`、`Lab/`，来源与 SHA-256 见 [source_manifest.json](source_manifest.json)。起始 `.pbix` 的二进制 DataModel 尚未用 Power BI Desktop 验证，不能用静态文档替代运行验收。
