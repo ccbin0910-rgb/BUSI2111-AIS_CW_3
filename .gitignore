@@ -1,0 +1,15 @@
+# Local generated files
+handoff_logs/handoff_cache.sqlite3
+handoff_logs/LOG_SUMMARY.md
+handoff_logs/*.tmp.sqlite3
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*
+*.tmp
+*.bak
+*.laccdb
+*.ldb
+**/*_Test.accdb

@@ -1,0 +1,8 @@
+* text=auto
+*.sql text eol=lf
+*.py text eol=lf
+*.pdf binary
+*.pbix binary
+*.xlsx binary
+*.accdb binary
+*.png binary

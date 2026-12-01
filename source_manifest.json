@@ -1,0 +1,116 @@
+{
+  "course": "BUSI2111",
+  "course_id": 164795,
+  "checked_date": "2026-12-01",
+  "source": "Moodle for Codex",
+  "rubric_attachment": {
+    "name": "Grading Rubrics Assignment 3 - MS POWER BI.pdf",
+    "submission_page": "https://moodle.nottingham.ac.uk/mod/assign/view.php?id=9392744",
+    "status": "Downloaded from C:\\Users\\Larry_Lin\\Downloads; title and 1-page PDF content verified against Assignment 3; original Moodle attachment listed in assignment introattachments",
+    "direct_url": "https://moodle.nottingham.ac.uk/webservice/pluginfile.php/13329570/mod_assign/introattachment/0/Grading%20Rubrics%20Assignment%203%20-%20MS%20POWER%20BI.pdf",
+    "local_path": "D:\\AIS_CW_3\\Assignment_3\\Grading Rubrics Assignment 3 - MS POWER BI.pdf",
+    "bytes": 16553,
+    "sha256": "80316763f629ace0923097ecaaf5d6fa7d9fd265fb47fb904c59e99382324203"
+  },
+  "files": [
+    {
+      "name": "Group Project Assignment 3 - MS POWER BI.pdf",
+      "folder": "Assignment_3",
+      "sha256": "0bfc16fe4e770faf2ff742c5c62c81bdc3e13c6fd7450287e8f4e73c3e7678db",
+      "file_id": "f4c2233ca18b764f279e9124fc930dc8",
+      "source_url": "https://moodle.nottingham.ac.uk/mod/resource/view.php?id=9392729",
+      "bytes": 439251,
+      "local_path": "D:\\AIS_CW_3\\Assignment_3\\Group Project Assignment 3 - MS POWER BI.pdf"
+    },
+    {
+      "name": "Group Project Assignment 3 - POWER BI FILE.pbix",
+      "folder": "Assignment_3",
+      "sha256": "6b228bb0060bf57709c0b79d0822f531dcb376de975273caf681e3dfb65ddc26",
+      "file_id": "c48bc65ae47ccf029fcf11e730cbc5cd",
+      "source_url": "https://moodle.nottingham.ac.uk/mod/resource/view.php?id=9392732",
+      "bytes": 1509383,
+      "local_path": "D:\\AIS_CW_3\\Assignment_3\\Group Project Assignment 3 - POWER BI FILE.pbix"
+    },
+    {
+      "name": "Session 2 - Lab slides [BUSI2111].pdf",
+      "folder": "Lab",
+      "sha256": "da7f4e05df650f05902db8240915bcb3e54e56ff7fc767acdb28770c9326cc78",
+      "file_id": "43c64118d53463e13393ef231348dc55",
+      "source_url": "https://moodle.nottingham.ac.uk/mod/resource/view.php?id=9384270",
+      "bytes": 1098088,
+      "local_path": "D:\\AIS_CW_3\\Lab\\Session 2 - Lab slides [BUSI2111].pdf"
+    },
+    {
+      "name": "Session 3 - Lab slides [BUSI2111].pdf",
+      "folder": "Lab",
+      "sha256": "4046197ddedf40cd250f956a33c74cc3b65d416b8bc069a232be00ac0d78dbd7",
+      "file_id": "f27a8fae72448a485fe86e2dc91253df",
+      "source_url": "https://moodle.nottingham.ac.uk/mod/resource/view.php?id=9394684",
+      "bytes": 2237521,
+      "local_path": "D:\\AIS_CW_3\\Lab\\Session 3 - Lab slides [BUSI2111].pdf"
+    },
+    {
+      "name": "Week 7 - Lecture slides [BUSI2111].pdf",
+      "folder": "Week_07",
+      "sha256": "703c6b00a4ad45a408f637302e3a7df7cb982c8b8c1da61838dab4934d87f72d",
+      "file_id": "97c23eebc9809241b5a1754e6c89f66b",
+      "source_url": "https://moodle.nottingham.ac.uk/mod/resource/view.php?id=9384296",
+      "bytes": 1460807,
+      "local_path": "D:\\AIS_CW_3\\Week_07\\Week 7 - Lecture slides [BUSI2111].pdf"
+    },
+    {
+      "name": "week7_inclass_activity_query.pdf",
+      "folder": "Week_07",
+      "sha256": "0c7c639f892d054289f57976063f3a31d9bbe5b89e12cf49f71d823e242764e0",
+      "file_id": "481660262ff1397bc50e7a3ee923a78f",
+      "source_url": "https://moodle.nottingham.ac.uk/mod/folder/view.php?id=8874677",
+      "bytes": 400031,
+      "local_path": "D:\\AIS_CW_3\\Week_07\\week7_inclass_activity_query.pdf"
+    },
+    {
+      "name": "week7_inclass_activity_database.accdb",
+      "folder": "Week_07",
+      "sha256": "d4eee649438417bf51e414200e2ba96ea4520838dcbc73a2970b37429551b54a",
+      "file_id": "9e21a7be2f77b20a74c6a15f304010bb",
+      "source_url": "https://moodle.nottingham.ac.uk/mod/folder/view.php?id=8874677",
+      "bytes": 602112,
+      "local_path": "D:\\AIS_CW_3\\Week_07\\week7_inclass_activity_database.accdb"
+    },
+    {
+      "name": "Week 8 - Lecture slides [BUSI2111].pdf",
+      "folder": "Week_08",
+      "sha256": "dac40654e504f41667227991be58ae5dfc31f85b76587175a2f94a9c9b2a0464",
+      "file_id": "1cc6af3c46ac0a4648064d6ce1ad68e2",
+      "source_url": "https://moodle.nottingham.ac.uk/mod/resource/view.php?id=9390805",
+      "bytes": 2612244,
+      "local_path": "D:\\AIS_CW_3\\Week_08\\Week 8 - Lecture slides [BUSI2111].pdf"
+    },
+    {
+      "name": "week8_powerBI_data.xlsx",
+      "folder": "Week_08",
+      "sha256": "35ba4995797856662cd0a8446446c5781e56916d1c81759d43f1fffeeb0f4229",
+      "file_id": "74c5f217e94598c6bc15b8280f1f911d",
+      "source_url": "https://moodle.nottingham.ac.uk/mod/folder/view.php?id=8874681",
+      "bytes": 14740,
+      "local_path": "D:\\AIS_CW_3\\Week_08\\week8_powerBI_data.xlsx"
+    },
+    {
+      "name": "week8_powerBI_productsales.pdf",
+      "folder": "Week_08",
+      "sha256": "2fe4a83cc5573e1a9105bfb142e74eb05226e3d669cc678e0ff2ed0be6e71368",
+      "file_id": "d20f5eb0ea3929f7a4513838913580f7",
+      "source_url": "https://moodle.nottingham.ac.uk/mod/folder/view.php?id=8874681",
+      "bytes": 978464,
+      "local_path": "D:\\AIS_CW_3\\Week_08\\week8_powerBI_productsales.pdf"
+    },
+    {
+      "name": "week8_powerBI_reference_and_reflection.pbix",
+      "folder": "Week_08",
+      "sha256": "f1f765c5bc1d7a4466eb7e3a9a54e9361d1ff576deb168efcbd5be732726f840",
+      "file_id": "779885a2e79801b5025105a3e69ace41",
+      "source_url": "https://moodle.nottingham.ac.uk/mod/resource/view.php?id=8874684",
+      "bytes": 59517,
+      "local_path": "D:\\AIS_CW_3\\Week_08\\week8_powerBI_reference_and_reflection.pbix"
+    }
+  ]
+}
