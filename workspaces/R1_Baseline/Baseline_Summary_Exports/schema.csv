@@ -1,0 +1,26 @@
+﻿TableName,ColumnName,PandasDataType
+DateTableTemplate_91d39a64-758d-46ae-a3bb-8669e76aba59,Date,datetime64[ns]
+DateTableTemplate_91d39a64-758d-46ae-a3bb-8669e76aba59,Year,Int64
+DateTableTemplate_91d39a64-758d-46ae-a3bb-8669e76aba59,MonthNo,Int64
+DateTableTemplate_91d39a64-758d-46ae-a3bb-8669e76aba59,Month,string
+DateTableTemplate_91d39a64-758d-46ae-a3bb-8669e76aba59,QuarterNo,Int64
+DateTableTemplate_91d39a64-758d-46ae-a3bb-8669e76aba59,Quarter,string
+DateTableTemplate_91d39a64-758d-46ae-a3bb-8669e76aba59,Day,Int64
+LocalDateTable_e03ca898-628b-4ae4-a338-1def64fff02c,Date,datetime64[ns]
+LocalDateTable_e03ca898-628b-4ae4-a338-1def64fff02c,Year,Int64
+LocalDateTable_e03ca898-628b-4ae4-a338-1def64fff02c,MonthNo,Int64
+LocalDateTable_e03ca898-628b-4ae4-a338-1def64fff02c,Month,string
+LocalDateTable_e03ca898-628b-4ae4-a338-1def64fff02c,QuarterNo,Int64
+LocalDateTable_e03ca898-628b-4ae4-a338-1def64fff02c,Quarter,string
+LocalDateTable_e03ca898-628b-4ae4-a338-1def64fff02c,Day,Int64
+TRANSACTIONS,AMOUNT,Float64
+TRANSACTIONS,CATEGORY,string
+TRANSACTIONS,COUNTRY,string
+TRANSACTIONS,DATE,datetime64[ns]
+TRANSACTIONS,EMPID,string
+TRANSACTIONS,MERCHANT,string
+TRANSACTIONS,TAX,Float64
+TRANSACTIONS,TRANSACTION NUMBER (T#),string
+TRANSACTIONS,ZIP,string
+TRANSACTIONS,CITY,string
+TRANSACTIONS,STATE,string

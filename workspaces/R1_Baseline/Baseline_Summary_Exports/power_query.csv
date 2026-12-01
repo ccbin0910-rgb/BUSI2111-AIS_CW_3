@@ -1,0 +1,8 @@
+﻿TableName,Expression
+TRANSACTIONS,"let
+    Source = Excel.Workbook(File.Contents(""C:\Users\Nadia Schwartz\Dropbox\NS-IAE-PCARD CASE\DATA SETS\EXCEL\PCARDDATASET.xlsx""), null, true),
+    TRANSACTIONS_Sheet = Source{[Item=""TRANSACTIONS"",Kind=""Sheet""]}[Data],
+    #""Promoted Headers"" = Table.PromoteHeaders(TRANSACTIONS_Sheet, [PromoteAllScalars=true]),
+    #""Changed Type"" = Table.TransformColumnTypes(#""Promoted Headers"",{{""AMOUNT"", type number}, {""CATEGORY"", type text}, {""COUNTRY"", type text}, {""DATE"", type date}, {""EMPID"", Int64.Type}, {""MERCHANT"", type text}, {""TAX"", type number}, {""TRANSACTION NUMBER (T#)"", Int64.Type}, {""ZIP"", type text}, {""CITY"", type text}, {""STATE"", type text}})
+in
+    #""Changed Type"""

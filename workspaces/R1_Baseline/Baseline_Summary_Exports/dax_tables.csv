@@ -1,0 +1,3 @@
+﻿TableName,Expression
+DateTableTemplate_91d39a64-758d-46ae-a3bb-8669e76aba59,"Calendar(Date(2015,1,1), Date(2015,1,1))"
+LocalDateTable_e03ca898-628b-4ae4-a338-1def64fff02c,"Calendar(Date(Year(MIN('TRANSACTIONS'[DATE])), 1, 1), Date(Year(MAX('TRANSACTIONS'[DATE])), 12, 31))"

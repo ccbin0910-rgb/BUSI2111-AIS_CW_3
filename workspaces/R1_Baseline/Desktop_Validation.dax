@@ -1,0 +1,24 @@
+// Run in Power BI Desktop DAX query view, against the copied baseline.
+// These read-only queries do not create measures or report pages.
+EVALUATE
+ROW(
+    "Rows", COUNTROWS(TRANSACTIONS),
+    "Amount", SUM(TRANSACTIONS[AMOUNT]),
+    "Tax", SUM(TRANSACTIONS[TAX]),
+    "AmountPlusTax", SUMX(TRANSACTIONS,TRANSACTIONS[AMOUNT]+TRANSACTIONS[TAX]),
+    "Average", AVERAGE(TRANSACTIONS[AMOUNT]),
+    "Cardholders", DISTINCTCOUNT(TRANSACTIONS[EMPID]),
+    "USA_Rows", CALCULATE(COUNTROWS(TRANSACTIONS),TRANSACTIONS[COUNTRY]="USA"),
+    "INT_Rows", CALCULATE(COUNTROWS(TRANSACTIONS),TRANSACTIONS[COUNTRY]="INT")
+)
+
+EVALUATE
+SUMMARIZECOLUMNS(
+    TRANSACTIONS[CATEGORY],
+    "Rows",COUNTROWS(TRANSACTIONS),
+    "Amount",SUM(TRANSACTIONS[AMOUNT]),
+    "ScatterRows",[ScatterNumberTransactions],
+    "ScatterAmount",[Scattersumamount],
+    "ScatterAverage",[ScatterAverageAmount]
+)
+ORDER BY [Rows] DESC

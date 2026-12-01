@@ -1,0 +1,4 @@
+﻿TableName,Name,Expression,DisplayFolder,Description
+TRANSACTIONS,ScatterAverageAmount,AVERAGE(TRANSACTIONS[AMOUNT]),,
+TRANSACTIONS,ScatterNumberTransactions,count(TRANSACTIONS[TRANSACTION NUMBER (T#)]),,
+TRANSACTIONS,Scattersumamount,sum(TRANSACTIONS[AMOUNT]),,

@@ -1,0 +1,28 @@
+{
+  "method": "PBIXRay read-only binary extraction + Decimal aggregation; NOT Power BI Desktop execution",
+  "summary": {
+    "Rows": 49008,
+    "TotalAmount": "6876303.63",
+    "TotalTax": "30284.84",
+    "AmountPlusTax": "6906588.47",
+    "AverageAmount": "140.3098194172380019588638590",
+    "Cardholders": 464,
+    "MinDate": "2017-03-01",
+    "MaxDate": "2018-11-30",
+    "DistinctTransactionIDs": 49008,
+    "NegativeAmountRows": 898,
+    "ZeroAmountRows": 2,
+    "NegativeTaxRows": 55
+  },
+  "checks": {
+    "rows": true,
+    "cardholders": true,
+    "amount": true,
+    "average_2dp": true,
+    "category_reconciliation": true,
+    "country_reconciliation": true,
+    "transaction_ids_unique": true,
+    "airline_counts": true,
+    "id_no_summary": true
+  }
+}

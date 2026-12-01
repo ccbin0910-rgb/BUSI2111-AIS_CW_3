@@ -1,0 +1,2 @@
+﻿Rows,TotalAmount,TotalTax,AmountPlusTax,AverageAmount,Cardholders,MinDate,MaxDate,DistinctTransactionIDs,NegativeAmountRows,ZeroAmountRows,NegativeTaxRows
+49008,6876303.63,30284.84,6906588.47,140.3098194172380019588638590,464,2017-03-01,2018-11-30,49008,898,2,55

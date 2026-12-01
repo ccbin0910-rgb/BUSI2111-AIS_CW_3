@@ -1,0 +1,38 @@
+﻿ID,TableName,TableID,Name,Description,Type,State,Mode,DataView,DataSourceID,QueryDefinition,SystemFlags,ModifiedTime,RefreshedTime
+26,TRANSACTIONS,12,TRANSACTIONS-95a01f8e-9ec1-4203-bcd1-cf2c637e6f58,,4,1,0,3,0,"let
+    Source = Excel.Workbook(File.Contents(""C:\Users\Nadia Schwartz\Dropbox\NS-IAE-PCARD CASE\DATA SETS\EXCEL\PCARDDATASET.xlsx""), null, true),
+    TRANSACTIONS_Sheet = Source{[Item=""TRANSACTIONS"",Kind=""Sheet""]}[Data],
+    #""Promoted Headers"" = Table.PromoteHeaders(TRANSACTIONS_Sheet, [PromoteAllScalars=true]),
+    #""Changed Type"" = Table.TransformColumnTypes(#""Promoted Headers"",{{""AMOUNT"", type number}, {""CATEGORY"", type text}, {""COUNTRY"", type text}, {""DATE"", type date}, {""EMPID"", Int64.Type}, {""MERCHANT"", type text}, {""TAX"", type number}, {""TRANSACTION NUMBER (T#)"", Int64.Type}, {""ZIP"", type text}, {""CITY"", type text}, {""STATE"", type text}})
+in
+    #""Changed Type""",0,2021-04-10 04:30:33,2019-08-01 02:00:41
+27,DateTableTemplate_91d39a64-758d-46ae-a3bb-8669e76aba59,15,DateTableTemplate_91d39a64-758d-46ae-a3bb-8669e76aba59-f99de47e-527d-416a-84fb-36703f8a4bd3,,2,1,0,3,0,"Calendar(Date(2015,1,1), Date(2015,1,1))",2,2019-08-01 02:00:36,2019-08-01 02:00:36
+135,LocalDateTable_e03ca898-628b-4ae4-a338-1def64fff02c,113,LocalDateTable_e03ca898-628b-4ae4-a338-1def64fff02c-88596c20-91d5-4f2e-8677-d90cc0d4b64c,,2,1,0,3,0,"Calendar(Date(Year(MIN('TRANSACTIONS'[DATE])), 1, 1), Date(Year(MAX('TRANSACTIONS'[DATE])), 12, 31))",2,2019-08-01 02:00:41,2019-08-01 02:00:41
+353,H$TRANSACTIONS (12)$AMOUNT (117),350,H$TRANSACTIONS (12)$AMOUNT (117),,3,1,2,3,0,,1,2019-08-01 02:00:41,1699-12-31 00:00:00
+365,H$TRANSACTIONS (12)$CATEGORY (118),362,H$TRANSACTIONS (12)$CATEGORY (118),,3,1,2,3,0,,1,2019-08-01 02:00:41,1699-12-31 00:00:00
+382,H$TRANSACTIONS (12)$COUNTRY (119),379,H$TRANSACTIONS (12)$COUNTRY (119),,3,1,2,3,0,,1,2019-08-01 02:00:41,1699-12-31 00:00:00
+399,H$TRANSACTIONS (12)$DATE (120),396,H$TRANSACTIONS (12)$DATE (120),,3,1,2,3,0,,1,2019-08-01 02:00:41,1699-12-31 00:00:00
+433,H$TRANSACTIONS (12)$MERCHANT (129),430,H$TRANSACTIONS (12)$MERCHANT (129),,3,1,2,3,0,,1,2019-08-01 02:00:41,1699-12-31 00:00:00
+450,H$TRANSACTIONS (12)$TAX (130),447,H$TRANSACTIONS (12)$TAX (130),,3,1,2,3,0,,1,2019-08-01 02:00:41,1699-12-31 00:00:00
+479,H$TRANSACTIONS (12)$ZIP (132),476,H$TRANSACTIONS (12)$ZIP (132),,3,1,2,3,0,,1,2019-08-01 02:00:41,1699-12-31 00:00:00
+496,H$TRANSACTIONS (12)$CITY (133),493,H$TRANSACTIONS (12)$CITY (133),,3,1,2,3,0,,1,2019-08-01 02:00:41,1699-12-31 00:00:00
+513,H$TRANSACTIONS (12)$STATE (134),510,H$TRANSACTIONS (12)$STATE (134),,3,1,2,3,0,,1,2019-08-01 02:00:41,1699-12-31 00:00:00
+530,R$TRANSACTIONS (12)$977ba58a 9529 4ffd b616 5ccdedd56a37 (116),527,R$TRANSACTIONS (12)$977ba58a 9529 4ffd b616 5ccdedd56a37 (116),,3,1,2,3,0,,1,2019-08-01 02:00:41,1699-12-31 00:00:00
+542,H$DateTableTemplate 91d39a64 758d 46ae a3bb 8669e76aba59 (15)$Date (19),539,H$DateTableTemplate 91d39a64 758d 46ae a3bb 8669e76aba59 (15)$Date (19),,3,1,2,3,0,,1,2019-08-01 02:00:41,1699-12-31 00:00:00
+554,H$DateTableTemplate 91d39a64 758d 46ae a3bb 8669e76aba59 (15)$Year (20),551,H$DateTableTemplate 91d39a64 758d 46ae a3bb 8669e76aba59 (15)$Year (20),,3,1,2,3,0,,1,2019-08-01 02:00:41,1699-12-31 00:00:00
+566,H$DateTableTemplate 91d39a64 758d 46ae a3bb 8669e76aba59 (15)$MonthNo (21),563,H$DateTableTemplate 91d39a64 758d 46ae a3bb 8669e76aba59 (15)$MonthNo (21),,3,1,2,3,0,,1,2019-08-01 02:00:41,1699-12-31 00:00:00
+578,H$DateTableTemplate 91d39a64 758d 46ae a3bb 8669e76aba59 (15)$Month (22),575,H$DateTableTemplate 91d39a64 758d 46ae a3bb 8669e76aba59 (15)$Month (22),,3,1,2,3,0,,1,2019-08-01 02:00:41,1699-12-31 00:00:00
+595,H$DateTableTemplate 91d39a64 758d 46ae a3bb 8669e76aba59 (15)$QuarterNo (23),592,H$DateTableTemplate 91d39a64 758d 46ae a3bb 8669e76aba59 (15)$QuarterNo (23),,3,1,2,3,0,,1,2019-08-01 02:00:41,1699-12-31 00:00:00
+607,H$DateTableTemplate 91d39a64 758d 46ae a3bb 8669e76aba59 (15)$Quarter (24),604,H$DateTableTemplate 91d39a64 758d 46ae a3bb 8669e76aba59 (15)$Quarter (24),,3,1,2,3,0,,1,2019-08-01 02:00:41,1699-12-31 00:00:00
+624,H$DateTableTemplate 91d39a64 758d 46ae a3bb 8669e76aba59 (15)$Day (25),621,H$DateTableTemplate 91d39a64 758d 46ae a3bb 8669e76aba59 (15)$Day (25),,3,1,2,3,0,,1,2019-08-01 02:00:41,1699-12-31 00:00:00
+636,U$DateTableTemplate 91d39a64 758d 46ae a3bb 8669e76aba59 (15)$Date Hierarchy (28),633,U$DateTableTemplate 91d39a64 758d 46ae a3bb 8669e76aba59 (15)$Date Hierarchy (28),,3,1,2,3,0,,1,2019-08-01 02:00:41,1699-12-31 00:00:00
+663,H$LocalDateTable e03ca898 628b 4ae4 a338 1def64fff02c (113)$Date (121),660,H$LocalDateTable e03ca898 628b 4ae4 a338 1def64fff02c (113)$Date (121),,3,1,2,3,0,,1,2019-08-01 02:00:41,1699-12-31 00:00:00
+680,H$LocalDateTable e03ca898 628b 4ae4 a338 1def64fff02c (113)$Year (122),677,H$LocalDateTable e03ca898 628b 4ae4 a338 1def64fff02c (113)$Year (122),,3,1,2,3,0,,1,2019-08-01 02:00:41,1699-12-31 00:00:00
+697,H$LocalDateTable e03ca898 628b 4ae4 a338 1def64fff02c (113)$MonthNo (123),694,H$LocalDateTable e03ca898 628b 4ae4 a338 1def64fff02c (113)$MonthNo (123),,3,1,2,3,0,,1,2019-08-01 02:00:41,1699-12-31 00:00:00
+714,H$LocalDateTable e03ca898 628b 4ae4 a338 1def64fff02c (113)$Month (124),711,H$LocalDateTable e03ca898 628b 4ae4 a338 1def64fff02c (113)$Month (124),,3,1,2,3,0,,1,2019-08-01 02:00:41,1699-12-31 00:00:00
+731,H$LocalDateTable e03ca898 628b 4ae4 a338 1def64fff02c (113)$QuarterNo (125),728,H$LocalDateTable e03ca898 628b 4ae4 a338 1def64fff02c (113)$QuarterNo (125),,3,1,2,3,0,,1,2019-08-01 02:00:41,1699-12-31 00:00:00
+748,H$LocalDateTable e03ca898 628b 4ae4 a338 1def64fff02c (113)$Quarter (126),745,H$LocalDateTable e03ca898 628b 4ae4 a338 1def64fff02c (113)$Quarter (126),,3,1,2,3,0,,1,2019-08-01 02:00:41,1699-12-31 00:00:00
+765,H$LocalDateTable e03ca898 628b 4ae4 a338 1def64fff02c (113)$Day (127),762,H$LocalDateTable e03ca898 628b 4ae4 a338 1def64fff02c (113)$Day (127),,3,1,2,3,0,,1,2019-08-01 02:00:41,1699-12-31 00:00:00
+782,U$LocalDateTable e03ca898 628b 4ae4 a338 1def64fff02c (113)$Date Hierarchy (136),779,U$LocalDateTable e03ca898 628b 4ae4 a338 1def64fff02c (113)$Date Hierarchy (136),,3,1,2,3,0,,1,2019-08-01 02:00:41,1699-12-31 00:00:00
+1198,H$TRANSACTIONS (12)$EMPID (128),1195,H$TRANSACTIONS (12)$EMPID (128),,3,1,2,3,0,,1,2022-05-24 05:07:14,1699-12-31 00:00:00
+1220,H$TRANSACTIONS (12)$TRANSACTION NUMBER  T   (131),1217,H$TRANSACTIONS (12)$TRANSACTION NUMBER  T   (131),,3,1,2,3,0,,1,2022-05-24 05:07:31,1699-12-31 00:00:00

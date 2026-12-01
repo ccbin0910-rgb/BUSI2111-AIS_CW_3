@@ -1,0 +1,13 @@
+﻿TableName,ColumnName,Expression
+DateTableTemplate_91d39a64-758d-46ae-a3bb-8669e76aba59,Year,YEAR([Date])
+DateTableTemplate_91d39a64-758d-46ae-a3bb-8669e76aba59,MonthNo,MONTH([Date])
+DateTableTemplate_91d39a64-758d-46ae-a3bb-8669e76aba59,Month,"FORMAT([Date], ""MMMM"")"
+DateTableTemplate_91d39a64-758d-46ae-a3bb-8669e76aba59,QuarterNo,INT(([MonthNo] + 2) / 3)
+DateTableTemplate_91d39a64-758d-46ae-a3bb-8669e76aba59,Quarter,"""Qtr "" & [QuarterNo]"
+DateTableTemplate_91d39a64-758d-46ae-a3bb-8669e76aba59,Day,DAY([Date])
+LocalDateTable_e03ca898-628b-4ae4-a338-1def64fff02c,Year,YEAR([Date])
+LocalDateTable_e03ca898-628b-4ae4-a338-1def64fff02c,MonthNo,MONTH([Date])
+LocalDateTable_e03ca898-628b-4ae4-a338-1def64fff02c,Month,"FORMAT([Date], ""MMMM"")"
+LocalDateTable_e03ca898-628b-4ae4-a338-1def64fff02c,QuarterNo,INT(([MonthNo] + 2) / 3)
+LocalDateTable_e03ca898-628b-4ae4-a338-1def64fff02c,Quarter,"""Qtr "" & [QuarterNo]"
+LocalDateTable_e03ca898-628b-4ae4-a338-1def64fff02c,Day,DAY([Date])
