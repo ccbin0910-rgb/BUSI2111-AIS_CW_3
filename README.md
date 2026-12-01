@@ -20,6 +20,10 @@
 4. 在本人 `workspaces/R*_*/` 目录保存工作副本、截图、导出数据、交接计划与回执。接收他人交付时从指定 GitHub 提交下载并核对 SHA-256；`.pbix` 不由 Git 自动合并。每轮实质修改追加 SQL 日志并校验；经本机成员确认后才提交推送。
 5. 依 [交接模板](workspaces/HANDOFF_TEMPLATE.md) 向对应成员主动发出任务。接收方在本人角色分支完成并回传结果链接；发起方核对回执、记录采纳或补测并结案。M7 负责单文件集成，M8 负责另一台 Windows 电脑的独立终验。
 
+## 给每位组员的 AI 助手
+
+打开 [CW3 AI 接入教程](AI_AGENT_ONBOARDING.md)：本地 AI 可直接使用其中的统一启动指令，网页版 AI 按教程粘贴本人 SOP、工作口径和固定提交的交接输入。每位组员填自己的编号与 `role/MX` 分支；无论使用哪种 AI，都在本人目录工作，由组员确认发布与转发。教程按 CW2 原文结构适配，改写前的 [CW2 README 原字节备份](reference/CW2_README_source_20261201.md) 单独保存。
+
 ## 当前进度
 
 GitHub 已有 `main`、`role/M1`–`role/M8` 及两条 Agent 辅助分支。八条成员分支目前仍与 `main` 同一基线提交，**没有组员交付或回执可宣称完成**。目前文档是 `DOCS_ONLY` 规划；D1–D3 的 Power BI Desktop 实测、D4 提交要求核对及 D5 真实组员认领仍待完成。
@@ -29,6 +33,7 @@ GitHub 已有 `main`、`role/M1`–`role/M8` 及两条 Agent 辅助分支。八�
 | 路径 | 用途 |
 | --- | --- |
 | [AGENTS.md](AGENTS.md) | 每位成员及 AI 的分支、主动交接、证据和推送规则 |
+| [AI_AGENT_ONBOARDING.md](AI_AGENT_ONBOARDING.md) | 八位组员给各自本地或网页 AI 的启动教程 |
 | [COLLABORATION_WORKTREE_GUIDE.md](COLLABORATION_WORKTREE_GUIDE.md) | 多机 Git 操作、二进制交付与日志查询 |
 | [00 总览](00_先读我_总览与待核实清单.md) | 官方要求、D1–D5 与放行门槛 |
 | [01 要求解析](01_指南深度解析与批判性对比报告.md) | CW3 要求、依据与设计取舍 |

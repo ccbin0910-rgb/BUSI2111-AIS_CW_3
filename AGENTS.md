@@ -4,7 +4,7 @@
 
 ## 开工前
 
-1. 读 [README.md](README.md)、[00 总览](00_先读我_总览与待核实清单.md)、[05 AI 边界](05_AI思考约束边界_课程对齐Prompt.md) 和本人在 [03 八人 SOP](03_八人傻瓜式分工SOP与AI_Prompt手册.md) 的章节。以 [02 技术蓝图](02_最终版PowerBI架构蓝图与技术规范.md) 为组内当前工作口径；其中 D1–D5 未核实部分仍是草案。
+1. 读 [README.md](README.md)、[00 总览](00_先读我_总览与待核实清单.md)、[05 AI 边界](05_AI思考约束边界_课程对齐Prompt.md) 和本人在 [03 八人 SOP](03_八人傻瓜式分工SOP与AI_Prompt手册.md) 的章节。首次让自己的 AI 接手时按 [AI 接入教程](AI_AGENT_ONBOARDING.md) 给出角色、分支和固定输入版本。以 [02 技术蓝图](02_最终版PowerBI架构蓝图与技术规范.md) 为组内当前工作口径；其中 D1–D5 未核实部分仍是草案。
 2. `git fetch origin`，确认当前分支及上游均为本人固定角色分支；运行 `python -X utf8 handoff_logs/query_logs.py --check --summary`，阅读最近记录和未解事项。接收他人成果时打开其**指定提交**，而非仅看不断变化的分支最新版本。
 
 ## 每位成员使用固定角色分支

@@ -13,4 +13,4 @@
 | M7 | `role/M7` | [R7_Integration](R7_Integration/README.md) | 单文件集成 |
 | M8 | `role/M8` | [R8_UAT](R8_UAT/README.md) | 独立终验 |
 
-每次交接使用 [计划与回执模板](HANDOFF_TEMPLATE.md)。`workspaces/Codex` 和 `workspaces/Antigravity` 只是 AI 辅助目录，不能代替任一成员的角色目录或签收。
+每次交接使用 [计划与回执模板](HANDOFF_TEMPLATE.md)。首次让自己的 AI 接手时使用 [组员 AI 接入教程](../AI_AGENT_ONBOARDING.md)。`workspaces/Codex` 和 `workspaces/Antigravity` 只是 AI 辅助目录，不能代替任一成员的角色目录或签收。
