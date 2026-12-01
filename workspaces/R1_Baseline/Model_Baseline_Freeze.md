@@ -1,6 +1,6 @@
 # M1 模型基线盘点与冻结说明
 
-状态：PARTIAL。二进制提取、Decimal 独立复算及 Power BI Desktop DAX 查询完成；桌面查询分别确认全局 KPI、国家数、航空退款员工数及三个度量值。Power BI 列属性截图、TAX 格式更改后的保存确认及 M2/M8 独立签收尚未完成。文件名中的 Inspected 不代表完整交接验收通过。
+状态：PARTIAL。二进制提取、Decimal 独立复算、Power BI Desktop DAX 查询、所需列属性截图，以及 TAX 两位小数格式保存后关闭重开复核均已完成。页面筛选/交互的桌面实测及 M2/M8 独立签收仍未完成。文件名中的 Inspected 不代表完整交接验收通过。
 
 ## 来源及范围
 
@@ -15,14 +15,14 @@
 
 TRANSACTIONS 为 49,008 行、11 列，交易号 49,008 个且唯一；464 个员工；220 个类别。所有 11 列均未发现空值/空字符串。日期范围 2017-03-01 至 2018-11-30。
 
-| 列 | 模型实际类型 | 默认汇总 | 原格式 |
+| 列 | 模型实际类型 | 默认汇总 | 格式/属性 |
 |---|---|---|---|
 | AMOUNT | Double | Sum | `#,0.00` |
-| TAX | Double | Sum | 未指定，桌面端需补设两位小数 |
+| TAX | Double | Sum | Desktop Column tools：十进制数字，小数位 2（显示如 `0.00`）；已保存并关闭重开复核 |
 | DATE | DateTime | None | 未指定 |
 | CATEGORY / COUNTRY / EMPID / MERCHANT / TRANSACTION NUMBER (T#) / ZIP / CITY / STATE | Text | None | 未指定 |
 
-EMPID、交易号、ZIP 已为不汇总（SummarizeBy=2），不需要转换为整数。元数据数值解释依据 [Microsoft Column.SummarizeBy](https://learn.microsoft.com/en-us/dotnet/api/microsoft.analysisservices.tabular.column.summarizeby) 和 [DataType](https://learn.microsoft.com/en-us/dotnet/api/microsoft.analysisservices.tabular.datatype)。完整属性见 `08_Transaction_Column_Metadata.csv`。这是模型属性读取结果，尚未用 Column tools 截图复核。
+EMPID、交易号、ZIP 已为不汇总（SummarizeBy=2），不需要转换为整数。元数据数值解释依据 [Microsoft Column.SummarizeBy](https://learn.microsoft.com/en-us/dotnet/api/microsoft.analysisservices.tabular.column.summarizeby) 和 [DataType](https://learn.microsoft.com/en-us/dotnet/api/microsoft.analysisservices.tabular.datatype)。完整属性见 `08_Transaction_Column_Metadata.csv`。EMPID、交易号、ZIP 与 TAX 的 Power BI Desktop Column tools 复核截图见 `Evidence/06_EMPId_ColumnTools.png` 至 `Evidence/10_TAX_2dp_Reopened.png`。
 
 三个已有度量值原文：
 
@@ -70,14 +70,14 @@ Scattersumamount = sum(TRANSACTIONS[AMOUNT])
 - FY17-18 为 `2017-07-01 <= DATE < 2018-07-01`；10 人超过 50,000。完整清单见 05b，不用全表 21 个月替代该财年。
 - 散点预期 70 个类别满足至少 100 笔。源图筛选条件保留；实际图表运行仍待检查。
 - 类别与国家两套汇总各自回加到 49,008 和 6,876,303.63；9 项自动数据校验通过，详见 Data_Verification.json。
-- Power BI Desktop DAX 查询成功显示 49,008、6,876,303.63、30,284.84、6,906,588.47、140.31、464；国家分布 47,791/1,217；航空退货员工及笔数 198/3、362/6、348/20。三项查询截图存于 `Evidence/`。
+- Power BI Desktop DAX 查询成功显示 49,008、6,876,303.63、30,284.84、6,906,588.47、140.31、464；国家分布 47,791/1,217；航空退货员工及笔数 198/3、362/6、348/20。查询截图及列属性截图存于 `Evidence/`。
 - CSV 为 UTF-8 BOM。导入 Excel 时将 EMPID、交易号、ZIP 明确设为文本，避免自动转换。
 
 ## 桌面验收清单（未执行项目不得勾为 PASS）
 
 1. 打开副本，截图记录应用版本及 8 页标签；不刷新数据源。
 2. 在 DAX 查询视图运行 Desktop_Validation.dax；将结果截图保存到 Evidence/，核对 49,008、6,876,303.63、30,284.84、464、47,791、1,217。
-3. Model/Table view 逐项核对属性、Scatter 公式与系统日期表。将 TAX 格式设为两位小数后保存副本，重开并复核。
+3. 已在 Power BI Desktop Column tools 复核 EMPID、TRANSACTION NUMBER (T#)、ZIP 与 TAX；TAX 为 Decimal number、小数位 2，保存交付 PBIX、关闭并重新打开后仍为两位小数（`Evidence/10_TAX_2dp_Reopened.png`）。模型元数据/Scatter 公式/系统日期表检查见上文。
 4. 在原索引 7 页面检查 USA 页面筛选器；用同条件查询验证笔数。不要把 DAX 查询的上下文当作已验证页面交互。
 5. 检查 8 页、无地图、P6 scatter >=100；无临时测试页。关闭文件后重新提取，确认原始 49,008 行及 3 个 Scatter 公式未变化。
 6. M2 独立复算，M8 独立打开并签收。当前二者均 NOT_RUN。
