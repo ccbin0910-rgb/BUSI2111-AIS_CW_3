@@ -8,4 +8,4 @@
 4. 区分老师的明文要求、本组推断与待确认假设。未在实际应用中验证的功能不能写成 PASS；记录实际检查、未测范围和已知限制。AI 不虚构组员参与或测试结果。
 5. 每轮实质修改新增一条 handoff_logs/entries/*.sql，不修改旧日志，也不提交共用 SQLite 缓存。日志填写 ai_tool、改动、依据、假设、验证与交接重点；运行 --check --summary。
 6. 需要对方协助时，写清对方需要的输入版本、任务、交付物和验收依据。由用户或相应 Agent 转达；不要假装已向另一 Agent 发出消息。
-7. GitHub 仓库尚未连接。后续发布时先列出改动清单并取得用户确认，再 commit/push；未推送不得声称远端已同步。初始本地 bootstrap commit 是本次工作树配置的一部分。
+7. GitHub 远端已连接至 https://github.com/ccbin0910-rgb/BUSI2111-AIS_CW_3 。main、agent/codex、agent/antigravity 和 role/M1–M8 已建立。后续发布仍须先列出改动清单并取得用户确认，再 commit/push；未推送不得声称远端已同步。

@@ -14,6 +14,8 @@ Assignment 3 的评分标准 PDF 已从用户 Downloads 文件夹复制到 Assig
 
 ## 双 Agent 工作环境
 
-本目录是 CW3 的主仓库。Codex 和 Antigravity 使用独立 Git worktree 与独立分支，详情见 AGENTS.md 和 COLLABORATION_WORKTREE_GUIDE.md。GitHub 远端尚未连接；任务分析、思考边界与八人分工待单独制定。
+本目录是 CW3 的主仓库。Codex 和 Antigravity 使用独立 Git worktree 与独立分支，详情见 AGENTS.md 和 COLLABORATION_WORKTREE_GUIDE.md。GitHub 远端已连接；任务分析、思考边界与八人分工目前属于 Antigravity 的 DOCS_ONLY 草稿，尚待 Power BI Desktop 实测与组员确认。
 
-Codex 工作树：D:\.codex\worktrees\cw3-codex\AIS_CW_3（agent/codex）。Antigravity 工作树：D:\.codex\worktrees\cw3-antigravity\AIS_CW_3（agent/antigravity）。两者均已从本地 main 初始化；当前没有 GitHub origin。
+Codex 工作树：D:\.codex\worktrees\cw3-codex\AIS_CW_3（agent/codex）。Antigravity 工作树：D:\.codex\worktrees\cw3-antigravity\AIS_CW_3（agent/antigravity）。两者均已连接 GitHub origin；八条成员工作分支 role/M1–M8 已建立，当前均以 main 的同一提交为基线。
+
+Antigravity 规划草稿入口：[00 总览与待核实清单](workspaces/Antigravity/00_先读我_总览与待核实清单.md)。当前仅为文档方案，D1–D5 仍待核实。
