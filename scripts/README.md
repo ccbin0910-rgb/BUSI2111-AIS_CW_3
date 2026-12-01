@@ -21,6 +21,6 @@ python -X utf8 scripts/verify_cw3_repo.py --pbix "workspaces/R7_Integration/Grou
    - 禁地图检查（发现任何 `map`/`filledMap`/`azureMap`/`shapeMap` 即报错）；
    - Problem 6 散点图保留 `ScatterNumberTransactions >= 100` 筛选器检查；
    - Page 7 预置 `COUNTRY='USA'`（`D3` 陷阱）提示；
-   - Problem 6 / Problem 7 文本框英文词数 `<= 600 words` 检查（自动忽略占位提示文本）。
+   - Problem 6 / Problem 7 文本框英文词数 `<= 600 words` 检查（按含 `Problem 6` 或 `Problem 7` 的页名逐页合计，自动忽略占位提示文本）。若同一题分布在多页，M8 须按 `03` 的 `U10` 汇集全部解释文字，核对该题总词数。
 5. **独立洞察草稿词数检查**：如 `workspaces/` 存在 `P6_P7_Narratives*.md`，检查 `## Problem 6` 与 `## Problem 7` 各自 `<= 600 words`。
 6. **边界纯度与 `.gitignore` 检查**：确认 `05_AI思考约束边界_课程对齐Prompt.md` 不含 CW1/CW2 规则词，且 `.gitignore` 忽略本地缓存及 Antigravity 运行时归档目录。

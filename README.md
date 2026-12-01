@@ -26,7 +26,7 @@
 
 ## 当前进度
 
-GitHub 已有 `main`、`role/M1`–`role/M8` 及两条 Agent 辅助分支。八条成员分支目前仍与 `main` 同一基线提交，**没有组员交付或回执可宣称完成**。目前文档是 `DOCS_ONLY` 规划；D1–D3 的 Power BI Desktop 实测、D4 提交要求核对及 D5 真实组员认领仍待完成。
+GitHub 已有 `main`、`role/M1`–`role/M8` 及两条 Agent 辅助分支。各角色以交接方给出的固定提交为准。当前共享材料尚无组员交付或回执可供签收。目前文档是 `DOCS_ONLY` 规划；D1–D3 的 Power BI Desktop 实测、D4 提交要求核对及 D5 真实组员认领仍待完成。
 
 ## 文件导航
 
@@ -35,6 +35,7 @@ GitHub 已有 `main`、`role/M1`–`role/M8` 及两条 Agent 辅助分支。八�
 | [AGENTS.md](AGENTS.md) | 每位成员及 AI 的分支、主动交接、证据和推送规则 |
 | [AI_AGENT_ONBOARDING.md](AI_AGENT_ONBOARDING.md) | 八位组员给各自本地或网页 AI 的启动教程 |
 | [COLLABORATION_WORKTREE_GUIDE.md](COLLABORATION_WORKTREE_GUIDE.md) | 多机 Git 操作、二进制交付与日志查询 |
+| [Assessment 3 Lab Seminar 交叉校验报告](<Assessment 3 Lab Seminar交叉校验报告.docx>) | 课堂纪要、作业原件与起始模板的逐题核对，含本次规范修订和待实测项 |
 | [00 总览](00_先读我_总览与待核实清单.md) | 官方要求、D1–D5 与放行门槛 |
 | [01 要求解析](01_指南深度解析与批判性对比报告.md) | CW3 要求、依据与设计取舍 |
 | [02 技术蓝图](02_最终版PowerBI架构蓝图与技术规范.md) | Power BI 字段、度量值与页面工作方案 |

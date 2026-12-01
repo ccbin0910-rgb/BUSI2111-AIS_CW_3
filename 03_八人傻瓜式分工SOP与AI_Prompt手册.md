@@ -1,6 +1,6 @@
 # 八人分工 SOP 与 AI 辅助手册（Power BI 版）
 
-版本：2026-12-01 R2。面向首次使用 MS Power BI 的组员；本手册是执行与交接说明，不保证固定工时或成绩。八位成员按 [AGENTS.md](AGENTS.md) 使用 `role/M1`–`role/M8` 固定分支与独立目录，AI 仅协助对应成员。设备预设为 **`1 macOS + 7 Windows`**（`Member 2` 为 **macOS**，其余 `Member 1, 3–8` 为 **Windows**）；若小组实际设备分布不同，由组长按“不改字段名与度量值口径”的原则调配人员。统一以 [02 Power BI 技术蓝图](02_最终版PowerBI架构蓝图与技术规范.md) 的页面命名、字段汇总规则及度量值 `M01`–`M11` 为准；当前角色编号尚未绑定真实同学姓名，D5 待确认。
+版本：2026-12-01 R3。面向首次使用 MS Power BI 的组员；本手册是执行与交接说明，不保证固定工时或成绩。八位成员按 [AGENTS.md](AGENTS.md) 使用 `role/M1`–`role/M8` 固定分支与独立目录，AI 仅协助对应成员。设备预设为 **`1 macOS + 7 Windows`**（`Member 2` 为 **macOS**，其余 `Member 1, 3–8` 为 **Windows**）；若小组实际设备分布不同，由组长按“不改字段名与度量值口径”的原则调配人员。统一以 [02 Power BI 技术蓝图](02_最终版PowerBI架构蓝图与技术规范.md) 的页面命名、字段汇总规则及度量值 `M01`–`M11` 为准；当前角色编号尚未绑定真实同学姓名，D5 待确认。
 
 ## 0. 一页交接清单
 
@@ -12,7 +12,7 @@
 | `Member 4`（角色 4） | `Windows` | `v0_Baseline_Inspected.pbix`、`KPI_Calculation_Spec.md`、`Reconciliation_Workbook.xlsx`、02 §7（`M05`–`M07`） | 在独立副本 `v1_P4_P5.pbix` 完成 `Problem 4`（航空退货 `>=3` 员工表 + 下钻明细表）与 `Problem 5`（FY17-18 自建 `OVERSPENT` 度量值表，降序） | P4 命中 `348(20)/362(6)/198(3)` 且点击 `198` 右表精准 Filter 3 笔明细；P5 锁死 `2017-07-01..2018-06-30` 与 `Member 2` 对账一致 | `Member 2`、`Member 8` | `Member 1`、`Member 2` |
 | `Member 5`（角色 5） | `Windows` | `v0_Baseline_Inspected.pbix`、`Model_Baseline_Freeze.md`、`P6_P7_Narratives_Draft.md` | 在独立副本 `v1_P6.pbix` 核验 `Problem 6 Analysis` 散点图（`>=100` 笔、`Scatter*` 口径与 P3 一致）、支持下钻/Tooltip，并嵌入 `<=600` 词分析文本框 | 散点图保留 `ScatterNumberTransactions >= 100` 且气泡数值与 P3 一致；文本框无遮挡截断、英文词数 `<=600` | `Member 6`、`Member 2` | `Member 2`、`Member 6` |
 | `Member 6`（角色 6） | `Windows` | `v0_Baseline_Inspected.pbix`、`Model_Baseline_Freeze.md`、`P6_P7_Narratives_Draft.md`、02 §7/§9（`E1`–`E4`, `M08`–`M11`） | 在独立副本 `v1_P7.pbix` 构建 `Problem 7 Your own dashboard`（及视需要 `Problem 7 (if needed)`），审计并处置 `COUNTRY IN ('USA')`（`D3`），无地图且嵌入 `<=600` 词发现文本框 | 至少 2 条有价值发现有交互视觉支撑；`COUNTRY` 范围在图题与文本写明；全页零地图；词数 `<=600` | `Member 5`、`Member 2` | `Member 2`、`Member 7` |
-| `Member 7`（角色 7） | `Windows` | `v0_Baseline_Inspected.pbix` 及经复核的 `v1_P1_P3.pbix`、`v1_P4_P5.pbix`、`v1_P6.pbix`、`v1_P7.pbix` | 作为**唯一集成者**将度量值与 Pages 0–7 视觉对象统一合入 `GroupNo_dataanalytics.pbix`，统一 `1280×720` 主题样式、对齐与页面交互 | 8 页及以上画布完整、无断链公式或临时测试页、视觉统一、总计行与筛选器状态全部复核 | `Member 8`、`Member 1` | `Member 1`、`Member 8` |
+| `Member 7`（角色 7） | `Windows` | `v0_Baseline_Inspected.pbix` 及经复核的 `v1_P1_P3.pbix`、`v1_P4_P5.pbix`、`v1_P6.pbix`、`v1_P7.pbix` | 作为**唯一集成者**将度量值与回答七题所用的视觉对象统一合入 `GroupNo_dataanalytics.pbix`，统一 `1280×720` 主题样式、对齐与页面交互 | 七题覆盖完整、按需使用 P7 备用页、无断链公式或临时测试页、视觉统一、总计行与筛选器状态全部复核 | `Member 8`、`Member 1` | `Member 1`、`Member 8` |
 | `Member 8`（角色 8） | `Windows` | 候选 `GroupNo_dataanalytics.pbix`、`Reconciliation_Workbook.xlsx`、[评分标准 PDF](<Assignment_3/Grading Rubrics Assignment 3 - MS POWER BI.pdf>) | 在**另一台 Windows 电脑**执行 `U01`–`U12` 独立端到端 QA、词数统计、`COUNTRY='USA'` 与无地图扫描，完成 4×25 评分表签收与 Moodle 上传回验 | `U01`–`U12` 逐条记录实测结果与截图；未测项绝不虚标 `PASS`；Moodle 上传后下载回测可打开 | `Member 1`、`Member 2` | 组长、`Member 7` |
 
 所有人都必须至少交付一个可独立检查的成果；AI 可以协助编写 DAX、搭建 Excel/Python 对账公式与润色英文，但必须由对应角色本人理解原理、在各自环境实际运行/复算并能够口头解释。严禁预先承诺“一小时做完”，也不得以 AI 静态审阅代替真实测试。
@@ -74,11 +74,11 @@ AI Prompt：
   1. **发布口径规范 `KPI_Calculation_Spec.md`**：根据 `Member 1` 对 `D1`–`D3` 的实测证据，正式冻结全组计算口径：确认 `Total Amount Spent` 使用 `AMOUNT` 还是 `AMOUNT + TAX`（并确保 Problem 3 原文 `$AMOUNT` 独立无误）、锁定航空类别准确字符串、锁定 Problem 5 财年闭区间 `2017-07-01` 至 `2018-06-30` 与 `$50,000` 阈值定义，并明确 Page 7 `COUNTRY` 筛选处置方案。
   2. **构建独立对账工作簿 `Reconciliation_Workbook.xlsx`**（或附带可复现 Python 脚本）：基于 `Baseline_Summary_Exports/` 独立重算并建立期望基准表：
      - Problem 1：`49,008`、`6,876,303.63`、`140.31`（`6,876,303.63 / 49,008`）、`464`；
-     - Problem 2 & 3：全部分类支出加总严格等于 P1 总支出、笔数加总等于 `49,008`，给出按总额降序（P2）与按笔数降序（P3）的基准排序表；
+     - Problem 2 & 3：P2 类别支出按 D2 口径加总对 P1。P3 各类税前总额与笔均额对税前导出，类别笔数合计 `49,008`。分别按支出（P2）与笔数（P3）降序；
      - Problem 4：核验航空退货 `>= 3` 笔的员工恰好为 `EMPID 348 (20)`、`362 (6)`、`198 (3)`，且 `198` 的 3 笔合计 `-4,117.21`；
      - Problem 5：在 `2017-07-01..2018-06-30` 汇总表独立算出全部 `FY总额 > 50,000` 的 `EMPID` 名单与 `OVERSPENT = FY总额 - 50,000` 降序参考表；
      - Problem 6：筛出笔数 `>= 100` 的类别列表，核对其笔数与笔均金额。
-  3. **撰写与校准英文分析定稿 `P6_P7_Narratives_Draft.md`**：收到 `Member 5`（P6）与 `Member 6`（P7）发来的实测截图与导出明细后，分别为 Problem 6（散点图 **至少 2 条商业洞察**）与 Problem 7（自主仪表板 **至少 2 条有价值发现**，契合 `Grading Rubrics` `Data analysis 25–21` 最高档要求）撰写精炼英文分析；**每条洞察必须直接引用图上可核对的真实数值，结合指南 p.2 P-Card 收益与侦测性控制边界**，并用词数统计工具确认两段各自严格 **`<= 600 words`**（推荐控制在 `520–580` 词安全区间）。
+  3. **撰写与校准英文分析定稿 `P6_P7_Narratives_Draft.md`**：收到 `Member 5`（P6）与 `Member 6`（P7）发来的实测截图与导出明细后，分别为 Problem 6（散点图 **至少 2 条商业洞察**）与 Problem 7（自主仪表板 **至少 2 条有价值发现**，契合 `Grading Rubrics` `Data analysis 25–21` 最高档要求）撰写精炼英文分析；**每条洞察必须直接引用图上可核对的真实数值，结合指南 p.2 P-Card 收益与侦测性控制边界**，并用词数统计工具确认两段各自严格 **`<= 600 words`**，P7 若跨页则合并计词。
   4. **履行跨岗位交叉复核职责**：负责核对 `Member 1` 基线摘要、`Member 3`（P1–P3）、`Member 4`（P4–P5）、`Member 5`（P6）、`Member 6`（P7）及 `Member 8` 终验页面的输出数字，确保无口径漂移或 AI 幻觉结论。
 - **独立复核人（Independent Cross-Reviewer）**：`Member 5`（核对 P6 英文分析中的每个数字与散点图完全一致）、`Member 8`（核查 `Reconciliation_Workbook.xlsx` 计算公式与 P6/P7 各自英文词数 `<= 600 words`）。
 - **验收检查**：`Reconciliation_Workbook.xlsx` 可由任一组员在 Excel 打开重算；P1–P5 对账差异记录在案；`P6_P7_Narratives_Draft.md` 附带精确词数统计且每处数字均标明来自哪张导出表/截图。
@@ -89,7 +89,7 @@ AI Prompt：
 以下是 Member 1 导出的 Baseline_Summary_Exports 摘要数据 / Member 5 & 6 的刷新图表导出表：[在此粘贴真实摘要数据与口径决定]。
 请依据 02 技术蓝图、05 思考边界与 Grading Rubrics（Data analysis 25 分最高档要求）帮我完成两件事：
 1. 独立复算 Problem 1–5 汇总预期（含 FY17-18 超 $50,000 的 OVERSPENT 排序清单），指出任何四舍五入尾差或筛选口径风险；
-2. 基于以上真实图表的观测数字，起草 Problem 6（至少 2 条散点图洞察）或 Problem 7（至少 2 条管理发现）的英文分析草稿，严格控制各自 <= 580 words（绝不超过 600 words），结合 NASDAX P-Card 治理与侦测性控制边界，不得编造图中未出现的数字或夸张的“已捕获舞弊”结论，并附词数统计。
+2. 基于以上真实图表的观测数字，起草 Problem 6（至少 2 条散点图洞察）或 Problem 7（至少 2 条管理发现）的英文分析草稿，每题全部分析文字合计 <= 600 words，结合 NASDAX P-Card 治理与侦测性控制边界，不得编造图中未出现的数字或夸张的“已捕获舞弊”结论，并附词数统计。
 ```
 
 ## 4. 成员 3（Member 3）：Problems 1–3 核心 KPI 卡片与类别绩效表
@@ -102,10 +102,10 @@ AI Prompt：
   2. 按照 `02` 第七节与 `KPI_Calculation_Spec.md` 新建显式度量值：`M01 Total Transactions`、`M02 Total Amount Spent`（按 `D2` 确认口径；若 P1 为含税而 P3 为税前，另建 `M02b_AmountOnly = SUM(TRANSACTIONS[AMOUNT])`）、`M03 Average Amount per Transaction`、`M04 Total Cardholders`。金额统一设为两位小数（`$#,##0.00` 或 `#,##0.00`），整数设为 `#,##0`。
   3. **构建 `Page 0 (Problem 1)`**：添加 4 张 `Card` 视觉对象分别绑定 `M01`–`M04`，调整字号与标题清晰度，确认精确显示 **`49008`**（或 `49,008`）、**`6,876,303.63`**、**`140.31`**、**`464`**（参见指南 p.4 示例）。
   4. **构建 `Page 1 (Problem 2)`**：添加 `Table` 视觉对象，拖入 `TRANSACTIONS[CATEGORY]` 与 `M02`，点击列头按 `M02` **从高到低（降序）**排序，核对 Total 行等于 P1 总支出。
-  5. **构建 `Page 2 (Problem 3)`**：添加 `Table` 视觉对象，拖入 `TRANSACTIONS[CATEGORY]`、`M01 Total Transactions`、`TOTAL EXPENSES ($AMOUNT)`（使用 `SUM(AMOUNT)` 口径）及 `Average ($) per Transaction`，按 `M01 Total Transactions` **从高到低（降序）**排序。
+  5. **构建 `Page 2 (Problem 3)`**：添加 `Table` 视觉对象，拖入 `TRANSACTIONS[CATEGORY]`、`M01 Total Transactions`、`TOTAL EXPENSES ($AMOUNT)`（使用 `SUM(AMOUNT)` 口径）及税前笔均额（税前总额除以已核准的交易笔数），按 `M01 Total Transactions` **从高到低（降序）**排序。
   6. 确认 Pages 0–2 均无意外页面/报表筛选器，将 P2/P3 表格 `Export data` 导出 CSV 与清晰截图发给 `Member 2` 对账，交付 `v1_P1_P3.pbix`。
 - **独立复核人（Independent Cross-Reviewer）**：`Member 2`（核对导出 CSV 与 `Reconciliation_Workbook.xlsx` 零偏差）、`Member 8`（检查度量值命名、排序方向与两位小数格式）。
-- **验收检查**：P1 四项精确命中指南示例；P2/P3 总计行与 P1 完全一致（或清楚记录 `D2` 口径差异）；无 ID 求和错误。
+- **验收检查**：P1 四项精确命中指南示例；P2 与 P1 同口径对账，P3 与税前金额、笔数及笔均额基准对账；无 ID 求和错误。
 
 AI Prompt：
 ```text
@@ -132,7 +132,7 @@ AI Prompt：
   3. **构建 `Page 4 (Problem 5)`**：
      - 新建 `M06 FY17_18 Total Spent`（显式 `DATESBETWEEN(TRANSACTIONS[DATE], DATE(2017,7,1), DATE(2018,6,30))`）与官方点名自建的 **`M07 OVERSPENT`**（按 `EMPID` 聚合后与 `50000` 比较，遵循 `02` §7.2 `HASONEVALUE` 或 `SUMX` 规范）。
      - 建 `Table` 视觉对象，放入 `EMPID`（`Don't summarize`）、`M06 FY17_18 Total Spent`、`OVERSPENT`，设置视觉筛选 `OVERSPENT > 0`，按 `OVERSPENT` **从高到低（降序）**排序。
-     - 检查表格 `Total` 行数值语义（确保不把全机构总支出减 `50,000` 当作总计），导出 P5 表格 CSV 发给 `Member 2` 逐人核对，交付 `v1_P4_P5.pbix`。
+     - 检查表格 `Total` 行数值语义（确保不把全机构总支出减 `50,000` 当作总计），导出 P5 表格 CSV 发给 `Member 2` 逐人核对，交付 `v1_P4_P5.pbix`。课堂纪要提到的超额条形图可作补充，保留逐人清单和自建度量值。
 - **独立复核人（Independent Cross-Reviewer）**：`Member 2`（逐行核对 P4 明细与 P5 超标员工名单及 `OVERSPENT` 金额）、`Member 8`（复核 `Edit interactions` Filter 模式及 `M06`/`M07` 财年闭区间公式）。
 - **验收检查**：P4 左表仅 3 人、点击 `198` 精准展示 3 笔；P5 `OVERSPENT` 为独立显式 DAX 度量值、财年严格限定 `2017-07-01..2018-06-30`、与 `Reconciliation_Workbook.xlsx` 零偏差。
 
@@ -155,7 +155,7 @@ AI Prompt：
   1. 复制 `v0_Baseline_Inspected.pbix` 为 `v1_P6.pbix`，打开 `Page 5 (Problem 6 Analysis)`。
   2. **核验既有散点图（`scatterChart`）**：确认 X 轴=`ScatterNumberTransactions`、Y 轴=`ScatterAverageAmount`、Values/Details=`CATEGORY`、颜色渐变=`Scattersumamount`（`#fae99f`→`#be4a47`），确认视觉级筛选器 **`ScatterNumberTransactions >= 100`** 完整存在且未被误删。
   3. **交叉校准散点坐标**：导出散点图底层数据（`... -> Export data`），核对其中的交易笔数、平均金额与总额是否与 Problem 3 一致（仅剔除 `< 100` 笔的小类）；若发现起始 `Scatter*` 公式存在特殊过滤（源于 `D1`），立即记录并通知 `Member 2`。
-  4. **增强交互可读性（不破坏原图口径）**：可在散点图 `Tooltips` 加入 `Total Amount Spent` / `Total Cardholders` 等辅助字段，或添加辅助下钻说明，方便答辩/评分演示查看极端类别背后明细（`Creative and Critical Thinking` 加分项，但不得改变主图 X/Y 轴与 `>=100` 筛选）。
+  4. **增强交互可读性（不破坏原图口径）**：可在散点图 `Tooltips` 加入 `Total Amount Spent` / `Total Cardholders` 等辅助字段，或添加辅助下钻说明，方便答辩/评分演示查看极端类别背后明细。Tooltip 属于组内可选设计，保留原图的 X/Y 轴、颜色含义与 `>=100` 筛选。
   5. 将散点图高清截图与导出表发给 `Member 2` 撰写/校准洞察；收到 `Member 2` 终稿后，选中右侧 `textbox`，删除占位提示 `"Type your analysis here:"`，填入定稿英文分析（包含 **至少 2 条有数据支撑的商业洞察**），调整字体/行距确保一屏完整可读、无滚动条截断，且独立检查词数 **`<= 600 words`**。交付 `v1_P6.pbix`。
 - **独立复核人（Independent Cross-Reviewer）**：`Member 6`（核对图表可读性、Tooltip 交互及无排版遮挡）、`Member 2`（逐字核对文本框内每项数据与散点图完全匹配且 `<= 600 words`）。
 - **验收检查**：`ScatterNumberTransactions >= 100` 筛选器完好；文本框词数 `<= 600 words`；至少两条聚焦高总额/高笔均/高频低额类别的决策洞察（如采购集中度、差旅/大宗品控或返利谈判）。
@@ -178,10 +178,10 @@ AI Prompt：
 - **具体操作与交付物**：
   1. 复制 `v0_Baseline_Inspected.pbix` 为 `v1_P7.pbix`。
   2. **第一优先级——审计并处置 `D3` 陷阱**：切换到 `Page 7 (Problem 7 (if needed))`，检查右侧 `Filters on this page` 中预置的 **`TRANSACTIONS.COUNTRY IN ('USA')`**。结合 `Member 1` 查明的 `COUNTRY` 真实取值（`'US'` vs `'USA'` vs `'INT'`），做出明确处置：
-     - 若分析全公司交易（推荐），**显式移除该页面筛选器**；
-     - 若专门构建“美国本土 vs 国际交易”对比页或仅分析美国本土，必须在页面主标题、卡片副标题及文本框中**醒目标注口径范围**，严禁“带着 `'USA'` 筛选器却声称分析全公司”。若不用 Page 7，请勿留存空白占位页误导阅卷。
-  3. **落地 `E1`–`E4` 中的 2–3 个高价值业务视角**（紧扣 `Grading Rubrics` `Data analysis 25` 需 **至少 2 条有价值发现** 与 `Creative and Critical Thinking 25` 需易下钻/美观/创新）：
-     - 从 `02` 第九节 `E1`（P-Card 合规与拆单/高退货/税负异常侦测）、`E2`（FY17-18 至 FY18-19 月度走势与 6 月底财年结账异动）、`E3`（`US` vs `INT` 及州/商户集中度对比——**严禁使用地图**，改用柱状图/条形图/Treemap/Matrix）、`E4`（Top-N 供应商帕累托集中度与返利/议价机会）中精选 2–3 个主题在 `Page 6 (Problem 7 Your own dashboard)`（及视需要 `Page 7`）搭建图表，按需启用 `M08`–`M11` 度量值。
+     - 若分析全公司或对比美国与国际交易，**移除仅保留 `USA` 的页面筛选器**，对照 `COUNTRY` 导出验证两类均纳入；
+     - 若仅分析美国交易，在确认实际编码后保留对应筛选，并在标题和分析文字标注范围。每张图记录筛选前后笔数。备用页按需使用，清理空白占位。
+  3. **选择有证据支持的业务问题**（紧扣 `Grading Rubrics` `Data analysis 25` 需 **至少 2 条有价值发现** 与 `Creative and Critical Thinking 25` 需易下钻/美观/创新）：
+     - 从 `02` 第九节 `E1`（P-Card 合规与拆单/高退货/税负异常侦测）、`E2`（FY17-18 至 FY18-19 月度走势与 6 月底财年结账异动）、`E3`（`US` vs `INT` 及州/商户集中度对比——**严禁使用地图**，改用柱状图/条形图/Treemap/Matrix）、`E4`（Top-N 供应商帕累托集中度与返利/议价机会）中选择合适主题，在 `Page 6 (Problem 7 Your own dashboard)`（及视需要 `Page 7`）搭建图表，按需启用 `M08`–`M11` 度量值。
      - 添加实用交互控件（如 `CATEGORY`、`COUNTRY`、月份切片器 Slicer，或右键 Drill-through / Tooltip 详情），并验证任意切片点击后视觉联动正确；**若为趋势图新增可选 `DimDate_FY`，必须通知 `Member 7/8` 并复测确认不破坏 P1–P6 任何数值**。
   4. **绝对合规红线**：全页**零地图控件**（遵守指南 p.3 `You do not need to create any maps` 与 `Week_08/week8_powerBI_productsales.pdf` p.5 地图受限提示）。
   5. 将清晰截图与关键导出数据发给 `Member 2` 撰写/校验发现文本；把定稿写入右侧 `textbox`（替换 `"Explain your discover from this dashboard here:"`），确认排版美观无遮挡、每个数字与图一致且词数 **`<= 600 words`**。交付 `v1_P7.pbix`。
@@ -240,15 +240,15 @@ AI Prompt：
 | `U01` | 基线与模型完整性 | 打开 `Model view` / `Table view` 核对 `TRANSACTIONS` 行数、11 列、`Applied steps` 与列汇总属性 | 总行数 `49,008`、卡主 `464`、未在 Power Query 删掉退货行；`EMPID`、`T#`、`ZIP` 均为 `Don't summarize` |
 | `U02` | `D1`–`D5` 闭环核查 | 对照 [00 总览](00_先读我_总览与待核实清单.md) 逐条查验 `D1`–`D5` 核实结论与文档一致 | `D1`–`D3` 有桌面端实测记录；`D4`（真实 `GroupNo` 与 Moodle 提交要求）与 `D5` 已确认 |
 | `U03` | Problem 1 基准命中 | 查看 `Page 0 (Problem 1)` 4 张 Card 数值与格式 | 精确显示 `49008`、`6,876,303.63`、`140.31`、`464`（口径与 `D2` 锁定一致） |
-| `U04` | Problem 2 & 3 对账与排序 | 导出 P2、P3 表格数据，与 `Reconciliation_Workbook.xlsx` 逐行比对 | 总额与 `49,008` 笔数零偏差；P2 按总额降序；P3 按笔数降序且金额列对齐 `$AMOUNT` |
+| `U04` | Problem 2 & 3 对账与排序 | 导出 P2、P3 表格数据，与 `Reconciliation_Workbook.xlsx` 逐行比对 | P2 按 D2 口径核对总支出并按金额降序。P3 逐类核对税前总额、笔均额和笔数，按笔数降序且全量合计 `49,008` 笔 |
 | `U05` | Problem 4 航空退货下钻 | 检查左表人数与笔数；依次点击 `348`、`362`、`198` 观察右表联动 | 左表仅 `348 (20)`、`362 (6)`、`198 (3)`；点击 `198` 时右表精准 Filter 出 `9124 / 33878 / 33879` 3 笔（非灰显 Highlight） |
 | `U06` | Problem 5 财年与 `OVERSPENT` | 审查 `M06`/`M07` DAX 公式、`Page 4` 视觉筛选、排序及 Total 行 | 严格限定 `2017-07-01..2018-06-30` 与 `$50,000` 阈值；超标员工与金额同 `Member 2` 零偏差；按 `OVERSPENT` 降序 |
 | `U07` | Problem 6 散点图与筛选 | 检查 `Page 5 (Problem 6 Analysis)` 散点图属性、筛选器与文本框 | 保留 `ScatterNumberTransactions >= 100`；点位数值与 P3 对应类别吻合；分析含 `>=2` 条洞察且无遮挡 |
-| `U08` | Problem 7 `COUNTRY` 筛选与交互 | 逐一检查 `Page 6` 与 `Page 7` 的 `Filters on this page` 及所有切片器/下钻交互 | `COUNTRY IN ('USA')` 陷阱已明确清除或标明范围；所有切片器、交叉筛选与 Tooltip 响应正常无报错或空白 |
+| `U08` | Problem 7 `COUNTRY` 筛选与交互 | 在全部已使用的 P7 页面逐一核对页面筛选及切片器/下钻交互 | `COUNTRY IN ('USA')` 陷阱已明确清除或标明范围；所有切片器、交叉筛选与 Tooltip 响应正常无报错或空白 |
 | `U09` | 禁用地图全局扫描 | 逐页检查报表中所有页面的全部视觉对象类型 | 零 `Map` / `Filled Map` / `Azure Map` 控件（100% 符合指南 p.3 与 Week 8 教程 p.5） |
-| `U10` | 文本词数与数字真实性 | 复制 Problem 6 与 Problem 7 文本框全文用 Word / 脚本统计英文词数，并逐个数字对照图表 | 两段各自严格 **`<= 600 words`**；文中每项金额/百分比/笔数均可在当前刷新图表直接找到，无“占位废话”残留 |
+| `U10` | 文本词数与数字真实性 | 分别汇集 P6、P7 各自所有页面的解释文字，用 Word 或脚本按题计词并核对图表数字 | 两段各自严格 **`<= 600 words`**；文中每项金额/百分比/笔数均可在当前刷新图表直接找到，无“占位废话”残留 |
 | `U11` | **跨机 Windows 打开复测** | 在**另一台 Windows 电脑**本地非同步盘打开最终 `GroupNo_dataanalytics.pbix`，切换全部页面与切片器 | 无断链、无缺失字体/控件警示、无需额外本地文件链接、所有页面加载完整 |
-| `U12` | `4×25` 评分表与 Moodle 回执 | 对照评分标准 4 个维度（各 25 分）逐条签收；核对文件名、截止时间（`2026-12-11 15:00`）、上传并从 Moodle 下载回开验证 | 命名精确为 `GroupNo_dataanalytics.pbix`；依课程政策如实处理 AI 声明（若 `D4` 要求）；从 Moodle 下载回本地可正常打开并保留上传回执 |
+| `U12` | `4×25` 评分表与 Moodle 回执 | 对照评分标准 4 个维度（各 25 分）逐条签收；上传前核对文件名和截止时间（`2026-12-11 15:00`）。提交人上传后由 M8 留存回执并下载回开，补全本项 | 命名精确为 `GroupNo_dataanalytics.pbix`；依课程政策如实处理 AI 声明（若 `D4` 要求）；从 Moodle 下载回本地可正常打开并保留上传回执 |
 
 ### 9.2 `4×25` 评分标准终审签收要点（`Grading Rubrics Assignment 3 - MS POWER BI.pdf` p.1；`Lab/Session 3` Slide 17）
 

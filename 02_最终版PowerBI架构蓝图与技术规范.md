@@ -1,6 +1,6 @@
 # NASDAX P-Card｜Power BI 架构蓝图与技术规范（工作版）
 
-版本：2026-12-01 R1。保留“最终版”命名以便对齐 CW2 交付文档结构，不代表已通过 Windows Power BI Desktop 实测验收。本规范以 [指南原文](<Assignment_3/Group Project Assignment 3 - MS POWER BI.pdf>)、[评分标准](<Assignment_3/Grading Rubrics Assignment 3 - MS POWER BI.pdf>)、[起始 .pbix](<Assignment_3/Group Project Assignment 3 - POWER BI FILE.pbix>) 与 `Week_08` / `Lab/Session 3` 为依据，是组内推荐实现方案而非唯一官方模板；所有尚未在 Windows Power BI Desktop 打开 `DataModel` 验证的内部属性一律标注为 `待核实`。
+版本：2026-12-01 R2。保留“最终版”命名以便对齐 CW2 交付文档结构，不代表已通过 Windows Power BI Desktop 实测验收。本规范以 [指南原文](<Assignment_3/Group Project Assignment 3 - MS POWER BI.pdf>)、[评分标准](<Assignment_3/Grading Rubrics Assignment 3 - MS POWER BI.pdf>)、[起始 .pbix](<Assignment_3/Group Project Assignment 3 - POWER BI FILE.pbix>) 与 `Week_08` / `Lab/Session 3` 为依据，是组内推荐实现方案而非唯一官方模板；所有尚未在 Windows Power BI Desktop 打开 `DataModel` 验证的内部属性一律标注为 `待核实`。
 
 ## 一、依据、假设与提交门槛
 
@@ -21,7 +21,7 @@
   - `D4`：正式组号 `GroupNo` 及 Moodle 是否仅提交单个 `.pbix`（指南仅写 `GroupNo_dataanalytics`，仓库 `handoff_logs/schema.sql` 保留了 `v_ai_coversheet_ledger` 以防课程要求 AI 声明表）。
   - `D5`：8 人中 `1 macOS (Member 2) + 7 Windows` 的真实成员认领与跨机截图/表格交接流程确认。
 
-**提交门槛**：必须全部覆盖 Problems 1–7，满足评分标准 `4 × 25 = 100` 分要求（特别是 `Data analysis` 最高档要求的“散点图 2 条洞察 + 自主仪表板 2 条有价值发现”），所有度量值经 `Member 2` 独立对账一致，Problem 6 与 Problem 7 各自 `<= 600` 词，且由 `Member 8` 在另一台 Windows 机器上实测通过 `U01`–`U12`。
+**提交门槛**：必须全部覆盖 Problems 1–7，满足评分标准 `4 × 25 = 100` 分要求（特别是 `Data analysis` 最高档要求的“散点图 2 条洞察 + 自主仪表板 2 条有价值发现”），所有度量值经 `Member 2` 独立对账一致，Problem 6 与 Problem 7 各自 `<= 600` 词，由 `Member 8` 在另一台 Windows 机器上完成 `U01`–`U11` 及 `U12` 的上传前核对。上传后用回执和下载回开结果补齐 `U12`。
 
 ## 二、Power BI 数据模型语义与报表页面架构
 
@@ -167,11 +167,11 @@ Power BI 作业使用真实全量数据集（无自编小样本），因此“�
 | 检查项 | 官方基准或独立验算逻辑 | 当前状态 |
 |---|---|---|
 | Problem 1 四张 Card | 必须精确匹配 `49008`、`6,876,303.63`、`140.31`、`464`；同时借此反推 `6,876,303.63` 属于 `AMOUNT` 还是 `AMOUNT+TAX` | `待核实（D1/D2，需 Member 1 桌面端运行）` |
-| Problem 2 & 3 类别汇总 | 所有类别支出之和必须严格等于 Problem 1 总支出；类别笔数之和必须等于 `49,008`；P2 按总额降序，P3 按笔数降序 | `待核实（由 Member 2 用导出 CSV 独立重算校验）` |
+| Problem 2 & 3 类别汇总 | P2 按 D2 核实的支出口径与 P1 对账，按总额降序。P3 按 `CATEGORY` 独立核对税前 `SUM(AMOUNT)`、交易笔数和税前笔均额，按笔数降序。全量类别笔数合计 `49,008`，仅在税口径相同时才将 P3 金额与 P1 对齐 | `待核实（由 Member 2 用导出 CSV 独立重算校验）` |
 | Problem 4 航空退货下钻 | 左表仅显示 `348 (20)`、`362 (6)`、`198 (3)` 共 3 人；点击 `198` 时右表精确显示上述 3 笔（合计 `-4,117.21`） | 官方样本已知；待 Windows 桌面端点击联动实测 |
 | Problem 5 FY17-18 `OVERSPENT` | 仅取 `2017-07-01 <= DATE <= 2018-06-30`；按 `EMPID` 聚合总额 `> 50,000`；`OVERSPENT = FY总额 - 50,000`；按 `OVERSPENT` 降序 | 具体超标员工名单与金额 `待核实（需 Member 1/2 对账）` |
 | Problem 6 散点图筛选 | 仅含 `ScatterNumberTransactions >= 100` 的类别；X/Y 坐标与 Problem 3 对应类别笔数与均额一致 | 预置视觉已在 `Report/Layout`；内部公式 `待核实 (D1)` |
-| Problem 7 词数与口径 | 自主仪表板指标与全表/`COUNTRY` 口径自洽（如保留 `'USA'`/`'US'` 筛选必须在文字明确界定范围）；文本框词数 `<= 600` | 待 `Member 6` 与 `Member 2` 产出后由 `Member 8` 核查 |
+| Problem 7 词数与口径 | 自主仪表板指标与全表/`COUNTRY` 口径自洽（如保留 `'USA'`/`'US'` 筛选必须在文字明确界定范围）；P7 全部页面的解释文字合计 `<= 600` | 待 `Member 6` 与 `Member 2` 产出后由 `Member 8` 核查 |
 
 ## 七、DAX 度量值与计算规范（M01–M11）
 
@@ -183,7 +183,7 @@ Power BI 作业使用真实全量数据集（无自编小样本），因此“�
 
 ### 7.2 核心业务度量值（Problems 1–5 必备）
 
-> 建议新建一个空白度量值展示表 `_Measures`（`Enter Data` 创建空表并隐藏占位列，仅作 `设计假设` 便于管理），或在 `TRANSACTIONS` 表下建立明确命名且统一格式的度量值。若 `D2` 确认总支出仅含 `AMOUNT`，所有 `[Total Amount Spent]` 直接引用 `TRANSACTIONS[AMOUNT]`；若 `D2` 确认含税，则将 `M02` 改为 `SUMX(TRANSACTIONS, TRANSACTIONS[AMOUNT] + TRANSACTIONS[TAX])`，同时为 Problem 3 单独保留税前 `M02b_AmountOnly`（因 P3 原文明确写 `TOTAL EXPENSES ($AMOUNT)`）。
+> 建议新建一个空白度量值展示表 `_Measures`（`Enter Data` 创建空表并隐藏占位列，仅作 `设计假设` 便于管理），或在 `TRANSACTIONS` 表下建立明确命名且统一格式的度量值。若 `D2` 确认总支出仅含 `AMOUNT`，所有 `[Total Amount Spent]` 直接引用 `TRANSACTIONS[AMOUNT]`；若 `D2` 确认含税，则将 `M02` 改为 `SUMX(TRANSACTIONS, TRANSACTIONS[AMOUNT] + TRANSACTIONS[TAX])`，P3 另用税前 `M02b_AmountOnly = SUM(TRANSACTIONS[AMOUNT])`，其笔均额用 `DIVIDE([M02b_AmountOnly], [Total Transactions])`。M1 先核实交易号唯一、金额空值及分母，M2 按同一范围逐类别复算。
 
 #### M01 `Total Transactions`
 ```dax
@@ -304,17 +304,17 @@ DIVIDE (
      - Page 4（Problem 5）必须核查 FY17-18 边界为闭区间 `2017-07-01..2018-06-30`，且 `OVERSPENT` 计算先按员工按财年汇总再减 `50,000`。
 3. **输出与跨环境复核控制（`Member 7`–`8` 负责）**：
    - **独立数值复算**：Problem 1–5 全部数字需与 `Member 2` 的 Excel/Python 对账表零差异（或解释清楚四舍五入尾差）。
-   - **无地图验证**：扫描全文件 8 个及以上页面，确认不存在 `map` / `filledMap` / `azureMap` 等地图控件（`Week_08/week8_powerBI_productsales.pdf` p.5；指南 p.3）。
-   - **词数控制**：Problem 6 与 Problem 7 文本框英文词数各自使用 Word / 脚本实测 `<= 600 words`（不含标题提示或含标题提示均保守控制在 `<= 580` 词以内）。
+   - **无地图验证**：扫描最终文件实际包含的所有页面，确认不存在 `map` / `filledMap` / `azureMap` 等地图控件（`Week_08/week8_powerBI_productsales.pdf` p.5；指南 p.3）。
+   - **词数控制**：按题收集全部页面的英文解释，在 Word 或脚本中分别记录 P6、P7 总词数，各题 `<= 600 words`。
    - **跨机打开验证**：`Member 8` 在另一台 Windows 电脑打开最终 `GroupNo_dataanalytics.pbix`，测试所有页面渲染、切片器、下钻与排序正常。
 
 ## 九、报表视觉规范、Problem 7 扩展方向与证据边界
 
-为回应评分标准 `Data analysis (25)`（额外仪表板至少 **2 条有价值发现**）与 `Creative and Critical Thinking (25)`（美观可视化、易下钻/上卷、超越基础要求的创新功能），Problem 7 建议从下列 4 个直接契合指南 p.2 P-Card 管理背景的探索方向（`E1`–`E4`，均为 **`设计假设`**）中精选 2–3 个落地：
+为回应评分标准 `Data analysis (25)`（额外仪表板至少 **2 条有价值发现**）与 `Creative and Critical Thinking (25)`（美观可视化、易下钻/上卷、超越基础要求的创新功能），Problem 7 建议从下列 4 个直接契合指南 p.2 P-Card 管理背景的探索方向（`E1`–`E4`，均为 **`设计假设`**）中选用能支撑两条独立发现的主题。一个仪表板也可呈现两条发现，页数和选题数量按证据决定。
 
 - **E1（P-Card 政策合规与异常交易侦测）**：围绕指南 p.1“员工虽无个人还款责任但须遵守 NASDAX 政策”与 p.2 风险控制，分析**高退货率非航空商户**、**大额拆单/接近常见审批阈值（如 `$999`/`$4,999`）消费**、**周末/节假日异常入账**或**极端税负率交易**，帮助 JJ 识别潜在政策漏洞。
 - **E2（财年时间趋势与 6 月底财年结账异动分析）**：沿 `Mar 2017 – Nov 2018` 按月绘制支出与笔数趋势（叠加财年分界线），检验 6 月（财年末）是否存在“突击花钱（year-end spending spike）”或因银行入账滞后（Table 1 `DATE` 说明）导致的跨期截止性风险。
-- **E3（境内 `US` vs 国际 `INT` 及州/商户集中度分析——无地图实现）**：遵循指南 p.3 禁用地图要求，改用堆叠柱状图、Treemap 或 Matrix 对比国内与国际支出结构、税费差异与重点商户分布（需先解决 `D3` Page 7 筛选器问题）。
+- **E3（境内 `US` vs 国际 `INT` 及州/商户集中度分析——无地图实现）**：指南 p.3 说明无需建图。组内采用堆叠柱状图、Treemap 或 Matrix 对比国内与国际支出结构、税费差异与重点商户分布（需先解决 `D3` Page 7 筛选器问题）。
 - **E4（供应商整合与 P-Card 返利/议价机会）**：直接对应指南 p.2 列出的 P-Card 收益（`Vendor pricing negotiation`、`Higher rebates`、`Lower AP labor cost`），通过帕累托/Top-N 商户分析识别“笔数高但供应商分散”的类别，为采购集中谈判提供量化依据。
 
 **视觉与交互抛光原则**：统一使用 `1280×720` 画布与简洁一致的配色（对齐起始 `.pbix` 主题 `CY18SU07` 或清爽商务配色），每页设置清晰的标题文本框、数字单位与对齐方式；在 Problem 7 加入实用切片器（如 `CATEGORY`、`COUNTRY`、月份）或钻取提示（Tooltip），同时避免堆砌毫无解释力的花哨图表。
