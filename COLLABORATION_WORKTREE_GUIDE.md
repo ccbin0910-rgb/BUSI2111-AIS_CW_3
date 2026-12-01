@@ -13,4 +13,3 @@ Antigravity：D:\.codex\worktrees\cw3-antigravity\AIS_CW_3（agent/antigravity�
 5. 当前没有 CW3 GitHub origin。建立远端后，先确认地址与权限，再按主仓库 AGENTS.md 的确认规则发布。
 
 C:\Users\Larry_Lin\.codex 是指向 D:\.codex 的目录链接；请优先用上面的 D 盘路径打开工作树。
-
