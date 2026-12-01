@@ -1,21 +1,42 @@
-# AIS CW3 原始资料
+# BUSI2111 CW3｜八位组员协作总入口
 
-2026-12-01 从 BUSI2111 Moodle 课程（164795）核对并下载。此目录存放 Assignment 3 原件，以及 D:\AIS 本地资料库此前缺少的 Week 7–8 和 Lab 2–3 资料。文件保持 Moodle 原名，SHA-256、来源和本地路径见 source_manifest.json。
+本仓库用于 **八位组员按固定角色分支协作完成 Assignment 3 Power BI 作业**。每位组员及其所用 AI 在本人分支交付、复核并回传固定提交链接；`main` 保存官方原件、共享规则及已接收成果。本机 Codex／Antigravity 工作树只是辅助准备资料，不是八位组员之间的交接通道。
 
-- Assignment_3：作业指南 PDF、评分标准 PDF 和老师提供的 Power BI 起始文件。
-- Week_07、Week_08：讲义及配套课堂练习、数据或参考文件。
-- Lab：Session 2 和 Session 3 的课件。
+## 组员从这里开始
 
-Assignment 3 的评分标准 PDF 已从用户 Downloads 文件夹复制到 Assignment_3；文件名、16,553 字节大小和 BUSI2111 Assignment 3 标题与 Moodle 提交页附件一致。原始提交页面：https://moodle.nottingham.ac.uk/mod/assign/view.php?id=9392744 。
+1. 读 [00 总览与待核实清单](00_先读我_总览与待核实清单.md)，确认 D1–D5 及本人角色。真实姓名与角色对应关系尚待团队确认，不能把拟议分工写成已认领。
+2. 读 [03 八人分工 SOP](03_八人傻瓜式分工SOP与AI_Prompt手册.md) 的本人章节，按 [AGENTS.md](AGENTS.md) 查固定分支、交付目录和主动交接流程。[02 Power BI 蓝图](02_最终版PowerBI架构蓝图与技术规范.md) 是当前工作口径，未实测部分保持待核实。
+3. 克隆仓库，切换本人分支。例如 M5：
 
-原有 Week 1–6 与 Lab 1 资料保留在 D:\AIS，未在此重复复制。此目录只存原件和来源清单，尚未进行 CW3 任务分析或分工。
+   ```bash
+   git clone https://github.com/ccbin0910-rgb/BUSI2111-AIS_CW_3.git
+   cd BUSI2111-AIS_CW_3
+   git fetch origin
+   git switch role/M5
+   git pull --ff-only origin role/M5
+   python -X utf8 handoff_logs/query_logs.py --check --summary
+   ```
 
+4. 在本人 `workspaces/R*_*/` 目录保存工作副本、截图、导出数据、交接计划与回执。接收他人交付时从指定 GitHub 提交下载并核对 SHA-256；`.pbix` 不由 Git 自动合并。每轮实质修改追加 SQL 日志并校验；经本机成员确认后才提交推送。
+5. 依 [交接模板](workspaces/HANDOFF_TEMPLATE.md) 向对应成员主动发出任务。接收方在本人角色分支完成并回传结果链接；发起方核对回执、记录采纳或补测并结案。M7 负责单文件集成，M8 负责另一台 Windows 电脑的独立终验。
 
+## 当前进度
 
-## 双 Agent 工作环境
+GitHub 已有 `main`、`role/M1`–`role/M8` 及两条 Agent 辅助分支。八条成员分支目前仍与 `main` 同一基线提交，**没有组员交付或回执可宣称完成**。目前文档是 `DOCS_ONLY` 规划；D1–D3 的 Power BI Desktop 实测、D4 提交要求核对及 D5 真实组员认领仍待完成。
 
-本目录是 CW3 的主仓库。Codex 和 Antigravity 使用独立 Git worktree 与独立分支，详情见 AGENTS.md 和 COLLABORATION_WORKTREE_GUIDE.md。GitHub 远端已连接；任务分析、思考边界与八人分工目前属于 Antigravity 的 DOCS_ONLY 草稿，尚待 Power BI Desktop 实测与组员确认。
+## 文件导航
 
-Codex 工作树：D:\.codex\worktrees\cw3-codex\AIS_CW_3（agent/codex）。Antigravity 工作树：D:\.codex\worktrees\cw3-antigravity\AIS_CW_3（agent/antigravity）。两者均已连接 GitHub origin；八条成员工作分支 role/M1–M8 已建立，当前均以 main 的同一提交为基线。
+| 路径 | 用途 |
+| --- | --- |
+| [AGENTS.md](AGENTS.md) | 每位成员及 AI 的分支、主动交接、证据和推送规则 |
+| [COLLABORATION_WORKTREE_GUIDE.md](COLLABORATION_WORKTREE_GUIDE.md) | 多机 Git 操作、二进制交付与日志查询 |
+| [00 总览](00_先读我_总览与待核实清单.md) | 官方要求、D1–D5 与放行门槛 |
+| [01 要求解析](01_指南深度解析与批判性对比报告.md) | CW3 要求、依据与设计取舍 |
+| [02 技术蓝图](02_最终版PowerBI架构蓝图与技术规范.md) | Power BI 字段、度量值与页面工作方案 |
+| [03 八人 SOP](03_八人傻瓜式分工SOP与AI_Prompt手册.md) | M1–M8 具体任务与独立复核 |
+| [05 AI 边界](05_AI思考约束边界_课程对齐Prompt.md) | AI 协助与验证边界 |
+| [workspaces/](workspaces/README.md) | 八人独立目录与交接模板；Agent 辅助目录另列 |
+| [handoff_logs/](handoff_logs/schema.sql) | 只追加 SQL 交接日志与检查脚本 |
+| [Assignment_3/](Assignment_3/) | Moodle 原始指南、评分标准和起始 `.pbix` |
 
-Antigravity 规划草稿入口：[00 总览与待核实清单](workspaces/Antigravity/00_先读我_总览与待核实清单.md)。当前仅为文档方案，D1–D5 仍待核实。
+原件还包括 `Week_07/`、`Week_08/`、`Lab/`，来源与 SHA-256 见 [source_manifest.json](source_manifest.json)。起始 `.pbix` 的二进制 DataModel 尚未用 Power BI Desktop 验证，不能用静态文档替代运行验收。

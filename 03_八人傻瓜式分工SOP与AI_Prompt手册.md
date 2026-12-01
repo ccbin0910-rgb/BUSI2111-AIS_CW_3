@@ -1,36 +1,40 @@
 # 八人分工 SOP 与 AI 辅助手册（Power BI 版）
 
-版本：2026-12-01 R1。面向首次使用 MS Power BI 的组员；本手册是执行与交接说明，不保证固定工时或成绩。设备预设为 **`1 macOS + 7 Windows`**（`Member 2` 为 **macOS**，其余 `Member 1, 3–8` 为 **Windows**）；若小组实际设备分布不同，由组长按“不改字段名与度量值口径”的原则调配人员。统一以 [02 Power BI 技术蓝图](02_最终版PowerBI架构蓝图与技术规范.md) 的页面命名、字段汇总规则及度量值 `M01`–`M11` 为准；当前角色编号尚未绑定真实同学姓名（遵守 `AGENTS.md` 第 2 条）。
+版本：2026-12-01 R2。面向首次使用 MS Power BI 的组员；本手册是执行与交接说明，不保证固定工时或成绩。八位成员按 [AGENTS.md](AGENTS.md) 使用 `role/M1`–`role/M8` 固定分支与独立目录，AI 仅协助对应成员。设备预设为 **`1 macOS + 7 Windows`**（`Member 2` 为 **macOS**，其余 `Member 1, 3–8` 为 **Windows**）；若小组实际设备分布不同，由组长按“不改字段名与度量值口径”的原则调配人员。统一以 [02 Power BI 技术蓝图](02_最终版PowerBI架构蓝图与技术规范.md) 的页面命名、字段汇总规则及度量值 `M01`–`M11` 为准；当前角色编号尚未绑定真实同学姓名，D5 待确认。
 
 ## 0. 一页交接清单
 
 | 角色 | OS 环境 | 收到什么 | 做什么 / 交什么 | 如何验收 | 独立复核人 | 卡住找谁 |
 |---|---|---|---|---|---|---|
-| `Member 1`（角色 1） | `Windows` | [起始 `.pbix`](<../../Assignment_3/Group Project Assignment 3 - POWER BI FILE.pbix>)、[00](00_先读我_总览与待核实清单.md)、[02](02_最终版PowerBI架构蓝图与技术规范.md) | 检查二进制 `DataModel` 解决 `D1`–`D3`；设 `EMPID`/`T#`/`ZIP` 为 `Don't summarize`；交付 `v0_Baseline_Inspected.pbix`、`Model_Baseline_Freeze.md`、`Baseline_Summary_Exports/` | `D1`–`D3` 均有桌面端截图与数值依据；导出摘要总行数 `49,008`、卡主 `464` 且未删任何原始行 | `Member 2`、`Member 8` | `Member 2`、组长 |
+| `Member 1`（角色 1） | `Windows` | [起始 `.pbix`](<Assignment_3/Group Project Assignment 3 - POWER BI FILE.pbix>)、[00](00_先读我_总览与待核实清单.md)、[02](02_最终版PowerBI架构蓝图与技术规范.md) | 检查二进制 `DataModel` 解决 `D1`–`D3`；设 `EMPID`/`T#`/`ZIP` 为 `Don't summarize`；交付 `v0_Baseline_Inspected.pbix`、`Model_Baseline_Freeze.md`、`Baseline_Summary_Exports/` | `D1`–`D3` 均有桌面端截图与数值依据；导出摘要总行数 `49,008`、卡主 `464` 且未删任何原始行 | `Member 2`、`Member 8` | `Member 2`、组长 |
 | `Member 2`（角色 2） | **`macOS`** | `Member 1` 的 `Model_Baseline_Freeze.md` 与 `Baseline_Summary_Exports/`、指南 PDF、02、M5/M6 截图与导出表 | **全程无需打开 `.pbix`**；用 Excel/Python 交付 `KPI_Calculation_Spec.md`、`Reconciliation_Workbook.xlsx`（复算 P1–P5 与 FY17-18 `$50,000` `OVERSPENT`）、`P6_P7_Narratives_Draft.md`（各 `<=600 words`） | P1–P5 独立算出且精确核对指南示例与超标清单；每条 P6/P7 洞察绑定真实图表数字且词数 `<=600` | `Member 5`、`Member 8` | `Member 1`、组长 |
 | `Member 3`（角色 3） | `Windows` | `v0_Baseline_Inspected.pbix`、`KPI_Calculation_Spec.md`、02 §2/§7（`M01`–`M04`） | 在独立副本 `v1_P1_P3.pbix` 完成 `Problem 1`（4 Cards）、`Problem 2`（按总额降序 Table）、`Problem 3`（按笔数降序 Table） | P1 精确命中 `49008 / 6,876,303.63 / 140.31 / 464`；P2/P3 总额、笔数与排序经 `Member 2` 对账零偏差 | `Member 2`、`Member 8` | `Member 1`、`Member 2` |
 | `Member 4`（角色 4） | `Windows` | `v0_Baseline_Inspected.pbix`、`KPI_Calculation_Spec.md`、`Reconciliation_Workbook.xlsx`、02 §7（`M05`–`M07`） | 在独立副本 `v1_P4_P5.pbix` 完成 `Problem 4`（航空退货 `>=3` 员工表 + 下钻明细表）与 `Problem 5`（FY17-18 自建 `OVERSPENT` 度量值表，降序） | P4 命中 `348(20)/362(6)/198(3)` 且点击 `198` 右表精准 Filter 3 笔明细；P5 锁死 `2017-07-01..2018-06-30` 与 `Member 2` 对账一致 | `Member 2`、`Member 8` | `Member 1`、`Member 2` |
 | `Member 5`（角色 5） | `Windows` | `v0_Baseline_Inspected.pbix`、`Model_Baseline_Freeze.md`、`P6_P7_Narratives_Draft.md` | 在独立副本 `v1_P6.pbix` 核验 `Problem 6 Analysis` 散点图（`>=100` 笔、`Scatter*` 口径与 P3 一致）、支持下钻/Tooltip，并嵌入 `<=600` 词分析文本框 | 散点图保留 `ScatterNumberTransactions >= 100` 且气泡数值与 P3 一致；文本框无遮挡截断、英文词数 `<=600` | `Member 6`、`Member 2` | `Member 2`、`Member 6` |
 | `Member 6`（角色 6） | `Windows` | `v0_Baseline_Inspected.pbix`、`Model_Baseline_Freeze.md`、`P6_P7_Narratives_Draft.md`、02 §7/§9（`E1`–`E4`, `M08`–`M11`） | 在独立副本 `v1_P7.pbix` 构建 `Problem 7 Your own dashboard`（及视需要 `Problem 7 (if needed)`），审计并处置 `COUNTRY IN ('USA')`（`D3`），无地图且嵌入 `<=600` 词发现文本框 | 至少 2 条有价值发现有交互视觉支撑；`COUNTRY` 范围在图题与文本写明；全页零地图；词数 `<=600` | `Member 5`、`Member 2` | `Member 2`、`Member 7` |
 | `Member 7`（角色 7） | `Windows` | `v0_Baseline_Inspected.pbix` 及经复核的 `v1_P1_P3.pbix`、`v1_P4_P5.pbix`、`v1_P6.pbix`、`v1_P7.pbix` | 作为**唯一集成者**将度量值与 Pages 0–7 视觉对象统一合入 `GroupNo_dataanalytics.pbix`，统一 `1280×720` 主题样式、对齐与页面交互 | 8 页及以上画布完整、无断链公式或临时测试页、视觉统一、总计行与筛选器状态全部复核 | `Member 8`、`Member 1` | `Member 1`、`Member 8` |
-| `Member 8`（角色 8） | `Windows` | 候选 `GroupNo_dataanalytics.pbix`、`Reconciliation_Workbook.xlsx`、[评分标准 PDF](<../../Assignment_3/Grading Rubrics Assignment 3 - MS POWER BI.pdf>) | 在**另一台 Windows 电脑**执行 `U01`–`U12` 独立端到端 QA、词数统计、`COUNTRY='USA'` 与无地图扫描，完成 4×25 评分表签收与 Moodle 上传回验 | `U01`–`U12` 逐条记录实测结果与截图；未测项绝不虚标 `PASS`；Moodle 上传后下载回测可打开 | `Member 1`、`Member 2` | 组长、`Member 7` |
+| `Member 8`（角色 8） | `Windows` | 候选 `GroupNo_dataanalytics.pbix`、`Reconciliation_Workbook.xlsx`、[评分标准 PDF](<Assignment_3/Grading Rubrics Assignment 3 - MS POWER BI.pdf>) | 在**另一台 Windows 电脑**执行 `U01`–`U12` 独立端到端 QA、词数统计、`COUNTRY='USA'` 与无地图扫描，完成 4×25 评分表签收与 Moodle 上传回验 | `U01`–`U12` 逐条记录实测结果与截图；未测项绝不虚标 `PASS`；Moodle 上传后下载回测可打开 | `Member 1`、`Member 2` | 组长、`Member 7` |
 
 所有人都必须至少交付一个可独立检查的成果；AI 可以协助编写 DAX、搭建 Excel/Python 对账公式与润色英文，但必须由对应角色本人理解原理、在各自环境实际运行/复算并能够口头解释。严禁预先承诺“一小时做完”，也不得以 AI 静态审阅代替真实测试。
 
-### 0.1 CW2 与 CW3 八人分工结构对比
+### 0.1 跨成员交接与签收
+
+交付方在本人目录写计划，指定接收成员、固定来源提交、输入 SHA-256、要执行的检查、交回文件和验收依据；经本机成员确认后推送本人分支，并将永久链接交接收方。接收方只在本人分支处理副本，写实际方法、结果、差异和未测范围，追加 SQL 日志并回传固定提交。发起方核对回执，记录采纳、补测或待决定并结案。发现依赖时主动派给对应成员，按 [交接模板](workspaces/HANDOFF_TEMPLATE.md) 执行；仅把消息写好不算已送达。
+
+### 0.2 CW2 与 CW3 八人分工结构对比
 
 | 对比维度 | CW2（MS Access：Animal Hospital） | CW3（MS Power BI：NASDAX P-Card） | 分工调整依据 |
 |---|---|---|---|
-| **OS 环境配比** | 预设 `2 Mac + 6 Windows`（角色 1、2、4 均标为 `Mac 可做`，因画 REA 图、冻结字典与写 Excel 样例均无需 Access） | 预设 **`1 macOS + 7 Windows`**（仅 `Member 2` 为 `macOS`，其余 7 人均需在 Windows Power BI Desktop 操作 `.pbix`） | CW3 起始数据已预装在 `.pbix` 二进制 `DataModel` 中，P1–P7 视觉构建、散点图核验与单文件组装均依赖 Windows 版 Power BI Desktop；让唯一的 macOS 角色专职做非桌面端可完全闭环的口径定义、独立对账与英文洞察，消除虚拟机/跨系统卡顿 |
-| **任务分解重心** | 围绕 OLTP 建库流程拆分：REA 概念图（M1）→ 字典冻结（M2）→ 建库/合并（M3）→ 样例手算（M4）→ 11 条 SQL 查询（M5）→ T01–T22 异常测试（M6）→ 主子窗体（M7）→ 报表/UAT（M8） | 围绕 BI 分析流水线拆分：起始 `.pbix` 盘点冻结（M1）→ 口径规范/Excel 对账/P6-P7 洞察撰稿（M2）→ P1–P3（M3）→ P4–P5（M4）→ P6 散点审计（M5）→ P7 自主仪表板（M6）→ 单文件集成（M7）→ `U01`–`U12` 独立 QA（M8） | CW3 指南 p.1 明确“无需提取或清洗数据”，不存在建 10 张表、12 条外键或写入拦截窗体的工作量，工作重点转向 DAX 口径、筛选上下文与商业洞察 |
+| **OS 环境配比** | CW2 后期仓库记录为 `1 Mac + 7 Windows`；M4 曾在 macOS 独立复算样例，Access 原生测试由 Windows 角色负责 | CW3 **暂拟** `1 macOS + 7 Windows`（`Member 2` 为 macOS，其余角色需用 Windows Power BI Desktop）；实际成员设备与认领仍待 D5 确认 | 起始数据预装在 `.pbix` 的 `DataModel` 中；视觉构建与单文件组装需在可运行 Power BI Desktop 的 Windows 环境完成，macOS 角色负责可独立复算的口径、对账与文稿 |
+| **任务分解重心** | 围绕 OLTP 建库流程拆分：REA 概念图（M1）→ 字典冻结（M2）→ 底库与集成（M3）→ 样例手算（M4）→ 11 条 SQL 查询（M5）→ T01–T22 控制测试（M6）→ 第三轮审计（M7）→ 报表、候选库与 UAT（M8）；后期集成曾由 M8 接手，M3 完成提交前收尾 | 围绕 BI 分析流水线拆分：起始 `.pbix` 盘点冻结（M1）→ 口径规范/Excel 对账/P6-P7 洞察撰稿（M2）→ P1–P3（M3）→ P4–P5（M4）→ P6 散点审计（M5）→ P7 自主仪表板（M6）→ 单文件集成（M7）→ `U01`–`U12` 独立 QA（M8） | CW3 指南 p.1 明确“无需提取或清洗数据”，工作重点转向 DAX 口径、筛选上下文与商业洞察 |
 | **评分权重驱动** | 50 分在数据库结构本身：`PK & FK (25)` + `Relationships (25)`，因此投入重兵做字段规则、参照完整性与破坏性写入测试（T01–T22） | 50 分在分析与创新：`Data analysis (25)` + `Creative and Critical Thinking (25)`（且 P6/P7 各自限 `600 words`） | 专门设置 `Member 2`（macOS）统筹独立对账与高质量英文洞察，并让 `Member 5` 与 `Member 6` 分别专注 Problem 6 与 Problem 7 的交互深挖，确保拿稳后 50 分高分档 |
-| **独立复核治理** | 强调“交叉检查”（如 M2 对 M3 实际表、M8 协助 M3/M7），但一页清单未逐一单列复核人列 | **每位角色（`Member 1`–`8`）强制绑定两名独立复核人**：`Member 2` 跨机从数值/文本端独立核对 `M1/M3/M4/M5/M6/M8`，Windows 成员互相交叉检验交互与布局 | 预防 Power BI 中最隐蔽的两类错误——“默认 `SUM` / 错日期 / 隐藏筛选器导致的错误数字”与“脱离图表的 AI 幻觉英文分析” |
+| **独立复核治理** | 已采用固定提交、角色回执、跨成员复核和发起方结案 | CW3 沿用相同交接闭环，并按任务安排数值、文本及桌面端复核人；拟议复核分工在上表，真实执行须有回执 | 防止默认 `SUM`、日期及隐藏筛选器造成错误数字，也防止分析文字脱离图表证据 |
 
 ## 1. 开工前的共同操作
 
 1. **先读 [00 总览](00_先读我_总览与待核实清单.md) 并锁定 `D1`–`D5`**：特别是 `D1`（二进制 `DataModel` 中的既有 `Scatter*` 公式与数据类型）、`D2`（`AMOUNT` vs `AMOUNT + TAX` 口径）和 `D3`（航空类别拼写及 Page 7 预置 `TRANSACTIONS.COUNTRY IN ('USA')` 筛选器）。`D1`–`D3` 未经 `Member 1` 桌面端实测前，仅先搭页面骨架，不锁死最终数字结论。
 2. **严守 `1 macOS + 7 Windows` 工作边界**：`Member 2`（macOS）**不在 macOS 上安装虚拟机强跑或尝试编辑 `.pbix`**，完全基于 `Member 1` 导出的 `Baseline_Summary_Exports/` CSV、Excel 及 `M5`/`M6` 图表截图开展工作；`Member 1, 3–8` 开工前先确认各自 Windows 电脑已安装可正常打开 `Assignment_3/Group Project Assignment 3 - POWER BI FILE.pbix` 的 Microsoft Power BI Desktop。
-3. **本地工作目录与 `.pbix` 单写者纪律（`COLLABORATION_WORKTREE_GUIDE.md` & `AGENTS.md`）**：每人将 Moodle 原件复制到自己的本地非同步文件夹后再编辑（**严禁**在 OneDrive/网盘同步目录中多人同时编辑同一 `.pbix`，Git 也无法自动合并二进制 `.pbix`；**绝对不要直接修改 `Assignment_3/` 原文件**）。每次交接前先保存并关闭 Power BI Desktop 再发送副本。
+3. **本人分支、目录与 `.pbix` 单写者纪律**：按 [AGENTS.md](AGENTS.md) 切换 `role/MX`，在本人 `workspaces/R*_*/` 目录复制 Moodle 原件后编辑。**严禁**在 OneDrive/网盘同步目录中多人同时编辑同一 `.pbix`；Git 也无法自动合并二进制 `.pbix`。**绝对不要直接修改 `Assignment_3/` 原文件**。交接前先保存并关闭 Power BI Desktop，发布固定提交与摘要。
 4. **集成前必须留存基线备份与版本命名**：各阶段交付文件按 `v0_Baseline_Inspected.pbix`、`v1_P1_P3.pbix`、`v1_P4_P5.pbix`、`v1_P6.pbix`、`v1_P7.pbix` 命名；`Member 7` 集成前必须先保存干净备份，避免覆盖误操作。
 5. **ID 列关闭默认求和规则与禁删原数据（`Week_08/week8_powerBI_productsales.pdf` pp.4, 9；指南 p.1）**：Power BI 会把数值列默认设为 `SUM (∑)`。`EMPID`、`TRANSACTION NUMBER (T#)`、`ZIP` 必须在 `Column tools -> Summarization` 设为 **`Don't summarize`**。同时严禁在 Power Query 删掉退货（`AMOUNT < 0`）或任何原始交易行，并**严禁在任何页面创建地图视觉对象**（指南 p.3；Week 8 教程 p.5）。
 6. **Power BI Desktop 中英文菜单对照**：`Home=主页`；`Get data=获取数据`；`Transform data=转换数据`；`Report view=报表视图`；`Table view / Data view=表视图 / 数据视图`；`Model view=模型视图`；`New measure=新建度量值`；`New table=新建表`；`Visualizations=可视化`；`Filters on this visual / page=此视觉对象/此页面上的筛选器`；`Column tools -> Summarization -> Don't summarize=列工具 -> 汇总 -> 不汇总`；`Format -> Edit interactions=格式 -> 编辑交互`；`Export data=导出数据`。
@@ -39,7 +43,7 @@
 
 - **运行环境**：`Windows`（Microsoft Power BI Desktop）
 - **前置依赖**：无（全组首位开工角色）
-- **输入清单**：[起始 `.pbix`](<../../Assignment_3/Group Project Assignment 3 - POWER BI FILE.pbix>)、[00 总览](00_先读我_总览与待核实清单.md)、[02 技术蓝图](02_最终版PowerBI架构蓝图与技术规范.md)
+- **输入清单**：[起始 `.pbix`](<Assignment_3/Group Project Assignment 3 - POWER BI FILE.pbix>)、[00 总览](00_先读我_总览与待核实清单.md)、[02 技术蓝图](02_最终版PowerBI架构蓝图与技术规范.md)
 - **具体操作与交付物**：
   1. 复制原件至本地非同步目录，重命名为 `v0_Baseline_Inspected.pbix`，用 Power BI Desktop 打开（勿直接改动 `Assignment_3/` 原件）。
   2. **核实 `D1`**：在 `Model view` 与 `Table view` 记录 `TRANSACTIONS` 精确总行数、11 个字段的实际 Data Type 与 Format，并在 Fields 窗格逐一点击已有度量值 `ScatterAverageAmount`、`ScatterNumberTransactions`、`Scattersumamount`，复制其真实 DAX 表达式及检查是否还存在未在布局使用的隐藏度量值/计算列。
@@ -65,7 +69,7 @@ AI Prompt：
 
 - **运行环境**：**`macOS`**（Excel for Mac / Numbers / Python / 文本编辑器；**全程无需安装或打开 Power BI Desktop**）
 - **前置依赖**：第一阶段依赖 `Member 1` 交付 `Model_Baseline_Freeze.md` 与 `Baseline_Summary_Exports/`；第二阶段 P6/P7 文本定稿依赖 `Member 5` 与 `Member 6` 交付刷新图表截图与导出表。
-- **输入清单**：`Model_Baseline_Freeze.md`、`Baseline_Summary_Exports/`、[指南 PDF](<../../Assignment_3/Group Project Assignment 3 - MS POWER BI.pdf>)、[02 技术蓝图](02_最终版PowerBI架构蓝图与技术规范.md)、`Member 5/6` 图表截图与导出摘要。
+- **输入清单**：`Model_Baseline_Freeze.md`、`Baseline_Summary_Exports/`、[指南 PDF](<Assignment_3/Group Project Assignment 3 - MS POWER BI.pdf>)、[02 技术蓝图](02_最终版PowerBI架构蓝图与技术规范.md)、`Member 5/6` 图表截图与导出摘要。
 - **具体操作与交付物**：
   1. **发布口径规范 `KPI_Calculation_Spec.md`**：根据 `Member 1` 对 `D1`–`D3` 的实测证据，正式冻结全组计算口径：确认 `Total Amount Spent` 使用 `AMOUNT` 还是 `AMOUNT + TAX`（并确保 Problem 3 原文 `$AMOUNT` 独立无误）、锁定航空类别准确字符串、锁定 Problem 5 财年闭区间 `2017-07-01` 至 `2018-06-30` 与 `$50,000` 阈值定义，并明确 Page 7 `COUNTRY` 筛选处置方案。
   2. **构建独立对账工作簿 `Reconciliation_Workbook.xlsx`**（或附带可复现 Python 脚本）：基于 `Baseline_Summary_Exports/` 独立重算并建立期望基准表：
@@ -225,7 +229,7 @@ AI Prompt：
 
 - **运行环境**：`Windows`（**必须使用不同于 `Member 7` 集成机的另一台 Windows 电脑**）
 - **前置依赖**：`Member 7` 交付候选 `GroupNo_dataanalytics.pbix`；`Member 2` 提供 `Reconciliation_Workbook.xlsx` 与 `P6_P7_Narratives_Draft.md` 词数基准。
-- **输入清单**：候选 `GroupNo_dataanalytics.pbix`、`Reconciliation_Workbook.xlsx`、`Model_Baseline_Freeze.md`、[评分标准 PDF](<../../Assignment_3/Grading Rubrics Assignment 3 - MS POWER BI.pdf>)。
+- **输入清单**：候选 `GroupNo_dataanalytics.pbix`、`Reconciliation_Workbook.xlsx`、`Model_Baseline_Freeze.md`、[评分标准 PDF](<Assignment_3/Grading Rubrics Assignment 3 - MS POWER BI.pdf>)。
 
 ### 9.1 独立 QA 测试台账（`U01`–`U12`）
 

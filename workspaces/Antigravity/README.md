@@ -1,1 +1,1 @@
-Antigravity work area. Keep working copies and analysis here until roles are agreed.
+Antigravity 辅助工作区。原 CW3 规划文档已提升至仓库根目录作为八位组员的共享入口；此目录不对应组员角色或签收。后续仅存 Antigravity 自身未集成的草稿与副本。

@@ -1,6 +1,6 @@
 # NASDAX P-Card｜Power BI 架构蓝图与技术规范（工作版）
 
-版本：2026-12-01 R1。保留“最终版”命名以便对齐 CW2 交付文档结构，不代表已通过 Windows Power BI Desktop 实测验收。本规范以 [指南原文](<../../Assignment_3/Group Project Assignment 3 - MS POWER BI.pdf>)、[评分标准](<../../Assignment_3/Grading Rubrics Assignment 3 - MS POWER BI.pdf>)、[起始 .pbix](<../../Assignment_3/Group Project Assignment 3 - POWER BI FILE.pbix>) 与 `Week_08` / `Lab/Session 3` 为依据，是组内推荐实现方案而非唯一官方模板；所有尚未在 Windows Power BI Desktop 打开 `DataModel` 验证的内部属性一律标注为 `待核实`。
+版本：2026-12-01 R1。保留“最终版”命名以便对齐 CW2 交付文档结构，不代表已通过 Windows Power BI Desktop 实测验收。本规范以 [指南原文](<Assignment_3/Group Project Assignment 3 - MS POWER BI.pdf>)、[评分标准](<Assignment_3/Grading Rubrics Assignment 3 - MS POWER BI.pdf>)、[起始 .pbix](<Assignment_3/Group Project Assignment 3 - POWER BI FILE.pbix>) 与 `Week_08` / `Lab/Session 3` 为依据，是组内推荐实现方案而非唯一官方模板；所有尚未在 Windows Power BI Desktop 打开 `DataModel` 验证的内部属性一律标注为 `待核实`。
 
 ## 一、依据、假设与提交门槛
 

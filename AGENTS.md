@@ -1,11 +1,55 @@
-# AIS CW3 多 Agent 协作规则
+# BUSI2111 CW3｜八位成员与 AI 的协作规则
 
-本文件适用于 D:\AIS_CW_3 主仓库及所有 Git worktree。当前为工作环境规则；CW3 的任务解释、思考边界和组员分工仍待分析与确认。
+本仓库的协作主体是 **Member 1–8 八位组员**。每位成员可自行选择 AI 助手；`agent/codex` 与 `agent/antigravity` 仅用于准备共享材料，不代替成员角色分支、本人验收或交接回执。角色编号尚未绑定真实姓名，见 [00 总览](00_先读我_总览与待核实清单.md) 的 D5。
 
-1. 开工前读 README.md、source_manifest.json、Assignment_3 的指南与评分标准，以及最新 handoff_logs/entries/*.sql。运行 python -X utf8 handoff_logs/query_logs.py --check --summary。
-2. Codex 只在 agent/codex 分支的 workspaces/Codex/ 编辑自己的草稿和工作副本；Antigravity 只在 agent/antigravity 分支的 workspaces/Antigravity/ 编辑自己的草稿和工作副本。主仓库 main 保存原件、规则和已合并成果。角色编号尚未分配。
-3. Assignment_3、Week_07、Week_08、Lab 中的 Moodle 原件不直接修改。需要编辑 Power BI 文件时，先复制老师提供的 .pbix 到自己的工作目录。两个 Agent 不同时编辑同一 .pbix、.xlsx、.accdb 或其他二进制文件。
-4. 区分老师的明文要求、本组推断与待确认假设。未在实际应用中验证的功能不能写成 PASS；记录实际检查、未测范围和已知限制。AI 不虚构组员参与或测试结果。
-5. 每轮实质修改新增一条 handoff_logs/entries/*.sql，不修改旧日志，也不提交共用 SQLite 缓存。日志填写 ai_tool、改动、依据、假设、验证与交接重点；运行 --check --summary。
-6. 需要对方协助时，写清对方需要的输入版本、任务、交付物和验收依据。由用户或相应 Agent 转达；不要假装已向另一 Agent 发出消息。
-7. GitHub 远端已连接至 https://github.com/ccbin0910-rgb/BUSI2111-AIS_CW_3 。main、agent/codex、agent/antigravity 和 role/M1–M8 已建立。后续发布仍须先列出改动清单并取得用户确认，再 commit/push；未推送不得声称远端已同步。
+## 开工前
+
+1. 读 [README.md](README.md)、[00 总览](00_先读我_总览与待核实清单.md)、[05 AI 边界](05_AI思考约束边界_课程对齐Prompt.md) 和本人在 [03 八人 SOP](03_八人傻瓜式分工SOP与AI_Prompt手册.md) 的章节。以 [02 技术蓝图](02_最终版PowerBI架构蓝图与技术规范.md) 为组内当前工作口径；其中 D1–D5 未核实部分仍是草案。
+2. `git fetch origin`，确认当前分支及上游均为本人固定角色分支；运行 `python -X utf8 handoff_logs/query_logs.py --check --summary`，阅读最近记录和未解事项。接收他人成果时打开其**指定提交**，而非仅看不断变化的分支最新版本。
+
+## 每位成员使用固定角色分支
+
+| 成员 | 固定分支 | 独立交付目录 | 当前拟议职责 |
+| --- | --- | --- | --- |
+| M1 | `role/M1` | `workspaces/R1_Baseline/` | 起始 Power BI 基线、D1–D3 |
+| M2 | `role/M2` | `workspaces/R2_Reconciliation/` | 口径、独立对账与分析文稿；拟议 macOS 角色 |
+| M3 | `role/M3` | `workspaces/R3_P1_P3/` | Problems 1–3 |
+| M4 | `role/M4` | `workspaces/R4_P4_P5/` | Problems 4–5 |
+| M5 | `role/M5` | `workspaces/R5_P6/` | Problem 6 |
+| M6 | `role/M6` | `workspaces/R6_P7/` | Problem 7 |
+| M7 | `role/M7` | `workspaces/R7_Integration/` | 单文件集成 |
+| M8 | `role/M8` | `workspaces/R8_UAT/` | 独立终验与提交核对 |
+
+这是按当前 03 草稿建立的分工映射，**不表示真实组员已认领、桌面端已实测或方案已获全组确认**。组长确认 D5 后在日志中记录谁认领哪一角色。个人交付物与回执只写本人目录，日常提交只推本人分支。`main` 存放共享规则、原件和经过接收的成果；共享规范变动从本人分支提出，核实后单独集成到 `main`。角色分支长期保留。
+
+跨角色交接采用 GitHub **固定提交和文件链接**。接收方核对文件版本与 SHA-256，将要编辑的 `.pbix` 副本放入本人目录；交付时回传本人分支、提交、文件、测试证据及未测范围。`.pbix` 不能靠 Git 自动合并，由 M7 在独立副本中人工集成，M8 在另一台 Windows 电脑验收。
+
+## 发现跨成员依赖时主动发起交接
+
+本节照 CW2 的成员交接流程执行，适用于 M1–M8 及其各自使用的 AI，在开工、开发、复核和交付时持续生效。
+
+1. **找对人。** 查上表、03 SOP、角色分支及已有回执。已有成果足够时引用固定提交；仍需协助时，立即告诉本机成员该联系谁、为什么、依赖哪一步，以及等待期间可继续做什么。独立问题可以分别交给不同负责人。
+2. **写可执行的交接计划。** 发起方在本人角色目录新建或更新计划；每位接收人各占一项，写明「接收成员｜问题和原因｜输入文件及来源提交｜执行步骤与验收依据｜交回文件、目录与证据｜交给谁」。同批发布的输入注明计划所在提交。追加 SQL 日志，记录待回执项。
+3. **给本机成员可转发的消息。** 按下文推送规则取得本机成员确认，发布并核实后，为每位接收人填好成员编号和计划的固定 GitHub 链接，由本机成员转发：
+
+   > 我是成员〈接收人编号〉，请执行成员〈发起人编号〉交接计划中分给我的任务：〈固定提交的计划链接〉。请按 AGENTS.md 在我的 `role/MX` 分支和角色目录实测或核对，写回执及 SQL 日志并运行校验。经我确认后推送，再给我可转发给发起人的结果链接和结论。
+
+4. **接单即执行。** 接收方读取指定版本，在本人分支和目录工作。回执注明来源提交、输入 SHA-256、实际方法、预期与结果、差异、未测项及对下游的影响。再发现依赖时继续交给对应负责人，同时告知原发起方。
+5. **由发起方收尾。** 发起方核对接收方的固定提交与回执，逐项记录「采纳／需补测／待决定」及理由；解决后继续原任务。涉及共享 `.pbix` 的集成交 M7，最终独立验收交 M8。不能把消息已拟好当作已转达，也不能把计划当作已完成。
+
+计划与回执可从 [交接模板](workspaces/HANDOFF_TEMPLATE.md) 复制。异常截图、CSV 与 DAX 口径须保留可复核的来源。
+
+## 不可跨过的边界
+
+1. 不改 `Assignment_3/`、`Week_07/`、`Week_08/`、`Lab/` 中的 Moodle 原件；在本人目录复制起始 `.pbix` 后才编辑。区分老师明文、本组推断与待确认假设。
+2. 不虚构组员认领、Power BI Desktop 实测、跨机测试或上传。未执行的项目标为 `NOT_RUN` 或 `DOCS_ONLY`；部分执行标为 `PARTIAL`。只有对声明的具体范围确有证据时才写 `PASS`。
+3. 不在 OneDrive／网盘同步目录共享工作中的 `.pbix`，两人或两 Agent 不同时编辑同一二进制文件。各角色的 `.pbix`、`.xlsx`、截图只放本人目录。M7 保留来源副本与集成前备份；M8 测试候选副本。
+4. `handoff_logs/entries/*.sql` 只追加，不改删前人历史记录；错漏通过新日志引用原记录纠正。不要直接提交或编辑共用 SQLite 缓存。
+5. 日志只记录改动、依据、假设、实际验证、限制与下一位成员该做什么，不记录冗长内部推理。
+
+## 每轮实质变更后的四步
+
+1. 在 `handoff_logs/entries/` 新建唯一的 `YYYYMMDD_HHMM_<ROLE>_<slug>.sql`，按 [schema.sql](handoff_logs/schema.sql) 插入一条完整记录。`verification_status` 只用 schema 允许的值；`ai_tool`、`ai_usage_scope` 如实填写。
+2. 运行 `python -X utf8 handoff_logs/query_logs.py --check --summary`，并执行本人角色对应的真实验收；记录通过项和未测范围。
+3. 列出本轮改动文件、所在分支、验证结果、阻碍和接收人，向本机成员询问是否现在 `commit` 与 `push` 到 GitHub。
+4. 仅在成员确认后提交并推送本人分支；核实远端提交成功，再提供固定链接。未推送前不得声称 GitHub 已更新。
