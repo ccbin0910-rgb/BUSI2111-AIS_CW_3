@@ -15,3 +15,6 @@ Assignment 3 的评分标准 PDF 已从用户 Downloads 文件夹复制到 Assig
 ## 双 Agent 工作环境
 
 本目录是 CW3 的主仓库。Codex 和 Antigravity 使用独立 Git worktree 与独立分支，详情见 AGENTS.md 和 COLLABORATION_WORKTREE_GUIDE.md。GitHub 远端尚未连接；任务分析、思考边界与八人分工待单独制定。
+
+Codex 工作树：D:\.codex\worktrees\cw3-codex\AIS_CW_3（agent/codex）。Antigravity 工作树：D:\.codex\worktrees\cw3-antigravity\AIS_CW_3（agent/antigravity）。两者均已从本地 main 初始化；当前没有 GitHub origin。
+
