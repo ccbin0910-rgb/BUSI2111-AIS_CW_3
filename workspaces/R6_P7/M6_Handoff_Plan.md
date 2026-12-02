@@ -1,50 +1,49 @@
 # M6 发起的 Problem 7 双页交接计划
 
-本计划、[v1_P7.pbix](v1_P7.pbix)、[六个度量值和显示列](P7_Spend_Movement_Measures.dax)、[实测证据](Evidence/) 均使用计划所在的**同一固定提交**。角色分支为 `role/M6`，PBIX 的 SHA-256 为 **`6e197e5bbf1b2fffb7a2991c53c17dcb2a6f60704ef8cc30c289b8e79bcc1885`**。本机验收范围与各项输入的 SHA-256 见[成员六回执](README.md)。
-
-M1、M2、M5 可并行复核。M7 可同步准备自己的候选副本，M8 取得 M7 固定候选后进行跨机验收。每位接收人在本人角色分支和目录写回执，注明来源提交、文件哈希、环境、步骤、预期、实际、证据和未测范围，追加 SQL 后运行仓库校验。按 AGENTS.md 推送自己的分支，向指定接收人回传固定链接。
+**输入版本**取本计划所在的固定 Git 提交。`role/M6` 的 [v1_P7.pbix](v1_P7.pbix) SHA-256 为 **`493110decf5310d9d5a211ce5bd38e467a43d31ef4dc597c94a371fc0076f468`**。本版将供应商集中度、交易明细和双向导航加到两张官方 P7 页中。M6 已完成本机验证。各项交回内容、测试环境、来源提交、输入哈希、预期及实测差异由接收人写入本人角色目录，再追加 SQL、运行仓库校验，经本人确认推送并回传固定链接。[本机测试及固定输入](README.md) · [本版截图和导出](Evidence/)
 
 <a id="m1"></a>
 
-## M1 · 登记两页的国家范围
+## M1 · 登记两页国家及日期范围
 
-- **输入与原因。** M1 基线为 `b910c966ace096a7b970737e1e0260100275e9d3`。模板备用页原来保存了 USA 筛选。M6 已把该页启用为两国类别变动分析。[M1 原计划](https://github.com/ccbin0910-rgb/BUSI2111-AIS_CW_3/blob/b910c966ace096a7b970737e1e0260100275e9d3/workspaces/R1_Baseline/HANDOFF_PLAN.md) · [M6 的 D3 回执](M1_D3_Receipt.md)
-- **核验。** 打开首页，记录两国共 49,008 笔、三个 USA 地理视觉和国际子集 1,217 笔。打开第二页，核对两国四月 $407,623.65 与六月 $260,943.34 及清空的页面级筛选。
-- **交回。** 将 D3 的采纳、需补测或待决定及理由、截图写入 `role/M1` 的 `workspaces/R1_Baseline/`。回 M6 并供 M7 引用。
+- **输入与原因。** 对照 M1 冻结基线的 D3 与本批页面。原备用页含 USA 页面筛选，现用于两国的四月和六月固定比较。[M1 固定计划](https://github.com/ccbin0910-rgb/BUSI2111-AIS_CW_3/blob/b910c966ace096a7b970737e1e0260100275e9d3/workspaces/R1_Baseline/HANDOFF_PLAN.md) · [M6 的 D3 回执](M1_D3_Receipt.md)
+- **核验。** 首页默认全期两国 49,008 笔、$6,876,303.63。设 INT 后为 1,217 笔、$249,984.48。首页州图和城市表固定全美全期。再设 2018 年四月，按按钮转第二页，查公司净变动 −$146,680.31。返回后首页应仍为 INT、四月、83.36%。[国际全期](Evidence/40_International_Scope.jpg) · [返回](Evidence/46_Return_April_INT.jpg)
+- **交回。** 在 `role/M1` 的 `workspaces/R1_Baseline/` 附上 D3 的采纳、需补测或待决定及截图，给 M6，供 M7 引用。
 
 <a id="m2"></a>
 
-## M2 · 独立复核变动分母及英文
+## M2 · 独立复算商户集中度与两种降幅分母
 
-- **输入与原因。** 使用 M2 的 `f525e815ac090e09356561952ca2df3a45f93547` 工作簿、上列 M1 的完整交易 CSV 和本批两页右栏。新增分析涉及净降幅和全部减少额两个分母，可用 Excel 或 Python 完成。[固定工作簿](https://github.com/ccbin0910-rgb/BUSI2111-AIS_CW_3/blob/f525e815ac090e09356561952ca2df3a45f93547/workspaces/R2_Reconciliation/Reconciliation_Workbook.xlsx) · [公司对账行](Evidence/Movement_Totals.csv) · [完整类别](Evidence/Category_Bridge.csv)
-- **核验。** 先按入账月份与原 CATEGORY 汇总带符号 AMOUNT，取四月、六月任一月有笔数的类别，再分别累加下降与增长。预期 82 类减少 $233,202.27，73 类增加 $86,521.96。用 $138,388.40 验算占净降幅 94.35%、占全部减少额 59.34%。另核航空减少中正额占 87.06%、国际住宿占国际净额 27.36%。对照右栏，标出有歧义的句子与替代文字。[第一页英文](Evidence/27_Exposure.jpg) · [第二页英文](Evidence/32_Spending_Drivers.jpg)
-- **交回。** 在 `role/M2` 的 `workspaces/R2_Reconciliation/` 交复算方法、数值与分母、差异和英文采纳建议，固定链接交 M6。
+- **输入与原因。** 使用 M1 的逐笔 CSV、M2 工作簿和本版两页英文。工作簿已含两国和 21 个月基准。新商户排名需要按原始 `MERCHANT` 从逐笔数据另算。[M1 逐笔数据](https://github.com/ccbin0910-rgb/BUSI2111-AIS_CW_3/blob/b910c966ace096a7b970737e1e0260100275e9d3/workspaces/R1_Baseline/Baseline_Summary_Exports/TRANSACTIONS_full.csv) · [M2 固定工作簿](https://github.com/ccbin0910-rgb/BUSI2111-AIS_CW_3/blob/f525e815ac090e09356561952ca2df3a45f93547/workspaces/R2_Reconciliation/Reconciliation_Workbook.xlsx)
+- **核验。** 按银行入账日、原商户名和带符号税前 `AMOUNT` 汇总。净额保留到分，按金额降序、同额按名称升序排前五。用同范围全部净额作分母，验证全期 10.39%、国际全期 20.61%、国际 2018 年四月 83.36%。核对后两组前五各涉及 23 笔、5 笔。核对 15923 的 $13,000.00。第二页独立复算前三类别 $138,388.40 占净降幅 94.35%、占所有减少额 59.34%，以及航空六月两笔贷记共 −$13,067.12。审阅两页英文的时段、分母和采购建议，记录需修改的具体句子。[商户范围](Evidence/Merchant_scope.csv) · [商户明细](Evidence/Merchant_top5.csv) · [公司变动](Evidence/Movement_Totals.csv) · [第一页](Evidence/38_Procurement_Review.jpg) · [第二页](Evidence/44_Spending_Drivers.jpg)
+- **交回。** 在 `role/M2` 的 `workspaces/R2_Reconciliation/` 交复算方法、范围、数值与英文意见。差异注明使用的字段或分母。固定链接交 M6。
 
 <a id="m5"></a>
 
-## M5 · 在独立 Desktop 副本复点并交回 P6
+## M5 · 在独立副本复点，并回传 P6 供互审
 
-- **输入与原因。** 使用本批 PBIX 和 27–37 号预期截图。需要独立验证投影或较小屏幕上两页均能读完右栏，表格排序、滚动与图表选择可用。[成员六复现步骤](README.md)
-- **核验。** 点圆环 INT/USA 及 IL、TX 两个州，核对商户和城市行。第二页依次点 Airlines、June 和其余类别。底表应分别显示航空六月 40 笔正额、2 笔贷记，六月全公司 2,057 笔，以及其余 150 类六月 $221,512.11。类别表一直保留四月和六月比较。反转 Change USD 排序，点助听器类别，底表对应四月 2 笔 $843.00、六月 6 笔 $8,289.07。记录屏幕分辨率、缩放、长类别名称的查看方式和差异。[航空](Evidence/33_Airline_Waterfall.jpg) · [反向排序](Evidence/34_Offsets_Sorted.jpg) · [六月端点](Evidence/36_June_Endpoint.jpg)
-- **交回。** 在 `role/M5` 的 `workspaces/R5_P6/` 提交 P7 复点截图与结果给 M6。另回传本人 `v1_P6.pbix` 的固定链接、哈希、散点图和英文，供 M6 按 100 笔门槛、70 个合格类别、至少两条发现及 P6 独立 600 词上限互审，结果回 M5/M2。
+- **输入与原因。** 本计划同提交的 PBIX 与 38–49 号截图。需独立确认常用屏幕缩放下能读完两页右栏、滚动排名并选到交易。[复现步骤](README.md)
+- **核验。** 默认选择 UNITED AIRLINES 找到 15923，清除选择。用国家切片器选 INT，点 EURAIL 应见 5 笔 $17,217。设 2018-04-01 至 2018-04-30，点 AIRLINES，明细为 30675 与 31742。由按钮转第二页，点航空，六月为 40 笔正额及 2 笔贷记。返回仍为国际四月，重置后为 10.39%。再点 IL 检查城市。记录分辨率、缩放、按钮操作和任何截断。[交易示例](Evidence/39_United_Receipt.jpg) · [类别追查](Evidence/43_Airline_Category_Trace.jpg) · [航空收支](Evidence/45_Airline_Credits.jpg)
+- **交回。** 在 `role/M5` 的 `workspaces/R5_P6/` 交 P7 复点截图与差异给 M6。另回传本人的 `v1_P6.pbix` 固定提交、哈希、散点图和英文。M6 将按至少 100 笔的门槛、70 个合格类别、至少两项有实数的发现与 P6 独立 600 词上限复核，结果给 M5、M2。
 
 <a id="m7"></a>
 
-## M7 · 同时迁移模型定义和两个官方页签
+## M7 · 迁移两页、模型依赖及页面导航
 
-- **输入与原因。** 使用本批 PBIX、[完整 DAX](P7_Spend_Movement_Measures.dax)、[模型核对记录](Evidence/P7_Model_Audit.json) 和 M1 固定基线。新瀑布和七列明细依赖一个显示列、六个度量值及基线的 Scatter 度量值。
-- **操作与验收。** 在本人目录保留来源、集成前备份和候选。若在另一候选模型内重建，先在 TRANSACTIONS 建立隐藏文本列 `P7 category label`（不汇总），再加入六个度量值；金额用两位小数，`P7 Share of net fall` 用两位百分比。若采用本批副本为集成基础，直接核对现有定义。保留原日期层次与三个 Scatter 度量值的引用。
-- **页面与交互。** 保留官方主 P7 与备用页的内部标识，第二页显示名为 `Problem 7 Spending drivers`。复制 7＋6 个数据视觉、两个左侧页眉、两个官方右栏。首页两种国家控件联动类别与财年，州排名联动城市，三个地理视觉固定 USA。第二页的瀑布图和类别表只筛选最下方收支明细；点六月后验证比较表仍有四月 $407,623.65。两页初始范围均为两国，默认排序将最大降额置顶。若复制视觉时绑定或交互丢失，按上述顺序重新绑定，并用九段导出核对。[页面 1](Evidence/27_Exposure.jpg) · [页面 2](Evidence/32_Spending_Drivers.jpg) · [验证查询](P7_Verification.dax)
-- **交回。** 在 `role/M7` 的 `workspaces/R7_Integration/` 提交页面映射、模型定义清单、截图、候选哈希及差异给 M6。将候选的固定提交和哈希交 M8。纳入 M6 收到并采纳的独立复核结果。
+- **输入与原因。** 本计划同提交的 PBIX、两个 DAX 定义文件、十二组验证查询、模型比对和截图。M6 角色文件含完整 P7 模型依赖，保留原 M1 三个 Scatter 度量、日期层次、关系与分区。[三个商户度量](P7_Merchant_Measures.dax) · [六个变动度量及一个隐藏列](P7_Spend_Movement_Measures.dax) · [模型比对](Evidence/P7_Model_Audit.json)
+- **模型。** 在本人目录保留来源、集成前备份与候选。在其他模型内重建时，先加入 `P7 category label` 隐藏显示列，再建九个度量。净额与百分比按相应 DAX 文件格式设置。保留原始交易类别和商户字段。若以本批副本为集成起点，核对现有定义，避免重复添加。
+- **页面。** 保留两个官方页签的内部标识。`Problem 7 Dashboard 1` 为 `ReportSectionfc0ac0182030085537c9`，`Problem 7 Dashboard 2` 为 `ReportSectionb4e3653376e3c5a40e23`。首页应有 11 个数据视觉、2 个切片器及 1 个导航按钮，第二页为 6 个数据视觉及 1 个导航按钮。复制后把按钮目的地绑定到候选中的相应页，确认两页英文右栏完整可读。
+- **交互。** 首页国家和日期更新指标、商户排名、交易明细、国家与类别分布及财年趋势。商户或类别点选仅追查交易明细，州图仅筛城市，两个美国地理视觉固定全期。进入第二页仍使用全公司两月基准。瀑布和类别选择筛底部收支明细。返回后保留首页的国家和日期。重复 M5 的查账路径，再运行验证查询、核对金额及页签。[实测返回](Evidence/46_Return_April_INT.jpg) · [十二组查询](P7_Verification.dax)
+- **交回。** 在 `role/M7` 的 `workspaces/R7_Integration/` 提交候选哈希、两页映射、模型定义清单、截图及差异给 M6。候选固定提交及哈希交 M8。M1、M2、M5 可并行复核，后续采纳情况由 M6 回传。
 
 <a id="m8"></a>
 
-## M8 · 在第二台 Windows 验收候选
+## M8 · 用第二台 Windows 验收集成候选
 
-- **输入与原因。** 取 M7 后续发布的集成候选固定提交、哈希与页面映射，再与本计划同提交的 27–37 号证据对照。成员六本机测试覆盖当前角色文件，跨设备及最终集成的显示和交互由 M8 验证。
-- **核验。** 按 U01–U12 逐项记录。P7 检查两个右栏显示完整、两页合计 333 词、全文件零地图、两国首页、两种地理抽样、瀑布正负、排序、两个方向的类别选择和六月端点。按公司净变动 −$146,680.31 和六月航空净额 −$3,540.99 勾稽。记录另一台机器的 Desktop 版本、设备、缩放和任何导入差异。
-- **交回。** 在 `role/M8` 的 `workspaces/R8_UAT/` 将逐项结果、截图和候选哈希交 M7 与组长，P7 差异由 M7 回 M6。
+- **输入与原因。** 取 M7 后续发布的候选固定提交、哈希、页面映射与本计划同批截图。跨机验收覆盖最终集成文件。
+- **核验。** 依 U01–U12 记录。P7 单独检查默认 10.39%、INT 20.61%、INT 四月 83.36%、交易号 15923、双向按钮和重置。检查两页公司基准及右栏完整显示，按仓库文本框计数两页角色源文件合计 333 词。用净降额 $146,680.31、航空六月净额 −$3,540.99 核对第二页。在另一台 Windows 记录 Desktop 版本、设备、缩放及差异。[默认与明细](Evidence/38_Procurement_Review.jpg) · [跨页返回](Evidence/46_Return_April_INT.jpg) · [公司比较](Evidence/44_Spending_Drivers.jpg)
+- **交回。** 在 `role/M8` 的 `workspaces/R8_UAT/` 将逐项结果、证据、候选哈希给 M7 与组长。涉及 P7 的差异由 M7 回 M6。
 
 ## M6 收尾
 
-M1 冻结基线、M2 已交付的国家与月份口径已采纳。M1 的 D3 登记、M2 对本版的独立复算和英文审阅、M5 桌面复点及 P6 源文件均待回传。M6 收到固定回执后逐项登记采纳、需补测或待决定，再把结果交 M7。M7 候选与 M8 的跨机验收后续回传。[本批 SQL](../../handoff_logs/entries/20261202_1006_M6_spend_movement.sql)
+M6 已采用 M1 冻结基线与 M2 已交付的国家、月份及金额口径。M1 的本版 D3 登记、M2 独立复算及英文意见、M5 互测与 P6 文件、M7 候选、M8 跨机验收仍待回执。M6 在收到固定结果后逐项登记采纳、需补测或待决定，并向 M7 同步。[本批 SQL](../../handoff_logs/entries/20261202_1054_M6_merchant_concentration.sql)

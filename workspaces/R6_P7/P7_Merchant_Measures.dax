@@ -1,0 +1,25 @@
+// TRANSACTIONS measures in the display folder P7 merchant review.
+// Currency uses two decimals. Both shares use percentage format with two decimals.
+// The ranking uses the bank statement merchant descriptor exactly as supplied.
+DEFINE
+    MEASURE TRANSACTIONS[P7 Top five merchant net USD] =
+        VAR MerchantTotals =
+            ADDCOLUMNS ( VALUES ( TRANSACTIONS[MERCHANT] ), "@Net", ROUND ( [Scattersumamount], 2 ) )
+        VAR Leaders = TOPN ( 5, MerchantTotals, [@Net], DESC, TRANSACTIONS[MERCHANT], ASC )
+        RETURN SUMX ( Leaders, [@Net] )
+
+    MEASURE TRANSACTIONS[P7 Top five merchant share] =
+        VAR ScopeNet = [Scattersumamount]
+        RETURN IF ( ScopeNet > 0, DIVIDE ( [P7 Top five merchant net USD], ScopeNet ) )
+
+    MEASURE TRANSACTIONS[P7 Merchant share of scope] =
+        VAR ScopeNet = CALCULATE ( [Scattersumamount], REMOVEFILTERS ( TRANSACTIONS[MERCHANT] ) )
+        RETURN IF ( ScopeNet > 0, DIVIDE ( [Scattersumamount], ScopeNet ) )
+
+EVALUATE
+    ROW (
+        "Scope net USD", [Scattersumamount],
+        "Top five net USD", [P7 Top five merchant net USD],
+        "Top five share", [P7 Top five merchant share],
+        "All-merchant share", [P7 Merchant share of scope]
+    )

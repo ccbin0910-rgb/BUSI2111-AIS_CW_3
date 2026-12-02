@@ -167,6 +167,74 @@ def percent(value, total):
     return two_places(100 * Decimal(value) / total)
 
 
+def reconcile_merchants(raw):
+    by_scope = defaultdict(lambda: defaultdict(Spend))
+    edge_dates = {day: defaultdict(Spend) for day in ("2017-03-09", "2017-04-03", "2019-01-01")}
+    united_receipt = None
+    april_airlines = {}
+    for row in csv.DictReader(io.StringIO(raw.decode("utf-8-sig"))):
+        merchant, amount = row["MERCHANT"], Decimal(row["AMOUNT"])
+        day, area, ident = row["DATE"][:10], row["COUNTRY"], row["TRANSACTION NUMBER (T#)"]
+        for country in ("All", area):
+            for period in ("All", day[:7]):
+                by_scope[(country, period)][merchant].add(amount)
+        if area == "INT" and day in edge_dates:
+            edge_dates[day][merchant].add(amount)
+        if ident == "15923":
+            united_receipt = (merchant, day, amount)
+        if area == "INT" and day[:7] == "2018-04" and row["CATEGORY"] == "AIRLINES":
+            april_airlines[ident] = amount
+    if united_receipt != ("UNITED AIRLINES", "2017-09-29", Decimal("13000.00")):
+        raise ValueError("The United receipt lookup differs for transaction 15923")
+    if april_airlines != {"30675": Decimal("802.76"), "31742": Decimal("223.05")}:
+        raise ValueError("The April international airline postings differ from the desktop selection")
+
+    summary, ranking = {}, {}
+    for key, merchants in by_scope.items():
+        order = sorted(merchants, key=lambda name: (-merchants[name].net, name))[:5]
+        scope_net = sum(spend.net for spend in merchants.values())
+        leaders_net = sum(merchants[name].net for name in order)
+        summary[key] = {
+            "Postings": sum(spend.count for spend in merchants.values()), "Merchants": len(merchants),
+            "ScopeNetUSD": scope_net, "TopFiveUSD": leaders_net, "TopFivePct": percent(leaders_net, scope_net),
+            "TopFivePostings": sum(merchants[name].count for name in order),
+        }
+        for name in order:
+            spend = merchants[name]
+            ranking[(*key, name)] = {"Postings": spend.count, "NetUSD": spend.net,
+                                     "ScopePct": percent(spend.net, scope_net)}
+
+    check_groups("Merchant_scope.csv", ["Scope", "Period"], summary)
+    check_groups("Merchant_top5.csv", ["Scope", "Period", "Merchant"], ranking)
+    for key, expected in {
+        ("All", "All"): ("714241.14", "10.39", 4193, 49008),
+        ("INT", "All"): ("51531.62", "20.61", 23, 1217),
+        ("INT", "2018-04"): ("3491.53", "83.36", 5, 21),
+    }.items():
+        row = summary[key]
+        if (row["TopFiveUSD"], row["TopFivePct"], row["TopFivePostings"], row["Postings"]) != (
+                Decimal(expected[0]), Decimal(expected[1]), expected[2], expected[3]):
+            raise ValueError(f"The merchant narrative differs from source data at {key}")
+    # Compare real single-day selections and a date beyond the source range, preserving DAX blanks.
+    with (HERE / "Evidence" / "Merchant_edge_checks.csv").open(encoding="utf-8-sig", newline="") as stream:
+        rows = list(csv.DictReader(stream))
+    if sorted(row["PostingDate"] for row in rows) != sorted(edge_dates):
+        raise ValueError("Missing or repeated merchant edge-case dates")
+    for row in rows:
+        merchants = edge_dates[row["PostingDate"]]
+        values = sorted((x.net for x in merchants.values()), reverse=True)
+        net = sum(values, Decimal(0))
+        leader_net = sum(values[:5], Decimal(0))
+        expected = (len(values) or None, net if values else None, leader_net if values else None,
+                    percent(leader_net, net) if net > 0 else None, Decimal(100) if net > 0 else None)
+        columns = ("Merchants", "ScopeUSD", "TopFiveUSD", "TopFivePct", "RowSharePct")
+        actual = tuple(Decimal(row[k]) if row[k] else None for k in columns)
+        flags = (row["TopShareBlank"].lower(), row["RowShareBlank"].lower())
+        if actual != expected or flags != (str(net <= 0).lower(),) * 2:
+            raise ValueError(f"Unexpected net or share for {row['PostingDate']}")
+    print(f"PASS Merchant_edge_checks.csv: {len(rows)} single-day scopes, including an empty slice")
+
+
 def check_m2(workbook, country, months):
     from openpyxl import load_workbook
 
@@ -355,7 +423,9 @@ def check_page(page, template, expected_types, expected_us, headings):
             words += count_english_words(extract_textbox_text(vis))
     if us_only != expected_us:
         raise ValueError("Unexpected number of USA-specific visuals")
-    print(f"PASS {page['displayName']}: {len(left) - 1} data visuals, "
+    controls = sum(vis["visualType"] in ("slicer", "actionButton") for _, vis in left)
+    chart_count = sum(vis["visualType"] not in ("textbox", "slicer", "actionButton") for _, vis in left)
+    print(f"PASS {page['displayName']}: {chart_count} data visuals, controls={controls}, "
           f"{count_english_words(right_text)} right-hand and {words} total textbox words")
     return words
 
@@ -366,7 +436,7 @@ def check_interactions(page, allowed, signatures):
     for box in page["visualContainers"]:
         cfg = json.loads(box["config"])
         vis = cfg["singleVisual"]
-        if vis["visualType"] == "textbox":
+        if vis["visualType"] in ("textbox", "actionButton"):
             continue
         fields = [f["queryRef"] for group in vis["projections"].values() for f in group]
         key = (vis["visualType"], fields[0], fields[1] if vis["visualType"] == "clusteredBarChart" else None)
@@ -378,7 +448,20 @@ def check_interactions(page, allowed, signatures):
             if (breakdown != "5L" or vis["projections"]["Breakdown"][0]["queryRef"] != "TRANSACTIONS.P7 category label"
                     or vis["projections"]["Y"][0]["queryRef"] != "TRANSACTIONS.Scattersumamount"):
                 raise ValueError("Waterfall bindings or five-step breakdown differ")
-        if ids[cfg["name"]] == "ledger" and (len(fields) != 7 or fields[3:5] != [
+        role = ids[cfg["name"]]
+        if role in {"country_filter", "date_filter"}:
+            mode = vis["objects"]["data"][0]["properties"]["mode"]["expr"]["Literal"]["Value"]
+            if mode != {"country_filter": "'Dropdown'", "date_filter": "'Between'"}[role]:
+                raise ValueError("The country or posting-date slicer changed mode")
+        if role == "merchants" and fields != ["TRANSACTIONS." + field for field in (
+                "MERCHANT", "ScatterNumberTransactions", "Scattersumamount", "P7 Merchant share of scope")]:
+            raise ValueError("Merchant ranking does not expose counts, net spend and share")
+        if role == "trail" and fields != ["TRANSACTIONS." + field for field in (
+                "TRANSACTION NUMBER (T#)", "DATE", "MERCHANT", "Scattersumamount")]:
+            raise ValueError("The receipt lookup lacks its identifier, date, merchant or signed amount")
+        if role == "states" and fields[1:] != ["P7.USPostsShare", "P7.USNetShare"]:
+            raise ValueError("State comparison must display both fixed US shares")
+        if role == "ledger" and (len(fields) != 7 or fields[3:5] != [
                 "TRANSACTIONS.P7 Change USD", "TRANSACTIONS.P7 Share of net fall"]):
             raise ValueError("Movement ledger needs its seven comparison fields")
         if ids[cfg["name"]] == "donut" and vis["projections"]["Y"][0]["queryRef"] != "TRANSACTIONS.Scattersumamount":
@@ -390,6 +473,18 @@ def check_interactions(page, allowed, signatures):
     pairs = {(a, b) for a in ids.values() for b in ids.values() if a != b}
     if pairs - blocked != allowed or len(blocked) != len(relations):
         raise ValueError("The page's saved interaction paths differ from the tested paths")
+
+
+def check_navigation(source, destination):
+    buttons = []
+    for box in source["visualContainers"]:
+        visual = json.loads(box["config"])["singleVisual"]
+        if visual["visualType"] == "actionButton":
+            props = visual["vcObjects"]["visualLink"][0]["properties"]
+            buttons.append(tuple(props[k]["expr"]["Literal"]["Value"] for k in (
+                "show", "type", "navigationSection")))
+    if buttons != [("true", "'PageNavigation'", "'" + destination["name"] + "'")]:
+        raise ValueError(f"Broken page navigation on {source['displayName']}")
 
 
 def check_report(raw, desktop_facts):
@@ -409,29 +504,41 @@ def check_report(raw, desktop_facts):
         official = json.loads(starter.read("Report/Layout").decode("utf-16-le"))["sections"]
     pages = layout["sections"]
     if (len(pages) != 8 or pages[:6] != official[:6] or
-            [p["displayName"] for p in pages[-2:]] != [official[6]["displayName"], "Problem 7 Spending drivers"]):
+            [p["displayName"] for p in pages[-2:]] != ["Problem 7 Dashboard 1", "Problem 7 Dashboard 2"]):
         raise ValueError("Expected the six official P1–P6 pages and the two P7 tabs")
     if json.loads(layout["config"])["activeSectionIndex"] != 6:
         raise ValueError("The file must open on the P7 overview")
     if any(p.get("parameters") or p.get("boundSection") == pages[7]["name"] for p in layout.get("pods", [])):
         raise ValueError("Check for an old drill-through route to the spending drivers")
     a, b = pages[-2:]
-    first = check_page(a, official[6], {"tableEx": 3, "clusteredBarChart": 2, "lineChart": 1,
-                                       "donutChart": 1, "textbox": 1}, 3,
-                      ["International purchases", "US sampling priorities", "Fiscal year-end"])
-    second = check_page(b, official[7], {"tableEx": 2, "waterfallChart": 1, "card": 3, "textbox": 1}, 0,
-                       ["How the fall reconciles", "What the ranking measures", "Airline charges and credits"])
+    check_navigation(a, b)
+    check_navigation(b, a)
+    first = check_page(a, official[6], {"tableEx": 5, "clusteredBarChart": 1, "lineChart": 1,
+                                       "donutChart": 1, "card": 3, "slicer": 2, "actionButton": 1, "textbox": 1}, 2,
+                       ["Which merchants merit a review?", "How sensitive is concentration?",
+                        "Where should controls be sampled?"])
+    second = check_page(b, official[7], {"tableEx": 2, "waterfallChart": 1, "card": 3,
+                                        "actionButton": 1, "textbox": 1}, 0,
+                        ["How the fall reconciles", "What the ranking measures", "Airline charges and credits"])
     if first + second > 600:
         raise ValueError("The two P7 pages together exceed 600 textbox words")
     tx = "TRANSACTIONS."
     month = "LocalDateTable_e03ca898-628b-4ae4-a338-1def64fff02c.Month"
-    check_interactions(a, {(c, t) for c in ("donut", "countries") for t in ("profile", "trend")} |
-                       {("count", "cities"), ("value", "cities"), ("count", "value"), ("value", "count")}, {
+    details = {"share", "five", "scope", "merchants", "trail", "profile", "trend"}
+    countries = {"donut", "countries"}
+    allowed = {(c, t) for c in ("country_filter", "date_filter") for t in details | countries}
+    allowed.update((c, t) for c in countries for t in details)
+    allowed.update({("merchants", "trail"), ("profile", "trail"), ("states", "cities")})
+    check_interactions(a, allowed, {
+        ("slicer", tx + "COUNTRY", None): "country_filter", ("slicer", tx + "DATE", None): "date_filter",
+        ("card", tx + "P7 Top five merchant share", None): "share",
+        ("card", tx + "P7 Top five merchant net USD", None): "five",
+        ("card", tx + "Scattersumamount", None): "scope",
+        ("tableEx", tx + "MERCHANT", None): "merchants",
+        ("tableEx", tx + "TRANSACTION NUMBER (T#)", None): "trail",
         ("donutChart", tx + "COUNTRY", None): "donut", ("tableEx", tx + "COUNTRY", None): "countries",
         ("tableEx", tx + "CATEGORY", None): "profile", ("lineChart", month, None): "trend",
-        ("clusteredBarChart", tx + "STATE", tx + "ScatterNumberTransactions"): "count",
-        ("clusteredBarChart", tx + "STATE", tx + "Scattersumamount"): "value",
-        ("tableEx", tx + "STATE", None): "cities",
+        ("clusteredBarChart", tx + "STATE", "P7.USPostsShare"): "states", ("tableEx", tx + "STATE", None): "cities",
     })
     check_interactions(b, {("waterfall", "postings"), ("ledger", "postings")}, {
         ("waterfallChart", month, None): "waterfall", ("tableEx", tx + "CATEGORY", None): "ledger",
@@ -453,4 +560,5 @@ if __name__ == "__main__":
     )
     reconcile(raw)
     reconcile_seminar(raw, args.m2_workbook)
+    reconcile_merchants(raw)
     check_report(raw, args.desktop_facts)

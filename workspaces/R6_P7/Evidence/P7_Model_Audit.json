@@ -1,17 +1,18 @@
 {
-  "scope": "Fixed M1 transactions and original semantic model compared with an equal-hash released copy reopened in Windows Power BI Desktop.",
+  "scope": "M1 original model and transactions, previous M6 two-page report, and this M6 release reopened in Windows Power BI Desktop.",
   "desktop_version": "2.160.1151.0 x64",
   "m1_commit": "b910c966ace096a7b970737e1e0260100275e9d3",
   "m1_pbix_sha256": "721421d52963c9965e9343a10fd64f5e5cb25d579693ebbbca2409b613c0ec0b",
   "m1_csv_sha256": "d8e6becdb9e66578f4493b6d19cc53b3e4619434289207fcc4bddbe50872ca56",
   "m1_model_sha256": "af829ddc7bd5f4866cff06e78529d9604c9cdf51f789632c12cacba64be9db04",
-  "previous_m6_commit": "6382393e2cae54031c8b1864325d64699d975bed",
-  "previous_m6_pbix_sha256": "68333095ac433ef9c1684ef583784934faa81915f1ffba9712bdf974fa7aa627",
-  "candidate_sha256": "6e197e5bbf1b2fffb7a2991c53c17dcb2a6f60704ef8cc30c289b8e79bcc1885",
-  "candidate_model_sha256": "01bc2a7b7a185c402800c74a0783d2053899e7553eefb9dfd3e261fd4708b77f",
+  "previous_m6_commit": "0d9fa9f347ba4b0a0c67194aa92c5ca8b55c79e9",
+  "previous_m6_pbix_sha256": "6e197e5bbf1b2fffb7a2991c53c17dcb2a6f60704ef8cc30c289b8e79bcc1885",
+  "candidate_sha256": "493110decf5310d9d5a211ce5bd38e467a43d31ef4dc597c94a371fc0076f468",
+  "candidate_model_sha256": "c46c48b37ebcd20f00dbdcc826906e33897a3f87e53c66bbefcd923b1226d868",
   "changed_package_entries_vs_previous_m6": [
     "DataModel",
-    "Report/Layout"
+    "Report/Layout",
+    "Report/LinguisticSchema"
   ],
   "m1_facts": {
     "rows": 49008,
@@ -41,7 +42,7 @@
   "fingerprint_method": "Sort by the literal transaction ID. Encode each row as a compact UTF-8 JSON array followed by LF, with ISO dates and exact two-decimal AMOUNT and TAX. All other fields retain their source strings.",
   "semantic_model_comparison": {
     "result": "PASS",
-    "method": "Compared complete model JSON objects from the Desktop Tabular Object Model. Removing the seven additions and normalising the fact table structureModifiedTime restored exact equality.",
+    "method": "Compared full Desktop Tabular Object Model JSON with the previous M6 model and separately with M1. Removing only the listed additions and normalising the TRANSACTIONS structureModifiedTime restored exact equality in both comparisons.",
     "original_tables": 3,
     "original_relationships": 1,
     "original_partitions": 3,
@@ -56,10 +57,40 @@
       "P7 Change USD",
       "P7 Share of net fall",
       "P7 Gross decreases USD",
-      "P7 Offsetting increases USD"
+      "P7 Offsetting increases USD",
+      "P7 Top five merchant net USD",
+      "P7 Top five merchant share",
+      "P7 Merchant share of scope"
     ],
     "added_hidden_column": "P7 category label",
     "one_to_one_labels_verified_on_every_reopened_row": true,
-    "dax_definitions_match_desktop_model": true
+    "dax_definitions_match_desktop_model": true,
+    "this_release_added_measures": [
+      "P7 Top five merchant net USD",
+      "P7 Top five merchant share",
+      "P7 Merchant share of scope"
+    ],
+    "this_release_added_columns": []
+  },
+  "previous_m6_model_sha256": "01bc2a7b7a185c402800c74a0783d2053899e7553eefb9dfd3e261fd4708b77f",
+  "local_input_sha256": "7ebab8e4727d6664c35b13d26c4fff39ed84224250e8fe277ac5dfab5348a4ae",
+  "retained_local_tab_captions": [
+    "Problem 7 Dashboard 1",
+    "Problem 7 Dashboard 2"
+  ],
+  "advice_commit": "6e8c8fb418bf9874ce65b1c795f2b109d831e509",
+  "advice_file_sha256": "d1d271b0c2635415b742023f66c1783b90c1006545c66dc92e78100e34e14aab",
+  "merchant_reconciliation": {
+    "classification": "original bank statement MERCHANT",
+    "periods": "21 posting months plus all dates, each for All, USA and INT",
+    "scope_rows": 66,
+    "ranked_merchant_rows": 330,
+    "tie_rule": "signed net rounded to cents descending, then original merchant descriptor ascending",
+    "share_denominator": "net spend in the selected country and dates. A non-positive net produces a blank share.",
+    "additional_desktop_edge_checks": [
+      "INT negative net on 2017-03-09",
+      "INT two merchants on 2017-04-03",
+      "INT empty scope on 2019-01-01"
+    ]
   }
 }

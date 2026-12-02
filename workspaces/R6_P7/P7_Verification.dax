@@ -158,6 +158,85 @@ RETURN
         "Top3PctOfGrossFalls", ROUND(100 * DIVIDE(ThreeFalls, [P7 Gross decreases USD]),2),
         "Other150NetChangeUSD", ROUND([P7 Change USD] - SUMX(FiveMovements,[P7 Change USD]),2))
 
+// Export: Merchant_scope.csv
+EVALUATE
+VAR Countries = { "All", "INT", "USA" }
+VAR Periods = UNION ( ROW ( "Period", "All" ),
+    DISTINCT ( SELECTCOLUMNS ( TRANSACTIONS, "Period", FORMAT ( TRANSACTIONS[DATE], "yyyy-MM" ) ) ) )
+VAR Slices = CROSSJOIN ( SELECTCOLUMNS ( Countries, "Scope", [Value] ), Periods )
+RETURN
+    GENERATE ( Slices,
+        VAR Geo = [Scope]
+        VAR PeriodKey = [Period]
+        VAR CountriesInScope = FILTER ( ALL ( TRANSACTIONS[COUNTRY] ), Geo = "All" || TRANSACTIONS[COUNTRY] = Geo )
+        VAR DatesInScope = FILTER ( ALL ( TRANSACTIONS[DATE] ),
+            PeriodKey = "All" || FORMAT ( TRANSACTIONS[DATE], "yyyy-MM" ) = PeriodKey )
+        VAR MerchantRows = CALCULATETABLE (
+            ADDCOLUMNS ( VALUES ( TRANSACTIONS[MERCHANT] ), "@Net", ROUND ( [Scattersumamount], 2 ),
+                "@Posts", [ScatterNumberTransactions], "@Share", [P7 Merchant share of scope] ),
+            CountriesInScope, DatesInScope )
+        VAR Leaders = TOPN ( 5, MerchantRows, [@Net], DESC, TRANSACTIONS[MERCHANT], ASC )
+        RETURN CALCULATETABLE (
+            ROW ( "Postings", [ScatterNumberTransactions], "Merchants", DISTINCTCOUNT ( TRANSACTIONS[MERCHANT] ),
+                "ScopeNetUSD", ROUND ( [Scattersumamount], 2 ), "TopFiveUSD", ROUND ( [P7 Top five merchant net USD], 2 ),
+                "TopFivePct", ROUND ( 100 * [P7 Top five merchant share], 2 ),
+                "TopFivePostings", SUMX ( Leaders, [@Posts] ) ), CountriesInScope, DatesInScope ) )
+ORDER BY [Scope], [Period]
+
+// Export: Merchant_top5.csv
+EVALUATE
+VAR Countries = { "All", "INT", "USA" }
+VAR Periods = UNION ( ROW ( "Period", "All" ),
+    DISTINCT ( SELECTCOLUMNS ( TRANSACTIONS, "Period", FORMAT ( TRANSACTIONS[DATE], "yyyy-MM" ) ) ) )
+VAR Slices = CROSSJOIN ( SELECTCOLUMNS ( Countries, "Scope", [Value] ), Periods )
+RETURN
+    GENERATE ( Slices,
+        VAR Geo = [Scope]
+        VAR PeriodKey = [Period]
+        VAR CountriesInScope = FILTER ( ALL ( TRANSACTIONS[COUNTRY] ), Geo = "All" || TRANSACTIONS[COUNTRY] = Geo )
+        VAR DatesInScope = FILTER ( ALL ( TRANSACTIONS[DATE] ),
+            PeriodKey = "All" || FORMAT ( TRANSACTIONS[DATE], "yyyy-MM" ) = PeriodKey )
+        VAR MerchantRows = CALCULATETABLE (
+            ADDCOLUMNS ( VALUES ( TRANSACTIONS[MERCHANT] ), "@Net", ROUND ( [Scattersumamount], 2 ),
+                "@Posts", [ScatterNumberTransactions], "@Share", [P7 Merchant share of scope] ),
+            CountriesInScope, DatesInScope )
+        VAR Leaders = TOPN ( 5, MerchantRows, [@Net], DESC, TRANSACTIONS[MERCHANT], ASC )
+        RETURN SELECTCOLUMNS ( Leaders, "Merchant", TRANSACTIONS[MERCHANT], "Postings", [@Posts],
+            "NetUSD", [@Net], "ScopePct", ROUND ( 100 * [@Share], 2 ) ) )
+ORDER BY [Scope], [Period], [NetUSD] DESC, [Merchant]
+
+// Export: Merchant_edge_checks.csv
+EVALUATE
+VAR Checks =
+    GENERATE (
+        UNION (
+            ROW ( "TestDay", DATE ( 2017, 3, 9 ) ),
+            ROW ( "TestDay", DATE ( 2017, 4, 3 ) ),
+            ROW ( "TestDay", DATE ( 2019, 1, 1 ) )
+        ),
+        VAR DayChosen = [TestDay]
+        RETURN
+            CALCULATETABLE (
+                ROW (
+                    "ActiveMerchants", DISTINCTCOUNT ( TRANSACTIONS[MERCHANT] ),
+                    "ScopeUSD", ROUND ( [Scattersumamount], 2 ),
+                    "TopFiveUSD", [P7 Top five merchant net USD],
+                    "TopFivePct", ROUND ( 100 * [P7 Top five merchant share], 2 ),
+                    "RowSharePct", ROUND ( 100 * [P7 Merchant share of scope], 2 ),
+                    "TopShareBlank", ISBLANK ( [P7 Top five merchant share] ),
+                    "RowShareBlank", ISBLANK ( [P7 Merchant share of scope] )
+                ),
+                TRANSACTIONS[COUNTRY] = "INT",
+                TRANSACTIONS[DATE] = DayChosen
+            )
+    )
+RETURN
+    SELECTCOLUMNS ( Checks, "PostingDate", FORMAT ( [TestDay], "yyyy-MM-dd" ),
+        "Merchants", [ActiveMerchants], "ScopeUSD", [ScopeUSD], "TopFiveUSD", [TopFiveUSD],
+        "TopFivePct", [TopFivePct], "RowSharePct", [RowSharePct],
+        "TopShareBlank", [TopShareBlank], "RowShareBlank", [RowShareBlank] )
+ORDER BY [PostingDate]
+
 // Optional local transaction check for verify_p7.py --desktop-facts.
 // Select the query below separately after removing the comment prefixes.
 // EVALUATE

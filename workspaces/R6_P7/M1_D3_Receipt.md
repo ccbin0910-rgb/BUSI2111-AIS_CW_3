@@ -1,6 +1,6 @@
 # M6 给 M1 的 D3 国家范围回执
 
-M6 在官方主 P7 页保留两国总览，将官方备用页用于四月与六月的公司比较。备用页原有的 USA 页面筛选和跨页钻取入口已在成员六副本中清除，两页均可直接进入。首页两国圆环及国家表控制类别和财年，三个美国地理视觉各有独立的 USA 筛选。[M1 固定计划](https://github.com/ccbin0910-rgb/BUSI2111-AIS_CW_3/blob/b910c966ace096a7b970737e1e0260100275e9d3/workspaces/R1_Baseline/HANDOFF_PLAN.md) · [M1 原筛选截图](https://github.com/ccbin0910-rgb/BUSI2111-AIS_CW_3/blob/b910c966ace096a7b970737e1e0260100275e9d3/workspaces/R1_Baseline/Evidence/11_Page8_USA_Drillthrough.png)
+M6 采用官方主 P7 页作采购复核，备用页作两国四月与六月支出比较。两页初始均覆盖两国。首页国家与日期切片器作用于采购复核，州图及城市表各有固定 USA 筛选和全期分母。第二页的公司比较独立于首页选择。原备用页的 USA 页面筛选与旧钻取入口已在 M6 副本中清除。[M1 固定计划](https://github.com/ccbin0910-rgb/BUSI2111-AIS_CW_3/blob/b910c966ace096a7b970737e1e0260100275e9d3/workspaces/R1_Baseline/HANDOFF_PLAN.md) · [原模板筛选截图](https://github.com/ccbin0910-rgb/BUSI2111-AIS_CW_3/blob/b910c966ace096a7b970737e1e0260100275e9d3/workspaces/R1_Baseline/Evidence/11_Page8_USA_Drillthrough.png)
 
 | 输入或成品 | SHA-256 |
 | --- | --- |
@@ -9,16 +9,16 @@ M6 在官方主 P7 页保留两国总览，将官方备用页用于四月与六�
 | [M1 模型冻结说明](https://github.com/ccbin0910-rgb/BUSI2111-AIS_CW_3/blob/b910c966ace096a7b970737e1e0260100275e9d3/workspaces/R1_Baseline/Model_Baseline_Freeze.md) | `a386a0ffc1fd40bab196d427e29bb7d1f9f98390920a7f5cc39c58593e73e4fc` |
 | [M1 完整 CSV](https://github.com/ccbin0910-rgb/BUSI2111-AIS_CW_3/blob/b910c966ace096a7b970737e1e0260100275e9d3/workspaces/R1_Baseline/Baseline_Summary_Exports/TRANSACTIONS_full.csv) | `d8e6becdb9e66578f4493b6d19cc53b3e4619434289207fcc4bddbe50872ca56` |
 | [M2 工作簿](https://github.com/ccbin0910-rgb/BUSI2111-AIS_CW_3/blob/f525e815ac090e09356561952ca2df3a45f93547/workspaces/R2_Reconciliation/Reconciliation_Workbook.xlsx) | `f14a21cedebfb9cf0f1700f5f404d8b706873e952ebd96f042545e80fd962272` |
-| [M6 双页成品](v1_P7.pbix) | `6e197e5bbf1b2fffb7a2991c53c17dcb2a6f60704ef8cc30c289b8e79bcc1885` |
+| [M6 双页成品](v1_P7.pbix) | `493110decf5310d9d5a211ce5bd38e467a43d31ef4dc597c94a371fc0076f468` |
 
-在 Windows Power BI Desktop 2.160.1151.0 x64 中打开与成品哈希相同的独立副本。预期的筛选范围及实际读数如下。
+M6 在 Windows Power BI Desktop 2.160.1151.0 x64 重开与本批成品相同哈希的独立副本，逐项核对以下路径。
 
-| 实测路径 | 预期范围 | 实际读数 |
+| 实测路径 | 预期范围 | 实际读数或交互 |
 | --- | --- | --- |
-| 首次打开主 P7 | 国家与商户类别为两国全期，城市仅美国 | 全期 49,008 笔、$6,876,303.63。城市合计 47,791 笔、$6,626,319.15。[默认总览](Evidence/27_Exposure.jpg) |
-| 在圆环先点 INT，再点 USA | 商户类别与财年图随国家选择，地理视觉保留全美 | INT 为 1,217 笔、$249,984.48、均值 $205.41，未分类住宿占 27.36%。USA 为 47,791 笔、$6,626,319.15、均值 $138.65。[INT](Evidence/28_INT_Donut.jpg) · [USA](Evidence/29_USA_Donut.jpg) |
-| 在左侧两个州排名分别点 IL、TX | 城市明细取所选州，百分比沿用全美分母 | IL 为 24,773 笔，占全美笔数 51.84%、净额 38.24%。TX 为 1,589 笔，相应为 3.32% 和 7.40%。[IL](Evidence/30_IL_Cities.jpg) · [TX](Evidence/31_TX_Cities.jpg) |
-| 打开 Spending drivers | 两国的四月和六月 | 公司四月 2,656 笔、$407,623.65，六月 2,057 笔、$260,943.34。[页面](Evidence/32_Spending_Drivers.jpg) · [独立对账](Evidence/Movement_Totals.csv) |
-| 点瀑布图的 June | 最下方单看六月，公司比较区保留两月基准 | 底表为六月 2,057 笔。类别表仍有四月与六月两项合计，净差额 −$146,680.31。[端点实图](Evidence/36_June_Endpoint.jpg) |
+| 首次进入第一页 | 两国全期采购。地理视觉固定全美全期 | 公司 49,008 笔、$6,876,303.63。前五占 10.39%。全美地理分母为 47,791 笔及 $6,626,319.15。[默认](Evidence/38_Procurement_Review.jpg) |
+| 选 INT 或在圆环点 USA | 国家改变采购分析范围，州与城市保留全美全期 | INT 1,217 笔，前五 $51,531.62、占 20.61%。USA 前五 $713,645.70、占 10.77%。[INT](Evidence/40_International_Scope.jpg) · [USA](Evidence/49_USA_Country.jpg) |
+| INT 下设四月日期后选航空 | 期间为 2018-04-01 至 2018-04-30，类别选择再缩小交易明细 | 21 笔 $4,188.69，前五占 83.36%。航空明细为 30675 与 31742，合计 $1,025.81。[日期](Evidence/42_April_INT.jpg) · [交易号](Evidence/43_Airline_Category_Trace.jpg) |
+| 从该范围进入第二页、点 Airlines、再返回 | 公司两国两月比较。返回后保留首页切片器 | 公司四月 $407,623.65、六月 $260,943.34，净变动 −$146,680.31。六月航空 −$3,540.99。回首页仍为 INT 四月 83.36%。[公司比较](Evidence/44_Spending_Drivers.jpg) · [航空](Evidence/45_Airline_Credits.jpg) · [返回](Evidence/46_Return_April_INT.jpg) |
+| 清除国家和日期后点 IL | 全国两项指标恢复。州选择仅筛城市 | 全期 10.39%。IL 24,773 笔，占全美笔数 51.84%、净额 38.24%。[重置](Evidence/47_Reset.jpg) · [IL 城市](Evidence/48_Illinois_Cities.jpg) |
 
-**M6 本机 D3 范围通过。** 模型中新增显示列与度量值的核对证据已随本批归档。请 M1 对上述两页的范围登记采纳、需补测或待决定，并把本人角色分支的固定回执交 M6。M5 复点和 M8 跨机测试按当前交接计划进行。[模型记录](Evidence/P7_Model_Audit.json) · [交接计划](M6_Handoff_Plan.md) · [本批 SQL](../../handoff_logs/entries/20261202_1006_M6_spend_movement.sql)
+**M6 本机 D3 验证通过。** 请 M1 在本人分支登记采纳、需补测或待决定，并将固定回执交 M6。集成后第二台 Windows 的范围和显示由 M8 核验。[模型记录](Evidence/P7_Model_Audit.json) · [交接安排](M6_Handoff_Plan.md) · [本批 SQL](../../handoff_logs/entries/20261202_1054_M6_merchant_concentration.sql)
