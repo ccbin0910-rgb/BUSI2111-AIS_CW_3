@@ -1,0 +1,37 @@
+{
+  "source_commit": "b910c966ace096a7b970737e1e0260100275e9d3",
+  "source_path": "workspaces/R1_Baseline/Baseline_Summary_Exports/TRANSACTIONS_full.csv",
+  "source_sha256": "d8e6becdb9e66578f4493b6d19cc53b3e4619434289207fcc4bddbe50872ca56",
+  "m1_category_summary_sha256": "f86000cb738d37ea812932580214e3639ec3ba87c8255696e0c5fe977a089427",
+  "m1_category_count_differences": 0,
+  "method": "Python csv plus Decimal on all original AMOUNT values; signed refunds retained; average rounded half-up to cents for display",
+  "transaction_rows": 49008,
+  "category_count": 220,
+  "total_transactions": 49008,
+  "total_cardholders": 464,
+  "total_amount": "6876303.63",
+  "overall_average": "140.31",
+  "p2": {
+    "file": "P2_Expected_Amount_Descending.csv",
+    "sha256": "848cdefd2a2a0a2a75db53b6b682bf2b94070b0b585ba20fd1a644d180fca23d",
+    "first_five": [
+      "HOTELS/MOTELS/INNS/RESORT",
+      "AIRLINES",
+      "EATING PLACES, RESTAURANTS",
+      "BOOK STORES",
+      "GROCERY STORES, SUPERMARKETS"
+    ]
+  },
+  "p3": {
+    "file": "P3_Expected_Count_Descending.csv",
+    "sha256": "d2bde62669bfdc75a3a4c9ae2dcb42ccaece242f59aacbc521e5e099a098229d",
+    "first_five": [
+      "EATING PLACES, RESTAURANTS",
+      "FAST FOOD RESTAURANTS",
+      "BOOK STORES",
+      "GROCERY STORES, SUPERMARKETS",
+      "FUEL DISPENSER, AUTOMATED"
+    ]
+  },
+  "desktop_validation": "NOT_RUN"
+}

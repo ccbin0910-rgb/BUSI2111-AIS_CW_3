@@ -1,0 +1,29 @@
+{
+  "scope": "CSV contents only; export origin and Desktop visuals require separate screenshots",
+  "checks": [
+    {
+      "page": "P2",
+      "actual_file": "workspaces\\R3_P1_P3\\P2_Desktop_Export.csv",
+      "actual_sha256": "70eb86d3f9e65cc7e91b3b60f018691bd02836d3843e164a90d18b034efb75c4",
+      "expected_file": "P2_Expected_Amount_Descending.csv",
+      "expected_sha256": "848cdefd2a2a0a2a75db53b6b682bf2b94070b0b585ba20fd1a644d180fca23d",
+      "rows": 220,
+      "amount_total": "6876303.63",
+      "transaction_total": null,
+      "issues": [],
+      "status": "PASS_CSV_CONTENTS"
+    },
+    {
+      "page": "P3",
+      "actual_file": "workspaces\\R3_P1_P3\\P3_Desktop_Export.csv",
+      "actual_sha256": "89d0f1b8e79a43c1b7b778e5227a0cc67fc275adbafe2aad7e809e4e05e51439",
+      "expected_file": "P3_Expected_Count_Descending.csv",
+      "expected_sha256": "d2bde62669bfdc75a3a4c9ae2dcb42ccaece242f59aacbc521e5e099a098229d",
+      "rows": 220,
+      "amount_total": "6876303.63",
+      "transaction_total": 49008,
+      "issues": [],
+      "status": "PASS_CSV_CONTENTS"
+    }
+  ]
+}

@@ -223,6 +223,61 @@ def extract_textbox_text(single_visual: dict) -> str:
     return "\n".join(chunks).strip()
 
 
+def load_layout_sections(zf: zipfile.ZipFile) -> tuple[list[dict], str | None]:
+    """Return sections normalized to the legacy Report/Layout shape.
+
+    Supports both the legacy ``Report/Layout`` entry and the newer PBIR
+    ``Report/definition/pages/*/page.json`` + ``visuals/*/visual.json`` layout.
+    """
+    names = set(zf.namelist())
+    if "Report/Layout" in names:
+        layout = json.loads(zf.read("Report/Layout").decode("utf-16-le"))
+        return layout.get("sections", []), "Report/Layout"
+
+    page_paths = sorted(
+        name for name in names if re.fullmatch(r"Report/definition/pages/[^/]+/page\.json", name)
+    )
+    if not page_paths:
+        return [], None
+
+    sections: list[dict] = []
+    for page_path in page_paths:
+        page = json.loads(zf.read(page_path).decode("utf-8-sig"))
+        visual_prefix = page_path[: -len("page.json")] + "visuals/"
+        visual_paths = sorted(
+            name for name in names if name.startswith(visual_prefix) and name.endswith("/visual.json")
+        )
+        visual_containers: list[dict] = []
+        for visual_path in visual_paths:
+            item = json.loads(zf.read(visual_path).decode("utf-8-sig"))
+            visual = item.get("visual") or {}
+            single_visual = {
+                "visualType": visual.get("visualType", ""),
+                "objects": visual.get("objects") or {},
+                "query": visual.get("query") or {},
+            }
+            visual_containers.append(
+                {
+                    "config": json.dumps({"singleVisual": single_visual}, ensure_ascii=False),
+                    "filters": json.dumps(
+                        (item.get("filterConfig") or {}).get("filters") or [],
+                        ensure_ascii=False,
+                    ),
+                }
+            )
+        sections.append(
+            {
+                "displayName": page.get("displayName", "<unnamed>"),
+                "filters": json.dumps(
+                    (page.get("filterConfig") or {}).get("filters") or [],
+                    ensure_ascii=False,
+                ),
+                "visualContainers": visual_containers,
+            }
+        )
+    return sections, "Report/definition (PBIR)"
+
+
 def inspect_pbix_file(pbix_path: Path, repo_root: Path) -> list[CheckResult]:
     """Run CW3 static Power BI layout, no-map, filter, and <=600 word checks on a .pbix file."""
     rel = pbix_path.relative_to(repo_root).as_posix() if pbix_path.is_relative_to(repo_root) else str(pbix_path)
@@ -237,13 +292,18 @@ def inspect_pbix_file(pbix_path: Path, repo_root: Path) -> list[CheckResult]:
 
     try:
         with zipfile.ZipFile(pbix_path) as zf:
-            if "Report/Layout" not in zf.namelist():
-                return results + [CheckResult(f"pbix_layout:{rel}", "FAIL", "Missing Report/Layout inside .pbix archive.")]
-            layout = json.loads(zf.read("Report/Layout").decode("utf-16-le"))
+            sections, layout_source = load_layout_sections(zf)
     except Exception as exc:
-        return results + [CheckResult(f"pbix_layout:{rel}", "FAIL", f"Failed to parse .pbix Report/Layout: {exc}")]
+        return results + [CheckResult(f"pbix_layout:{rel}", "FAIL", f"Failed to parse .pbix layout: {exc}")]
 
-    sections = layout.get("sections", [])
+    if layout_source is None:
+        return results + [
+            CheckResult(
+                f"pbix_layout:{rel}",
+                "FAIL",
+                "Missing Report/Layout or Report/definition pages inside .pbix archive.",
+            )
+        ]
     map_visuals: list[str] = []
     p6_scatter_found = False
     p6_scatter_filter_ok = False

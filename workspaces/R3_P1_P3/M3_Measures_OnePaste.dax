@@ -1,0 +1,16 @@
+// M3: paste this entire query into Power BI Desktop > DAX query view.
+// Click Run first; after the four values below match, click Update model with changes.
+DEFINE
+    MEASURE 'TRANSACTIONS'[Total Transactions] = COUNTROWS ( TRANSACTIONS )
+    MEASURE 'TRANSACTIONS'[Total Amount Spent] = SUM ( TRANSACTIONS[AMOUNT] )
+    MEASURE 'TRANSACTIONS'[Average Amount per Transaction] =
+        DIVIDE ( [Total Amount Spent], [Total Transactions] )
+    MEASURE 'TRANSACTIONS'[Total Cardholders] =
+        DISTINCTCOUNT ( TRANSACTIONS[EMPID] )
+EVALUATE
+    ROW (
+        "Total Transactions", [Total Transactions],
+        "Total Amount Spent", [Total Amount Spent],
+        "Average Amount per Transaction", [Average Amount per Transaction],
+        "Total Cardholders", [Total Cardholders]
+    )

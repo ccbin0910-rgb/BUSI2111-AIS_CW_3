@@ -1,0 +1,7 @@
+Total Transactions = COUNTROWS ( TRANSACTIONS )
+
+Total Amount Spent = SUM ( TRANSACTIONS[AMOUNT] )
+
+Average Amount per Transaction = DIVIDE ( [Total Amount Spent], [Total Transactions] )
+
+Total Cardholders = DISTINCTCOUNT ( TRANSACTIONS[EMPID] )
