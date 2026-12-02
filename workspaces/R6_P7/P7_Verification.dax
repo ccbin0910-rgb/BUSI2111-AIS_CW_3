@@ -114,15 +114,18 @@ ORDER BY [PostingMonth], [Category]
 EVALUATE
 VAR April = DATESBETWEEN(TRANSACTIONS[DATE], DATE(2018,4,1), DATE(2018,4,30))
 VAR June = DATESBETWEEN(TRANSACTIONS[DATE], DATE(2018,6,1), DATE(2018,6,30))
-VAR Decline = CALCULATE([Scattersumamount], April) - CALCULATE([Scattersumamount], June)
-VAR ByCategory = SUMMARIZECOLUMNS(TRANSACTIONS[CATEGORY],
-    "Apr", CALCULATE([Scattersumamount], April),
-    "Jun", CALCULATE([Scattersumamount], June))
+VAR ByCategory =
+    SUMMARIZECOLUMNS(TRANSACTIONS[CATEGORY],
+        "Apr", [P7 April net USD], "Jun", [P7 June net USD],
+        "ChangeUSD", [P7 Change USD], "Share", [P7 Share of net fall],
+        "AprilN", CALCULATE([ScatterNumberTransactions], April),
+        "JuneN", CALCULATE([ScatterNumberTransactions], June))
 RETURN
     SELECTCOLUMNS(ByCategory, "Category", TRANSACTIONS[CATEGORY],
         "AprilNetUSD", ROUND(COALESCE([Apr],0),2), "JuneNetUSD", ROUND(COALESCE([Jun],0),2),
-        "AprilMinusJuneUSD", ROUND([Apr] - [Jun],2),
-        "ShareOfNetDeclinePct", ROUND(100 * DIVIDE([Apr] - [Jun],Decline),2))
+        "AprilMinusJuneUSD", -[ChangeUSD], "ShareOfNetDeclinePct", ROUND(100 * [Share],2),
+        "JuneMinusAprilUSD", [ChangeUSD], "AprilPostings", COALESCE([AprilN],0),
+        "JunePostings", COALESCE([JuneN],0))
 ORDER BY [AprilMinusJuneUSD] DESC, [Category]
 
 // Export: June_Airline_Credits.csv
@@ -135,3 +138,33 @@ RETURN
         "TransactionID", TRANSACTIONS[TRANSACTION NUMBER (T#)], "Merchant", TRANSACTIONS[MERCHANT],
         "CreditsUSD", ROUND(TRANSACTIONS[AMOUNT],2))
 ORDER BY [PostingDate], [TransactionID]
+
+// Export: Movement_Totals.csv
+EVALUATE
+VAR ByCategory = FILTER(VALUES(TRANSACTIONS[CATEGORY]), NOT ISBLANK([P7 Change USD]))
+VAR Falls = FILTER(ByCategory, [P7 Change USD] < 0)
+VAR Rises = FILTER(ByCategory, [P7 Change USD] > 0)
+VAR ThreeFalls = SUMX(TOPN(3, Falls, [P7 Change USD], ASC, TRANSACTIONS[CATEGORY], ASC), [P7 Change USD])
+VAR FiveMovements = TOPN(5, ByCategory, ABS([P7 Change USD]), DESC, TRANSACTIONS[CATEGORY], ASC)
+RETURN
+    ROW("Scope", "Both countries",
+        "AprilNetUSD", ROUND([P7 April net USD],2), "JuneNetUSD", ROUND([P7 June net USD],2),
+        "JuneMinusAprilUSD", [P7 Change USD], "ActiveCategories", COUNTROWS(ByCategory),
+        "FallingCategories", COUNTROWS(Falls), "GrossDecreasesUSD", ROUND([P7 Gross decreases USD],2),
+        "RisingCategories", COUNTROWS(Rises), "OffsettingIncreasesUSD", ROUND([P7 Offsetting increases USD],2),
+        "OffsetPctOfGrossFalls", ROUND(100 * DIVIDE([P7 Offsetting increases USD], -[P7 Gross decreases USD]),2),
+        "Top3DeclinesUSD", ROUND(-ThreeFalls,2),
+        "Top3PctOfNetFall", ROUND(100 * DIVIDE(ThreeFalls, [P7 Change USD]),2),
+        "Top3PctOfGrossFalls", ROUND(100 * DIVIDE(ThreeFalls, [P7 Gross decreases USD]),2),
+        "Other150NetChangeUSD", ROUND([P7 Change USD] - SUMX(FiveMovements,[P7 Change USD]),2))
+
+// Optional local transaction check for verify_p7.py --desktop-facts.
+// Select the query below separately after removing the comment prefixes.
+// EVALUATE
+// SELECTCOLUMNS(TRANSACTIONS,
+//     "AMOUNT", TRANSACTIONS[AMOUNT], "CATEGORY", TRANSACTIONS[CATEGORY],
+//     "COUNTRY", TRANSACTIONS[COUNTRY], "DATE", FORMAT(TRANSACTIONS[DATE],"yyyy-MM-dd"),
+//     "EMPID", TRANSACTIONS[EMPID], "MERCHANT", TRANSACTIONS[MERCHANT], "TAX", TRANSACTIONS[TAX],
+//     "TRANSACTION NUMBER (T#)", TRANSACTIONS[TRANSACTION NUMBER (T#)], "ZIP", TRANSACTIONS[ZIP],
+//     "CITY", TRANSACTIONS[CITY], "STATE", TRANSACTIONS[STATE], "P7 category label", TRANSACTIONS[P7 category label])
+// ORDER BY [TRANSACTION NUMBER (T#)]

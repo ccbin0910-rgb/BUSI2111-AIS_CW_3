@@ -1,0 +1,61 @@
+// First add the following calculated column in TRANSACTIONS through New column. Its labels are one-to-one.
+// Set data type to Text, summarization to None, and hide in report view.
+// P7 category label =
+// SWITCH (
+//     TRANSACTIONS[CATEGORY],
+//     "AIRLINES", "Airlines",
+//     "HOTELS/MOTELS/INNS/RESORT", "Hotels",
+//     "EATING PLACES, RESTAURANTS", "Restaurants",
+//     "HEARING AIDS-SALES, SERVICE, SUPPLY STORES", "Hearing aids",
+//     "DIRECT MARKETING-OTHER DIRECT MARKETERS/NOT ELSEW.", "Direct marketing",
+//     TRANSACTIONS[CATEGORY]
+// )
+
+// Power BI Desktop DAX Query View. The model measures belong to TRANSACTIONS, display folder P7 spending drivers.
+// Use Update model with changes when integrating these six definitions into a model without them.
+DEFINE
+    MEASURE TRANSACTIONS[P7 April net USD] =
+        CALCULATE (
+            [Scattersumamount],
+            DATESBETWEEN ( TRANSACTIONS[DATE], DATE ( 2018, 4, 1 ), DATE ( 2018, 4, 30 ) )
+        )
+
+    MEASURE TRANSACTIONS[P7 June net USD] =
+        CALCULATE (
+            [Scattersumamount],
+            DATESBETWEEN ( TRANSACTIONS[DATE], DATE ( 2018, 6, 1 ), DATE ( 2018, 6, 30 ) )
+        )
+
+    MEASURE TRANSACTIONS[P7 Change USD] =
+        VAR AprilNet = [P7 April net USD]
+        VAR JuneNet = [P7 June net USD]
+        RETURN
+            IF (
+                NOT ( ISBLANK ( AprilNet ) && ISBLANK ( JuneNet ) ),
+                ROUND ( COALESCE ( JuneNet, 0 ) - COALESCE ( AprilNet, 0 ), 2 )
+            )
+
+    MEASURE TRANSACTIONS[P7 Share of net fall] =
+        DIVIDE (
+            [P7 Change USD],
+            CALCULATE ( [P7 Change USD], REMOVEFILTERS ( TRANSACTIONS[CATEGORY], TRANSACTIONS[P7 category label] ) )
+        )
+
+    MEASURE TRANSACTIONS[P7 Gross decreases USD] =
+        SUMX (
+            FILTER ( VALUES ( TRANSACTIONS[CATEGORY] ), [P7 Change USD] < 0 ),
+            [P7 Change USD]
+        )
+
+    MEASURE TRANSACTIONS[P7 Offsetting increases USD] =
+        SUMX (
+            FILTER ( VALUES ( TRANSACTIONS[CATEGORY] ), [P7 Change USD] > 0 ),
+            [P7 Change USD]
+        )
+
+EVALUATE
+    ROW (
+        "April net USD", [P7 April net USD], "June net USD", [P7 June net USD],
+        "Gross decreases USD", [P7 Gross decreases USD], "Offsetting increases USD", [P7 Offsetting increases USD],
+        "June less April USD", [P7 Change USD], "All-category share", [P7 Share of net fall]
+    )

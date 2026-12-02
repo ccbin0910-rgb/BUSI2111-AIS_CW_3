@@ -25,11 +25,59 @@ M1 = "b910c966ace096a7b970737e1e0260100275e9d3"
 M2_BOOK_SHA = "f14a21cedebfb9cf0f1700f5f404d8b706873e952ebd96f042545e80fd962272"
 CSV_PATH = "workspaces/R1_Baseline/Baseline_Summary_Exports/TRANSACTIONS_full.csv"
 CSV_SHA = "d8e6becdb9e66578f4493b6d19cc53b3e4619434289207fcc4bddbe50872ca56"
-MODEL_SHA = "af829ddc7bd5f4866cff06e78529d9604c9cdf51f789632c12cacba64be9db04"
 
 
 def two_places(value):
     return value.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+
+
+FACT_FIELDS = ("TRANSACTION NUMBER (T#)", "DATE", "AMOUNT", "TAX", "EMPID", "MERCHANT",
+               "CATEGORY", "COUNTRY", "STATE", "CITY", "ZIP")
+LABEL = "P7 category label"
+SHORT_LABELS = {
+    "AIRLINES": "Airlines",
+    "HOTELS/MOTELS/INNS/RESORT": "Hotels",
+    "EATING PLACES, RESTAURANTS": "Restaurants",
+    "HEARING AIDS-SALES, SERVICE, SUPPLY STORES": "Hearing aids",
+    "DIRECT MARKETING-OTHER DIRECT MARKETERS/NOT ELSEW.": "Direct marketing",
+}
+
+
+def facts_fingerprint(raw, check_label=False):
+    """Stable comparison by transaction ID, preserving text and exact monetary value."""
+    reader = csv.DictReader(io.StringIO(raw.decode("utf-8-sig")))
+    expected = set(FACT_FIELDS) | ({LABEL} if check_label else set())
+    if set(reader.fieldnames or []) != expected:
+        raise ValueError("Unexpected fields in the transaction export")
+    records, names = {}, {}
+    for row in reader:
+        key = row[FACT_FIELDS[0]]
+        if not key or key in records:
+            raise ValueError(f"Missing or duplicate transaction ID {key!r}")
+        # Trim only ISO midnight on an export of the original date-only column.
+        posted = datetime.fromisoformat(row["DATE"])
+        if any((posted.hour, posted.minute, posted.second, posted.microsecond)):
+            raise ValueError(f"{key} has a non-midnight posting timestamp")
+        row["DATE"] = posted.date().isoformat()
+        for field in ("AMOUNT", "TAX"):
+            number = Decimal(row[field])
+            if number != two_places(number):
+                raise ValueError(f"{key} has sub-cent precision in {field}")
+            row[field] = format(number, ".2f")
+        category = row["CATEGORY"]
+        label = SHORT_LABELS.get(category, category)
+        if check_label and row[LABEL] != label:
+            raise ValueError(f"Unexpected waterfall label for {category!r}")
+        names[category] = label
+        records[key] = [row[field] for field in FACT_FIELDS]
+    if len(names) != len({value.casefold() for value in names.values()}):
+        raise ValueError("Two distinct raw categories share a waterfall label")
+    digest = hashlib.sha256()
+    for key in sorted(records):
+        line = json.dumps(records[key], ensure_ascii=False, separators=(",", ":"))
+        digest.update((line + "\n").encode("utf-8"))
+    return {"rows": len(records), "source_fields": len(FACT_FIELDS), "categories": len(names),
+            "canonical_sha256": digest.hexdigest()}
 
 
 def reconcile(raw):
@@ -201,11 +249,44 @@ def reconcile_seminar(raw, workbook):
         april, june = totals.get("2018-04", Decimal(0)), totals.get("2018-06", Decimal(0))
         bridge[(category,)] = {
             "AprilNetUSD": april, "JuneNetUSD": june, "AprilMinusJuneUSD": april - june,
-            "ShareOfNetDeclinePct": percent(april - june, decline),
+            "ShareOfNetDeclinePct": percent(april - june, decline), "JuneMinusAprilUSD": june - april,
+            "AprilPostings": signed.get(("2018-04", category), {}).get("all", Spend()).count,
+            "JunePostings": signed.get(("2018-06", category), {}).get("all", Spend()).count,
         }
     check_groups("Category_Bridge.csv", ["Category"], bridge)
     if sum(row["AprilMinusJuneUSD"] for row in bridge.values()) != decline:
         raise ValueError("Category bridge does not explain the full company decline")
+    movements = {key: row["JuneMinusAprilUSD"] for key, row in bridge.items()}
+    falls = [n for n in movements.values() if n < 0]
+    rises = [n for n in movements.values() if n > 0]
+    gross, offsets = -sum(falls), sum(rises)
+    top3 = -sum(sorted(falls)[:3])
+    largest = sorted(movements, key=lambda k: -abs(movements[k]))[:5]
+    other_keys = movements.keys() - set(largest)
+    other = sum(movements[k] for k in other_keys)
+    if (gross - offsets != decline or len(bridge) != 155 or len(falls) != 82 or len(rises) != 73
+            or set(k[0] for k in largest) != set(SHORT_LABELS)):
+        raise ValueError("Gross changes or the waterfall category breakdown differ from the visual")
+    check_groups("Movement_Totals.csv", ["Scope"], {("Both countries",): {
+        "AprilNetUSD": months["2018-04"].net, "JuneNetUSD": months["2018-06"].net,
+        "JuneMinusAprilUSD": -decline, "ActiveCategories": len(bridge), "FallingCategories": len(falls),
+        "GrossDecreasesUSD": -gross, "RisingCategories": len(rises), "OffsettingIncreasesUSD": offsets,
+        "OffsetPctOfGrossFalls": percent(offsets, gross), "Top3DeclinesUSD": top3,
+        "Top3PctOfNetFall": percent(top3, decline), "Top3PctOfGrossFalls": percent(top3, gross),
+        "Other150NetChangeUSD": other,
+    }})
+    for month, expected_posts, expected_net in [("2018-04", 2044, Decimal("244563.47")),
+                                               ("2018-06", 1714, Decimal("221512.11"))]:
+        groups = [signed.get((month, k[0]), {}).get("all", Spend()) for k in other_keys]
+        if (sum(s.count for s in groups), sum(s.net for s in groups)) != (expected_posts, expected_net):
+            raise ValueError(f"Other 150 drill selection disagrees in {month}")
+    highest = max(movements, key=movements.get)
+    if (SHORT_LABELS[highest[0]], movements[highest], bridge[highest]["ShareOfNetDeclinePct"]) != (
+            "Hearing aids", Decimal("7446.07"), Decimal("-5.08")):
+        raise ValueError("The reverse-sort example differs from the published analysis")
+    airline_gross_delta = flow[("2018-04", "AIRLINES")]["ChargesUSD"] - flow[("2018-06", "AIRLINES")]["ChargesUSD"]
+    if percent(airline_gross_delta, -movements[("AIRLINES",)]) != Decimal("87.06"):
+        raise ValueError("Recheck the positive-charge component of the airline decrease")
     ranked = sorted(bridge, key=lambda k: -bridge[k]["AprilMinusJuneUSD"])
     if [k[0] for k in ranked[:3]] != ["AIRLINES", "HOTELS/MOTELS/INNS/RESORT", "EATING PLACES, RESTAURANTS"]:
         raise ValueError("The categories shown in the April–June comparison table do not match the three largest declines")
@@ -229,79 +310,147 @@ def reconcile_seminar(raw, workbook):
         check_m2(workbook, country, months)
 
 
-def check_report():
-    with zipfile.ZipFile(HERE / "v1_P7.pbix") as archive:
-        if hashlib.sha256(archive.read("DataModel")).hexdigest() != MODEL_SHA:
-            raise ValueError("Embedded model differs from the fixed M1 model")
-        layout = json.loads(archive.read("Report/Layout").decode("utf-16-le"))
-    with zipfile.ZipFile(ROOT / "Assignment_3" / "Group Project Assignment 3 - POWER BI FILE.pbix") as starter:
-        official = json.loads(starter.read("Report/Layout").decode("utf-16-le"))["sections"]
-    pages = layout["sections"]
-    if len(pages) != 7 or pages[:6] != official[:6]:
-        raise ValueError("Expected the six official P1–P6 pages and exactly one P7 page")
-    page, template = pages[-1], official[6]
-    for key in ("name", "displayName", "ordinal", "width", "height", "displayOption", "filters"):
+def check_page(page, template, expected_types, expected_us, headings):
+    for key in ("name", "ordinal", "width", "height", "displayOption"):
         if page[key] != template[key]:
-            raise ValueError(f"Official primary P7 page differs at {key}")
-    if json.loads(layout["config"])["activeSectionIndex"] != 6:
-        raise ValueError("The file must open on the single P7 dashboard")
-    if any(p.get("boundSection") not in {s["name"] for s in pages} for p in layout.get("pods", [])):
-        raise ValueError("A drill-through binding still targets a removed page")
-
+            raise ValueError(f"The template geometry or page identity differs at {key}")
+    if json.loads(page["filters"] or "[]"):
+        raise ValueError("A P7 page has an unexpected saved filter")
     original = template["visualContainers"][0]
     original_cfg = json.loads(original["config"])
     boxes = [(box, json.loads(box["config"])) for box in page["visualContainers"]]
     right = [(box, cfg) for box, cfg in boxes if cfg["name"] == original_cfg["name"]]
     if len(right) != 1:
-        raise ValueError("The original right-hand analysis textbox is missing or duplicated")
+        raise ValueError("The official right-hand analysis textbox is missing or duplicated")
     right_box, right_cfg = right[0]
-    # Compare the complete native textbox, including margins, position, style and tab order,
-    # after accounting for its one intended change, the English paragraphs.
     right_text = extract_textbox_text(right_cfg["singleVisual"])
-    paragraphs = original_cfg["singleVisual"]["objects"]["general"][0]["properties"]["paragraphs"]
-    right_cfg["singleVisual"]["objects"]["general"][0]["properties"]["paragraphs"] = paragraphs
-    if right_cfg != original_cfg or {k:v for k,v in right_box.items() if k != "config"} != {
-        k:v for k,v in original.items() if k != "config"
-    }:
-        raise ValueError("The official right-hand textbox shell or formatting differs")
-
+    if any(h not in right_text for h in headings):
+        raise ValueError("The analysis textbox is missing a discovery")
+    # Replace only the paragraphs before comparing the native shell and saved geometry.
+    path = right_cfg["singleVisual"]["objects"]["general"][0]["properties"]
+    path["paragraphs"] = original_cfg["singleVisual"]["objects"]["general"][0]["properties"]["paragraphs"]
+    if right_cfg != original_cfg or {k: v for k, v in right_box.items() if k != "config"} != {
+            k: v for k, v in original.items() if k != "config"}:
+        raise ValueError("The official right-hand textbox shell differs")
     left = [(box, cfg["singleVisual"]) for box, cfg in boxes if box is not right_box]
-    if Counter(vis["visualType"] for _, vis in left) != {"tableEx": 5, "clusteredBarChart": 2, "lineChart": 1, "textbox": 1}:
-        raise ValueError("Expected the header and eight native data visuals on the left")
+    if Counter(vis["visualType"] for _, vis in left) != expected_types:
+        raise ValueError("Unexpected native visual types or counts")
     us_only = 0
     words = count_english_words(right_text)
     for i, (box, vis) in enumerate(left):
         x, y, w, h = (box[k] for k in ("x", "y", "width", "height"))
-        if min(x, y) < 0 or min(w, h) <= 0 or x+w > right_box["x"] or y+h > page["height"]:
-            raise ValueError("A left-hand visual exceeds the official analysis boundary or page")
+        if min(x, y) < 0 or min(w, h) <= 0 or x + w > right_box["x"] or y + h > page["height"]:
+            raise ValueError("A visual exceeds the left area or canvas")
         for other, _ in left[:i]:
-            if (x < other["x"] + other["width"] and other["x"] < x+w and
-                y < other["y"] + other["height"] and other["y"] < y+h):
+            if (x < other["x"] + other["width"] and other["x"] < x + w and
+                    y < other["y"] + other["height"] and other["y"] < y + h):
                 raise ValueError("Two left-hand visuals overlap")
         for item in json.loads(box.get("filters") or "[]"):
             if item["expression"].get("Column", {}).get("Property") == "COUNTRY":
                 values = item["filter"]["Where"][0]["Condition"]["In"]["Values"]
                 if values != [[{"Literal": {"Value": "'USA'"}}]]:
-                    raise ValueError("An unexpected saved country restriction exists")
+                    raise ValueError("Unexpected visual country filter")
                 us_only += 1
         if vis["visualType"] == "textbox":
             words += count_english_words(extract_textbox_text(vis))
-    if us_only != 3 or any(label not in right_text for label in ("Country mix", "US review coverage", "Fiscal year-end")):
-        raise ValueError("Check the geographic scope or the three English analysis paragraphs")
-    if words > 600:
-        raise ValueError(f"The P7 textboxes contain {words} words")
-    print("PASS official one-page layout, native right textbox, 8 data visuals, USA geography and fixed M1 model")
-    print(f"PASS English textbox words: {count_english_words(right_text)} on the right, {words} across P7")
+    if us_only != expected_us:
+        raise ValueError("Unexpected number of USA-specific visuals")
+    print(f"PASS {page['displayName']}: {len(left) - 1} data visuals, "
+          f"{count_english_words(right_text)} right-hand and {words} total textbox words")
+    return words
+
+
+def check_interactions(page, allowed, signatures):
+    """Identify data visuals by type and first field, then check all directed pairs."""
+    ids = {}
+    for box in page["visualContainers"]:
+        cfg = json.loads(box["config"])
+        vis = cfg["singleVisual"]
+        if vis["visualType"] == "textbox":
+            continue
+        fields = [f["queryRef"] for group in vis["projections"].values() for f in group]
+        key = (vis["visualType"], fields[0], fields[1] if vis["visualType"] == "clusteredBarChart" else None)
+        if key not in signatures:
+            raise ValueError(f"Unrecognised visual {key}")
+        ids[cfg["name"]] = signatures[key]
+        if vis["visualType"] == "waterfallChart":
+            breakdown = vis["objects"]["breakdown"][0]["properties"]["maxBreakdowns"]["expr"]["Literal"]["Value"]
+            if (breakdown != "5L" or vis["projections"]["Breakdown"][0]["queryRef"] != "TRANSACTIONS.P7 category label"
+                    or vis["projections"]["Y"][0]["queryRef"] != "TRANSACTIONS.Scattersumamount"):
+                raise ValueError("Waterfall bindings or five-step breakdown differ")
+        if ids[cfg["name"]] == "ledger" and (len(fields) != 7 or fields[3:5] != [
+                "TRANSACTIONS.P7 Change USD", "TRANSACTIONS.P7 Share of net fall"]):
+            raise ValueError("Movement ledger needs its seven comparison fields")
+        if ids[cfg["name"]] == "donut" and vis["projections"]["Y"][0]["queryRef"] != "TRANSACTIONS.Scattersumamount":
+            raise ValueError("Country segments must represent net spend")
+    relations = json.loads(page["config"])["relationships"]
+    if any(x["type"] != 3 for x in relations):
+        raise ValueError("Unrecognised explicit interaction override")
+    blocked = {(ids[x["source"]], ids[x["target"]]) for x in relations}
+    pairs = {(a, b) for a in ids.values() for b in ids.values() if a != b}
+    if pairs - blocked != allowed or len(blocked) != len(relations):
+        raise ValueError("The page's saved interaction paths differ from the tested paths")
+
+
+def check_report(raw, desktop_facts):
+    audit = json.loads((HERE / "Evidence" / "P7_Model_Audit.json").read_text(encoding="utf-8"))
+    values = facts_fingerprint(raw)
+    if values != audit["m1_facts"] or values != audit["reopened_facts"]:
+        raise ValueError("Original transactions differ from the reopened model evidence")
+    if desktop_facts and facts_fingerprint(desktop_facts.read_bytes(), check_label=True) != values:
+        raise ValueError("The freshly supplied Desktop transaction export differs from M1")
+    pbix = HERE / "v1_P7.pbix"
+    with zipfile.ZipFile(pbix) as archive:
+        if (hashlib.sha256(pbix.read_bytes()).hexdigest() != audit["candidate_sha256"] or
+                hashlib.sha256(archive.read("DataModel")).hexdigest() != audit["candidate_model_sha256"]):
+            raise ValueError("Candidate differs from the audited Power BI binary")
+        layout = json.loads(archive.read("Report/Layout").decode("utf-16-le"))
+    with zipfile.ZipFile(ROOT / "Assignment_3" / "Group Project Assignment 3 - POWER BI FILE.pbix") as starter:
+        official = json.loads(starter.read("Report/Layout").decode("utf-16-le"))["sections"]
+    pages = layout["sections"]
+    if (len(pages) != 8 or pages[:6] != official[:6] or
+            [p["displayName"] for p in pages[-2:]] != [official[6]["displayName"], "Problem 7 Spending drivers"]):
+        raise ValueError("Expected the six official P1–P6 pages and the two P7 tabs")
+    if json.loads(layout["config"])["activeSectionIndex"] != 6:
+        raise ValueError("The file must open on the P7 overview")
+    if any(p.get("parameters") or p.get("boundSection") == pages[7]["name"] for p in layout.get("pods", [])):
+        raise ValueError("Check for an old drill-through route to the spending drivers")
+    a, b = pages[-2:]
+    first = check_page(a, official[6], {"tableEx": 3, "clusteredBarChart": 2, "lineChart": 1,
+                                       "donutChart": 1, "textbox": 1}, 3,
+                      ["International purchases", "US sampling priorities", "Fiscal year-end"])
+    second = check_page(b, official[7], {"tableEx": 2, "waterfallChart": 1, "card": 3, "textbox": 1}, 0,
+                       ["How the fall reconciles", "What the ranking measures", "Airline charges and credits"])
+    if first + second > 600:
+        raise ValueError("The two P7 pages together exceed 600 textbox words")
+    tx = "TRANSACTIONS."
+    month = "LocalDateTable_e03ca898-628b-4ae4-a338-1def64fff02c.Month"
+    check_interactions(a, {(c, t) for c in ("donut", "countries") for t in ("profile", "trend")} |
+                       {("count", "cities"), ("value", "cities"), ("count", "value"), ("value", "count")}, {
+        ("donutChart", tx + "COUNTRY", None): "donut", ("tableEx", tx + "COUNTRY", None): "countries",
+        ("tableEx", tx + "CATEGORY", None): "profile", ("lineChart", month, None): "trend",
+        ("clusteredBarChart", tx + "STATE", tx + "ScatterNumberTransactions"): "count",
+        ("clusteredBarChart", tx + "STATE", tx + "Scattersumamount"): "value",
+        ("tableEx", tx + "STATE", None): "cities",
+    })
+    check_interactions(b, {("waterfall", "postings"), ("ledger", "postings")}, {
+        ("waterfallChart", month, None): "waterfall", ("tableEx", tx + "CATEGORY", None): "ledger",
+        ("tableEx", month, None): "postings", ("card", tx + "P7 Gross decreases USD", None): "decreases",
+        ("card", tx + "P7 Offsetting increases USD", None): "offsets", ("card", tx + "P7 Change USD", None): "net",
+    })
+    print(f"PASS official textbox shells, interaction paths and {first + second} combined words "
+          f"across both P7 pages. PASS {values['rows']} original facts and {values['source_fields']} fields.")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("csv_file", nargs="?", type=Path, help="Optional local copy of M1's fixed CSV")
     parser.add_argument("--m2-workbook", type=Path, help="Also check both countries and all 21 months in M2’s fixed workbook (openpyxl)")
+    parser.add_argument("--desktop-facts", type=Path, help="Optional fresh Desktop export of the 11 source fields plus P7 category label")
     args = parser.parse_args()
     raw = args.csv_file.read_bytes() if args.csv_file else subprocess.check_output(
         ["git", "-C", str(ROOT), "show", f"{M1}:{CSV_PATH}"]
     )
     reconcile(raw)
     reconcile_seminar(raw, args.m2_workbook)
-    check_report()
+    check_report(raw, args.desktop_facts)

@@ -1,23 +1,24 @@
 # M6 给 M1 的 D3 国家范围回执
 
-本次交付恢复官方主 P7 单页。国家分析支持全公司、USA、INT 三种范围，州和城市三个视觉固定在 USA。原备用页在课程模板上存有 USA 钻取筛选，本版在 M6 副本中移除该备用页及旧跨页入口，改为在主 P7 页点国家行。M1 可按下列结果登记新的 D3 范围。[M1 固定计划](https://github.com/ccbin0910-rgb/BUSI2111-AIS_CW_3/blob/b910c966ace096a7b970737e1e0260100275e9d3/workspaces/R1_Baseline/HANDOFF_PLAN.md) · [M1 原页筛选截图](https://github.com/ccbin0910-rgb/BUSI2111-AIS_CW_3/blob/b910c966ace096a7b970737e1e0260100275e9d3/workspaces/R1_Baseline/Evidence/11_Page8_USA_Drillthrough.png) · [上一版 D3 回执](https://github.com/ccbin0910-rgb/BUSI2111-AIS_CW_3/blob/c92f26d5dedc5c9cb3526c13b1dd969af86ff56e/workspaces/R6_P7/M1_D3_Receipt.md)
+M6 在官方主 P7 页保留两国总览，将官方备用页用于四月与六月的公司比较。备用页原有的 USA 页面筛选和跨页钻取入口已在成员六副本中清除，两页均可直接进入。首页两国圆环及国家表控制类别和财年，三个美国地理视觉各有独立的 USA 筛选。[M1 固定计划](https://github.com/ccbin0910-rgb/BUSI2111-AIS_CW_3/blob/b910c966ace096a7b970737e1e0260100275e9d3/workspaces/R1_Baseline/HANDOFF_PLAN.md) · [M1 原筛选截图](https://github.com/ccbin0910-rgb/BUSI2111-AIS_CW_3/blob/b910c966ace096a7b970737e1e0260100275e9d3/workspaces/R1_Baseline/Evidence/11_Page8_USA_Drillthrough.png)
 
 | 输入或成品 | SHA-256 |
 | --- | --- |
-| M1 `b910c966ace096a7b970737e1e0260100275e9d3` 基线 PBIX | `721421d52963c9965e9343a10fd64f5e5cb25d579693ebbbca2409b613c0ec0b` |
-| 同提交 HANDOFF_PLAN.md | `de56735718dde2a2640d33d2ed749e89cc56df271161b2bec0946f79178d1686` |
-| 同提交 Model_Baseline_Freeze.md | `a386a0ffc1fd40bab196d427e29bb7d1f9f98390920a7f5cc39c58593e73e4fc` |
-| 同提交 TRANSACTIONS_full.csv | `d8e6becdb9e66578f4493b6d19cc53b3e4619434289207fcc4bddbe50872ca56` |
-| [M2 固定工作簿](https://github.com/ccbin0910-rgb/BUSI2111-AIS_CW_3/blob/f525e815ac090e09356561952ca2df3a45f93547/workspaces/R2_Reconciliation/Reconciliation_Workbook.xlsx) | `f14a21cedebfb9cf0f1700f5f404d8b706873e952ebd96f042545e80fd962272` |
-| [本次 M6 单页成品](v1_P7.pbix) | `68333095ac433ef9c1684ef583784934faa81915f1ffba9712bdf974fa7aa627` |
+| [M1 基线](https://github.com/ccbin0910-rgb/BUSI2111-AIS_CW_3/blob/b910c966ace096a7b970737e1e0260100275e9d3/workspaces/R1_Baseline/v0_Baseline_Inspected.pbix) | `721421d52963c9965e9343a10fd64f5e5cb25d579693ebbbca2409b613c0ec0b` |
+| [M1 计划](https://github.com/ccbin0910-rgb/BUSI2111-AIS_CW_3/blob/b910c966ace096a7b970737e1e0260100275e9d3/workspaces/R1_Baseline/HANDOFF_PLAN.md) | `de56735718dde2a2640d33d2ed749e89cc56df271161b2bec0946f79178d1686` |
+| [M1 模型冻结说明](https://github.com/ccbin0910-rgb/BUSI2111-AIS_CW_3/blob/b910c966ace096a7b970737e1e0260100275e9d3/workspaces/R1_Baseline/Model_Baseline_Freeze.md) | `a386a0ffc1fd40bab196d427e29bb7d1f9f98390920a7f5cc39c58593e73e4fc` |
+| [M1 完整 CSV](https://github.com/ccbin0910-rgb/BUSI2111-AIS_CW_3/blob/b910c966ace096a7b970737e1e0260100275e9d3/workspaces/R1_Baseline/Baseline_Summary_Exports/TRANSACTIONS_full.csv) | `d8e6becdb9e66578f4493b6d19cc53b3e4619434289207fcc4bddbe50872ca56` |
+| [M2 工作簿](https://github.com/ccbin0910-rgb/BUSI2111-AIS_CW_3/blob/f525e815ac090e09356561952ca2df3a45f93547/workspaces/R2_Reconciliation/Reconciliation_Workbook.xlsx) | `f14a21cedebfb9cf0f1700f5f404d8b706873e952ebd96f042545e80fd962272` |
+| [M6 双页成品](v1_P7.pbix) | `6e197e5bbf1b2fffb7a2991c53c17dcb2a6f60704ef8cc30c289b8e79bcc1885` |
 
-在 Windows Power BI Desktop 2.160.1151.0 x64 打开成品的等哈希独立副本，在同一页实测以下路径。
+在 Windows Power BI Desktop 2.160.1151.0 x64 中打开与成品哈希相同的独立副本。预期的筛选范围及实际读数如下。
 
-| 操作 | 预期 | 实际与证据 |
+| 实测路径 | 预期范围 | 实际读数 |
 | --- | --- | --- |
-| 打开或清除选择 | 国家和类别均为两国全期 | 49,008 笔，$6,876,303.63，笔均 $140.31。城市表另列美国合计 47,791 笔。[默认视图](Evidence/20_Single_Page.jpg) |
-| 在国家表点 INT | 类别表和财年折线取国际交易 | 类别合计 1,217 笔、$249,984.48，笔均 $205.41。未分类住宿占 INT 净额 27.36%。折线同步变化，美国城市合计仍为 47,791 笔。[国际](Evidence/21_Single_INT.jpg) |
-| 切换 USA | 类别表和财年折线取美国交易 | 类别合计 47,791 笔、$6,626,319.15，笔均 $138.65。[美国](Evidence/22_Single_USA.jpg) |
-| 清除国家选择，分别点 IL 和 TX | 城市随州变化，两项百分比继续使用全美国分母 | IL 为 24,773 笔，占全美笔数 51.84%、净额 38.24%。TX 为 1,589 笔，相应为 3.32% 和 7.40%。[IL](Evidence/23_Single_IL.jpg) · [TX](Evidence/24_Single_TX.jpg) |
+| 首次打开主 P7 | 国家与商户类别为两国全期，城市仅美国 | 全期 49,008 笔、$6,876,303.63。城市合计 47,791 笔、$6,626,319.15。[默认总览](Evidence/27_Exposure.jpg) |
+| 在圆环先点 INT，再点 USA | 商户类别与财年图随国家选择，地理视觉保留全美 | INT 为 1,217 笔、$249,984.48、均值 $205.41，未分类住宿占 27.36%。USA 为 47,791 笔、$6,626,319.15、均值 $138.65。[INT](Evidence/28_INT_Donut.jpg) · [USA](Evidence/29_USA_Donut.jpg) |
+| 在左侧两个州排名分别点 IL、TX | 城市明细取所选州，百分比沿用全美分母 | IL 为 24,773 笔，占全美笔数 51.84%、净额 38.24%。TX 为 1,589 笔，相应为 3.32% 和 7.40%。[IL](Evidence/30_IL_Cities.jpg) · [TX](Evidence/31_TX_Cities.jpg) |
+| 打开 Spending drivers | 两国的四月和六月 | 公司四月 2,656 笔、$407,623.65，六月 2,057 笔、$260,943.34。[页面](Evidence/32_Spending_Drivers.jpg) · [独立对账](Evidence/Movement_Totals.csv) |
+| 点瀑布图的 June | 最下方单看六月，公司比较区保留两月基准 | 底表为六月 2,057 笔。类别表仍有四月与六月两项合计，净差额 −$146,680.31。[端点实图](Evidence/36_June_Endpoint.jpg) |
 
-**M6 本机 D3 范围通过。** 两国数据同时与本地引擎、固定原始 CSV、M2 工作簿相符。M1 请在本人目录登记采纳、需补测或待决定并回传固定链接。M7 请保留同页两国选择、美国三个视觉的局部筛选和城市份额分母。M5 的独立复点与 M8 的跨机验收由相应成员交回。[角色交接](M6_Handoff_Plan.md) · [本批 SQL](../../handoff_logs/entries/20261201_2325_M6_official_single_page.sql)
+**M6 本机 D3 范围通过。** 模型中新增显示列与度量值的核对证据已随本批归档。请 M1 对上述两页的范围登记采纳、需补测或待决定，并把本人角色分支的固定回执交 M6。M5 复点和 M8 跨机测试按当前交接计划进行。[模型记录](Evidence/P7_Model_Audit.json) · [交接计划](M6_Handoff_Plan.md) · [本批 SQL](../../handoff_logs/entries/20261202_1006_M6_spend_movement.sql)
