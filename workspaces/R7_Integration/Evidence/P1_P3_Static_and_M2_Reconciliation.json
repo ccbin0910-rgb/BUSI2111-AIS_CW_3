@@ -1,0 +1,114 @@
+{
+  "verification_scope": "Read-only saved PBIX model and report definition, and M3 Desktop CSVs vs M2 workbook. No native rendering implied.",
+  "candidate_sha256": "55d5bcf8456a2c2ec46ddee2c82768e1a9342d464e4eda76d88fea67d62b5397",
+  "P1": [
+    "49008",
+    "6876303.63",
+    "140.31",
+    "464"
+  ],
+  "desktop_exports": {
+    "P2": {
+      "category_count": 220,
+      "sum_amount": "6876303.63",
+      "first_category": "HOTELS/MOTELS/INNS/RESORT",
+      "first_sort_value": "651478.39"
+    },
+    "P3": {
+      "category_count": 220,
+      "sum_amount": "6876303.63",
+      "first_category": "EATING PLACES, RESTAURANTS",
+      "first_sort_value": "5268"
+    }
+  },
+  "tie_order": {
+    "P2": {
+      "positions_differing_from_m2_name_tiebreak": 0,
+      "tied_value_groups": 0
+    },
+    "P3": {
+      "positions_differing_from_m2_name_tiebreak": 0,
+      "tied_value_groups": 0
+    }
+  },
+  "measures": [
+    "Total Transactions",
+    "Total Amount Spent",
+    "Average Amount per Transaction",
+    "Total Cardholders"
+  ],
+  "checks": {
+    "candidate ZIP integrity": true,
+    "eight original page names and order": true,
+    "P1–P3 six native visual objects": true,
+    "P1 cards attached to the four verified measures": true,
+    "P2 and P3 table columns": true,
+    "P2 visual primary descending sort": true,
+    "P3 visual primary descending sort": true,
+    "P1–P3 and report have no applied filters": true,
+    "P4–P7 definitions and visuals byte-identical to M1": true,
+    "no map visuals across eight pages": true,
+    "fixed M3 source PBIX hash": true,
+    "fixed M1 PBIX backup hash": true,
+    "fixed M2 workbook hash": true,
+    "49,008 × 11 transaction table values and types identical to M1": true,
+    "transaction column metadata same as M1": true,
+    "candidate archive entries identical to M3": true,
+    "only P1 visual formatting, starting page and Desktop security metadata changed from M3": true,
+    "P1 saved as starting page": true,
+    "candidate binary model identical to M3 source": true,
+    "Total Transactions full-number display saved": true,
+    "Total Amount Spent full-number display saved": true,
+    "average card widened": true,
+    "four measures exactly match handoff DAX and baseline Scatter expressions retained": true,
+    "measure names unique case-insensitively": true,
+    "no differing same-name measures in v1_P4_P5.pbix": true,
+    "M3 four measure names do not overlap v1_P4_P5.pbix": true,
+    "no differing same-name measures in v1_P6.pbix": true,
+    "M3 four measure names do not overlap v1_P6.pbix": true,
+    "no differing same-name measures in v1_P7.pbix": true,
+    "M3 four measure names do not overlap v1_P7.pbix": true,
+    "P1 fixed guide values": true,
+    "P1 all four match M2 workbook": true,
+    "M2 220 category keys equal the integrated model": true,
+    "P2/P3 all M2 counts, amounts and rounded averages equal candidate model": true,
+    "P2 M3 desktop CSV handoff hash with CRLF restored": true,
+    "P2 desktop CSV 220 unique categories, all match M2": true,
+    "P2 desktop CSV 220 amounts match M2 to cents": true,
+    "P2 desktop CSV total matches M2": true,
+    "P2 desktop CSV descending primary sort": true,
+    "P2 any ordering differences only affect equal primary values": true,
+    "P3 M3 desktop CSV handoff hash with CRLF restored": true,
+    "P3 desktop CSV 220 unique categories, all match M2": true,
+    "P3 desktop CSV 220 amounts match M2 to cents": true,
+    "P3 desktop CSV total matches M2": true,
+    "P3 desktop CSV 220 counts and averages match M2": true,
+    "P3 Desktop total transactions matches M2": true,
+    "P3 desktop CSV descending primary sort": true,
+    "P3 any ordering differences only affect equal primary values": true,
+    "all checks successful": true
+  },
+  "desktop_engine_after_reopen": {
+    "P1": {
+      "Transactions": "49008",
+      "Spend": "6876303.63",
+      "Average": "140.309819417238",
+      "Cardholders": "464"
+    },
+    "P2_P3": {
+      "P2": {
+        "categories_matched_M2": 220,
+        "amount_total": "6876303.63",
+        "first_category": "HOTELS/MOTELS/INNS/RESORT",
+        "primary_descending": true
+      },
+      "P3": {
+        "categories_matched_M2": 220,
+        "amount_total": "6876303.63",
+        "first_category": "EATING PLACES, RESTAURANTS",
+        "primary_descending": true
+      }
+    },
+    "method": "Read-only DAX in the local Power BI Desktop engine after reopening the saved candidate. This is a model query, not a new export via the visual menus."
+  }
+}
