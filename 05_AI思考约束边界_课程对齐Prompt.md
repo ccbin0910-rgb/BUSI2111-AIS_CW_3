@@ -26,14 +26,14 @@ AI 可以协助编写 DAX 度量值、梳理验证步骤、组织独立对账表
 | Week 7：SQL 查询与聚合逻辑（`WHERE`、`GROUP BY`、`ORDER BY`、`COUNT/SUM/AVG`） | 将 Power BI 表格、排序与 DAX 过滤条件映射回清晰的条件过滤与分组聚合逻辑（先 `WHERE` 过滤航空与负值，再 `GROUP BY EMPID` 并 `HAVING >= 3`），确保逻辑零歧义 | 解释“按笔筛选”与“按人聚合后筛选（`>=3` 或 `>50000`）”的区别 |
 | Week 8 & Lab 3：大数据 4 V's（`Veracity`）、Wave III SSBI 与 `Data Process Chain` | 围绕“真实可信数据 → 指标建模 → 可视化分析 → 洞察决策”展开；遵循无需清洗数据、禁用地图及 `<=600` 词限制，所有洞察必须绑定报表实际观测数值 | 用 `Data Process Chain` 串起从 `TRANSACTIONS` 到 Problem 6/7 结论的推理链 |
 
-依据定位：
+依据定位（外部早期课程档案以路径文本注明出处，本仓库原件提供相对链接）：
 
-- [Module Outline 教育目的与学习成果](<D:/AIS/Week02_2026-10-12_to_18/markdown/Course_support/Module Outline BUSI2111 26-27.md:92>)；[Assignment 3 考核详情与推荐教材](<D:/AIS/Week02_2026-10-12_to_18/markdown/Course_support/Module Outline BUSI2111 26-27.md:195>)。
-- [Week 1：Self-Service BI 与分析技能](<D:/AIS/Week01_2026-10-05_to_11/markdown/Week 1 - Lecture slides [BUSI2111].md:242>)；[Week 2：AI 风险与 DOGE 数据质量警示](<D:/AIS/Week02_2026-10-12_to_18/markdown/Week02/Week 2 - Lecture slides [BUSI2111].md:246>)。
-- [Week 3：控制分类与输入/处理/输出控制](<D:/AIS/Week03_2026-10-19_to_25/markdown/Week 3 - Lecture slides [BUSI2111].md:158>)；[Week 4：EUC 风险、测试与简化原则](<D:/AIS/Week04_2026-10-26_to_11-01/markdown/Week04/3-Week-4-Lecture-slides-BUSI2111-.md:51>)。
-- [Week 5：事件粒度与基数](<D:/AIS/Week05_2026-11-02_to_08/markdown/Week 5 - Lecture slides [BUSI2111].md:37>)；[Week 6：列规则与数据一致性](<D:/AIS/Week06_2026-11-09_to_15/markdown/Week 6 - Lecture slides [BUSI2111].md:254>)。
-- `Week_07/Week 7 - Lecture slides [BUSI2111].pdf`（SQL 分组与排序逻辑）；`Week_08/Week 8 - Lecture slides [BUSI2111].pdf`（Slides 10–11, 23–29：`Veracity`、SSBI、`Data Process Chain`）；`Week_08/week8_powerBI_productsales.pdf`（pp.4–5, 9：`Don't summarize`、地图限制）。
-- `Assignment_3/Group Project Assignment 3 - MS POWER BI.pdf`（pp.1–6）、`Grading Rubrics Assignment 3 - MS POWER BI.pdf`（p.1）及 `Lab/Session 3 - Lab slides [BUSI2111].pdf`（Slides 4–17）。
+- 外部课程基线 `D:/AIS/Week02_2026-10-12_to_18/markdown/Course_support/Module Outline BUSI2111 26-27.md`（L92 教育目的与学习成果；L195 Assignment 3 考核详情与推荐教材）。
+- 外部 Week 1–2 通用讲义：`D:/AIS/Week01_2026-10-05_to_11/markdown/Week 1 - Lecture slides [BUSI2111].md`（L242：Self-Service BI 与分析技能）；`D:/AIS/Week02_2026-10-12_to_18/markdown/Week02/Week 2 - Lecture slides [BUSI2111].md`（L246：AI 风险与 DOGE 数据质量警示）。
+- 外部 Week 3–4 通用讲义：`D:/AIS/Week03_2026-10-19_to_25/markdown/Week 3 - Lecture slides [BUSI2111].md`（L158：控制分类与输入/处理/输出控制）；`D:/AIS/Week04_2026-10-26_to_11-01/markdown/Week04/3-Week-4-Lecture-slides-BUSI2111-.md`（L51：EUC 风险、测试与简化原则）。
+- 外部 Week 5–6 通用讲义：`D:/AIS/Week05_2026-11-02_to_08/markdown/Week 5 - Lecture slides [BUSI2111].md`（L37：事件粒度与基数）；`D:/AIS/Week06_2026-11-09_to_15/markdown/Week 6 - Lecture slides [BUSI2111].md`（L254：列规则与数据一致性）。
+- 仓库原件：[Week 7 讲义](<Week_07/Week 7 - Lecture slides [BUSI2111].pdf>)（SQL 分组与排序逻辑）；[Week 8 讲义](<Week_08/Week 8 - Lecture slides [BUSI2111].pdf>)（Slides 10–11, 23–29：`Veracity`、SSBI、`Data Process Chain`）；[Week 8 Power BI 教程](Week_08/week8_powerBI_productsales.pdf)（pp.4–5, 9：`Don't summarize`、地图限制）。
+- 仓库原件：[指南 PDF](<Assignment_3/Group Project Assignment 3 - MS POWER BI.pdf>)（pp.1–6）、[评分标准 PDF](<Assignment_3/Grading Rubrics Assignment 3 - MS POWER BI.pdf>)（p.1）及 [Lab Session 3 讲义](<Lab/Session 3 - Lab slides [BUSI2111].pdf>)（Slides 4–17）。
 
 ## 三、可直接复制给 AI 的主 Prompt
 
@@ -48,7 +48,7 @@ AI 可以协助编写 DAX 度量值、梳理验证步骤、组织独立对账表
 仅以 Assignment 3 指南 PDF、Grading Rubrics PDF、起始 .pbix 实测内容、Lab Session 3 及 Week 7–8（及通用 AIS 课程原则）确定要求与方法；用微软官方 Power BI / DAX 文档核实函数行为。
 以前批次作业（Assignment 1 与 Assignment 2）的旧规则、数据结构或评分权重均不得自动套用到本次 MS Power BI 任务。
 重要结论必须标明“明确要求 / 设计假设 / 改进建议 / 待核实（D1–D5）”，并给出实际读过的出处或页码。未读取的二进制 DataModel 内容不能假装已知，禁止虚构数字、分值、教师偏好或实测结果。
-发现资料冲突或潜在陷阱（如 AMOUNT 与 AMOUNT+TAX 口径差异、起始 .pbix 第 7 页预置 COUNTRY='USA' 筛选器 vs 指南 US/INT 分类）时，必须明确揭示影响范围，在桌面端实测确认前保留待核实，先推进不受影响的工作。
+发现资料冲突时按固定版本注明影响范围。当前 M1 的税前合计和国家枚举已有桌面与导出证据。P7 备用页的 Drill-through 行为和最终图表范围仍由 M6 实测，M2 另行签收金额。
 
 2. 业务与分析建模边界
 先简要交代：NASDAX P-Card 业务流（发卡行、NASDAX、持卡员工、总账）、使用决策者（John Jumpers）、关键风险与控制目标。
@@ -97,16 +97,16 @@ Problem 6 与 Problem 7 的文字解读各自不得超过 600 words，精炼直�
 | 本次指南或评分标准明确要求，或缺少它会导致核心数值/洞察错误（如 `OVERSPENT`、航空退货下钻、`<=600` 词解读） | 作为核心工作完成；向负责同学解释口径并做独立对账，不得以“DAX 复杂”跳过 |
 | 能显著提升 Problem 7 的可操作性与洞察力，且维护和验证成本低（如财年/类别切片器、钻取提示 Tooltip、帕累托集中度对比） | 说明业务价值与交互测试要点后纳入实施，确保不破坏既有页面筛选上下文 |
 | 只是视觉炫技（如违规地图控件、过度自定义主题插件、大量重复无意义图表页）或脱离数据的泛泛长篇建议 | 默认拒绝或列为不采用，避免挤压核心核对与高质量洞察打磨时间，且严防超出 `600` 词限制 |
-| 依据不足或直接影响指标口径真实性（如 `AMOUNT` vs `AMOUNT+TAX`、Page 7 `COUNTRY='USA'` 去留） | 显式标为 `待核实（D1–D5）`，由 `Member 1` 在 Windows 实测后再定稿，禁止自行猜测 |
+| 影响结论但仍缺运行证据（如备用页钻取是否继承美国范围、TAX 格式是否保存） | 引用 M1 的固定证据，分别由 M6 或 M1 按用例补测，并记录仍需签收的环节 |
 
 这并不是“没教过的一律不能用”，而是要求每一项新增 DAX、切片器或视觉设计都能直接服务 NASDAX P-Card 管理问题、通过独立复算且不违反无地图/不删原数据/词数上限等硬边界；同时也不是“越简陋越好”，仅复制几张默认表格而缺乏 Problem 7 的深度发现与交互体验，同样无法在 `Data analysis` 与 `Creative and Critical Thinking` 两项共 50 分中进入高分档。
 
 ## 五、用于当前 CW3 的具体例子
 
 - **`OVERSPENT` 度量值与财年边界**：指南明确要求在 2017-2018 财年（`2017-07-01` 至 `2018-06-30`）判断谁超出 `$50,000` 并自建 `OVERSPENT` 度量值。正确做法是用简洁的 `CALCULATE + DATESBETWEEN` 锁定财年、先按 `EMPID` 聚合再减 `50000`；不需要为了这一题强行引入复杂的动态时间智能框架。
-- **`Total ($) amount spent` 口径核实（`D2`）**：虽然 Table 1 说明 `AMOUNT` 是税前金额且 Problem 3 写了 `($AMOUNT)`，但 Problem 1/2/5 的文字表述仅写 `Total ($) amount spent`。AI 不应靠猜决定是否加 `TAX`，而应指导 `Member 1` 用桌面端试算 `SUM(AMOUNT)` 与 `SUM(AMOUNT+TAX)` 对比指南示例 `6,876,303.63`，以实测证据一锤定音。
-- **第 7 页预置 `COUNTRY IN ('USA')` 筛选器（`D3`）**：起始 `.pbix` 第 7 页自带该页面筛选器，而指南写国家分类是 `US` 与 `INT`。若 AI 没检查原始布局就直接让同学在第 7 页画图，可能导致全页空白或无意剔除国际交易。必须先查明 `COUNTRY` 真实枚举值，再决定保留并注明范围，或显式移除该筛选器。
-- **Problem 7 自主仪表板范围控制**：`Creative and Critical Thinking` 鼓励超越前 6 题的创新分析，但并不意味着要建十页花哨报表或违禁使用地图。聚焦 2–3 个紧扣 P-Card 治理（如周末/拆单异常、6 月底财年突击消费、国际 vs 国内与商户集中度议价）且支持切片器交互的高质量页面，远比堆数量更稳妥。
+- **总支出的税额处理（D2）。** [M1 基线与桌面证据](https://github.com/ccbin0910-rgb/BUSI2111-AIS_CW_3/blob/94081a527e810a0236cf5873dcca6a48bc20de00/workspaces/R1_Baseline/Model_Baseline_Freeze.md)的桌面查询及源行导出证明，税前 `SUM(AMOUNT) = 6,876,303.63`，含税 `6,906,588.47`。采用税前值并保留退款。M2 的正式独立验收仍待签收。
+- **P7 备用页钻取范围（D3）。** 基线枚举有 `USA` 47,791 笔、`INT` 1,217 笔。M1 记录 USA 条件位于桌面钻取区。M6 应同时测试从页签打开和从来源页钻取，记录分母及范围。
+- **Problem 7 自主仪表板范围控制**：`Creative and Critical Thinking` 鼓励超越前 6 题的创新分析，但并不意味着要建十页花哨报表或违禁使用地图。选择一个或多个能回答管理问题的页面，用数据支持两条独立发现。周末入账、6 月底趋势、境内外差异或商户集中度均可作为候选问题。
 - **Problem 6 与 Problem 7 文本分析（`<= 600 words`）**：绝对不能让 AI 脱离具体数字编造诸如“某部门存在严重舞弊”的夸张结论；文本中的每一个百分比、笔数和金额必须与刷新后的图表一致，区分“数据呈现异常模式（侦测信号）”与“证实违规（需线下凭证复核）”，并严格核查词数不超 600 词。
 - **`1 macOS + 7 Windows` 跨系统分工**：macOS 成员（`Member 2`）不能在本地打开并保存 `.pbix`，因此不要给其分配页面排版或桌面端点击测试任务；由 `Member 2` 主导 KPI 口径规范、Excel/Python 独立重算基准与 `<=600` 词英文洞察定稿，由 Windows 成员在桌面端落地与回归，效率最高且不虚构测试环境。
 
