@@ -1,0 +1,254 @@
+{
+  "candidate_sha256": "a63a81c4b2da17bb882c3fee14e975390bea5ecbff17705aad35767dc9968eab",
+  "scope": "Saved PBIX, native M7 Desktop engine, fixed M2 workbook and selected Desktop values transcribed above",
+  "checks": {
+    "Fixed PBIX inputs": {
+      "v0_M7_PreIntegration_Backup.pbix": "721421d52963c9965e9343a10fd64f5e5cb25d579693ebbbca2409b613c0ec0b",
+      "v1_M7_PreFullIntegration_Backup.pbix": "55d5bcf8456a2c2ec46ddee2c82768e1a9342d464e4eda76d88fea67d62b5397",
+      "v1_P4_P5.pbix": "5656da3b2360547455f019379b19edd21ea4f0d071b231e7840700b6041d2a44",
+      "v1_P6.pbix": "7febcde6c68ce4b01867753099b26f9d5da16e28bda9d0d01413df082c6d49f7",
+      "v1_P7.pbix": "493110decf5310d9d5a211ce5bd38e467a43d31ef4dc597c94a371fc0076f468"
+    },
+    "M2 workbook hash": "f14a21cedebfb9cf0f1700f5f404d8b706873e952ebd96f042545e80fd962272",
+    "Scoped repository PBIX checks": [
+      "0 map visuals across 8 page(s).",
+      "Problem 6 scatterChart retains ScatterNumberTransactions >= 100 filter.",
+      "Problem 6/7 textbox <= 600 words (Problem 6 Analysis=245w, Problem 7 Dashboard 2=171w, Problem 7 Dashboard 1=162w)."
+    ],
+    "ZIP CRC": true,
+    "Eight pages and default Problem 1": [
+      "ReportSection318396ad0b4c5ab0601c",
+      "ReportSection9f2f9ac016db2cc6dc54",
+      "ReportSection51f316bc965552e94039",
+      "a8ac3e1d117ee81d99db",
+      "afcc67324b54f02c88ad",
+      "ReportSection",
+      "ReportSectionfc0ac0182030085537c9",
+      "ReportSectionb4e3653376e3c5a40e23"
+    ],
+    "Visual count by page": {
+      "Problem 1": 4,
+      "Problem 2": 1,
+      "Problem 3": 1,
+      "Problem 4": 2,
+      "Problem 5": 1,
+      "Problem 6 Analysis": 2,
+      "Problem 7 Dashboard 1": 16,
+      "Problem 7 Dashboard 2": 9
+    },
+    "No report, page or P7 Dashboard 2 drillthrough restriction": true,
+    "P7 official page IDs and two button destinations": true,
+    "No starter text placeholders": true,
+    "P6 only active >=100 filter": true,
+    "20 unique measure definitions match the three sources": [
+      "Airline Return Transactions",
+      "Average Amount per Transaction",
+      "FY17_18 Total Spent",
+      "OVERSPENT",
+      "P7 April net USD",
+      "P7 Change USD",
+      "P7 Gross decreases USD",
+      "P7 June net USD",
+      "P7 Merchant share of scope",
+      "P7 Offsetting increases USD",
+      "P7 Share of net fall",
+      "P7 Top five merchant net USD",
+      "P7 Top five merchant share",
+      "Refund Amount",
+      "ScatterAverageAmount",
+      "ScatterNumberTransactions",
+      "Scattersumamount",
+      "Total Amount Spent",
+      "Total Cardholders",
+      "Total Transactions"
+    ],
+    "Original model values and types": {
+      "original": [
+        49008,
+        11
+      ],
+      "integrated": [
+        49008,
+        12
+      ]
+    },
+    "ID non-summarization, TAX format, hidden P7 label": [
+      "EMPID",
+      "TRANSACTION NUMBER (T#)",
+      "ZIP"
+    ],
+    "P2_P3 matches M2 for count, net, average for every category": 220,
+    "P6 matches M2 for count, net, average for every category": 70,
+    "P4 Desktop employees and employee 198 IDs match M2": {
+      "employee_counts": [
+        [
+          "348",
+          20
+        ],
+        [
+          "362",
+          6
+        ],
+        [
+          "198",
+          3
+        ]
+      ],
+      "employee_198": [
+        9124,
+        33878,
+        33879
+      ]
+    },
+    "P5 Desktop ten employees and both amounts match M2 in displayed order": [
+      [
+        "190",
+        190484.79,
+        140484.79
+      ],
+      [
+        "327",
+        86372.71,
+        36372.71
+      ],
+      [
+        "46",
+        72779.3,
+        22779.3
+      ],
+      [
+        "77",
+        64971.42,
+        14971.42
+      ],
+      [
+        "308",
+        64947.32,
+        14947.32
+      ],
+      [
+        "66",
+        61398.04,
+        11398.04
+      ],
+      [
+        "12",
+        60031.32,
+        10031.32
+      ],
+      [
+        "270",
+        52077.08,
+        2077.08
+      ],
+      [
+        "158",
+        52020.93,
+        2020.93
+      ],
+      [
+        "141",
+        51917.47,
+        1917.47
+      ]
+    ],
+    "P7 headline scope percentages": [
+      {
+        "Scope": "All",
+        "Period": "All",
+        "Postings": 49008,
+        "Merchants": 12807,
+        "ScopeNetUSD": 6876303.63,
+        "TopFiveUSD": 714241.14,
+        "TopFivePct": 10.39,
+        "TopFivePostings": 4193
+      },
+      {
+        "Scope": "INT",
+        "Period": "2018-04",
+        "Postings": 21,
+        "Merchants": 21,
+        "ScopeNetUSD": 4188.69,
+        "TopFiveUSD": 3491.53,
+        "TopFivePct": 83.36,
+        "TopFivePostings": 5
+      },
+      {
+        "Scope": "INT",
+        "Period": "All",
+        "Postings": 1217,
+        "Merchants": 826,
+        "ScopeNetUSD": 249984.48,
+        "TopFiveUSD": 51531.62,
+        "TopFivePct": 20.61,
+        "TopFivePostings": 23
+      }
+    ],
+    "P7 company and airline movement": {
+      "company": {
+        "Scope": "Both countries",
+        "AprilNetUSD": 407623.65,
+        "JuneNetUSD": 260943.34,
+        "JuneMinusAprilUSD": -146680.31,
+        "ActiveCategories": 155,
+        "FallingCategories": 82,
+        "GrossDecreasesUSD": -233202.27,
+        "RisingCategories": 73,
+        "OffsettingIncreasesUSD": 86521.96,
+        "OffsetPctOfGrossFalls": 37.1,
+        "Top3DeclinesUSD": 138388.4,
+        "Top3PctOfNetFall": 94.35,
+        "Top3PctOfGrossFalls": 59.34,
+        "Other150NetChangeUSD": -23051.36
+      },
+      "airline_june": {
+        "PostingMonth": "2018-06",
+        "Category": "AIRLINES",
+        "Transactions": 42,
+        "NetUSD": -3540.99,
+        "ChargePostings": 40,
+        "ChargesUSD": 9526.13,
+        "CreditPostings": 2,
+        "CreditsUSD": -13067.12,
+        "ZeroPostings": 0
+      },
+      "credit_details": [
+        {
+          "PostingDate": "2018-06-15",
+          "TransactionID": "36198",
+          "Merchant": "UNITED AIRLINES",
+          "CreditsUSD": -13000.0
+        },
+        {
+          "PostingDate": "2018-06-27",
+          "TransactionID": "36908",
+          "Merchant": "DELTA",
+          "CreditsUSD": -67.12
+        }
+      ]
+    },
+    "P1 all KPI values at displayed precision": {
+      "Transactions": 49008,
+      "NetUSD": 6876303.63,
+      "AverageUSD": 140.309819417238,
+      "Cardholders": 464
+    }
+  },
+  "engine_result_row_counts": {
+    "Country_scope": 3,
+    "FY_monthly": 36,
+    "Category_detail": 535,
+    "US_States": 51,
+    "US_Cities": 1914,
+    "Posting_Drivers": 277,
+    "Category_Bridge": 155,
+    "June_Airline_Credits": 2,
+    "Movement_Totals": 1,
+    "Merchant_scope": 66,
+    "Merchant_top5": 330,
+    "Merchant_edge_checks": 3,
+    "P1": 1,
+    "P2_P3": 220,
+    "P6": 70
+  }
+}
