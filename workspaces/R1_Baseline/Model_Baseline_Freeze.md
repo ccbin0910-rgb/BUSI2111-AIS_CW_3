@@ -1,6 +1,6 @@
 # M1 模型基线盘点与冻结说明
 
-状态：M1 本轮基线收尾 PASS；全组最终验收仍待 M8。D1–D3、列属性、TAX 保存重开、原第八页 USA 筛选下的实际交易计数及保存后数据一致性均已核实。M2 独立数据对账已发布且由 M1 核对采纳。M1 已采纳 M6 固定提交的两国范围决定及其 Desktop 交互证据；M1 本机因 Desktop 拒绝打开 M6 文件而未能独立重放，M7 集成候选复核和 M8 跨机验收仍待处理，不计作 M1 独立实测通过。详见 `M1_D3_Receipt_M6_P7.md` 和 `HANDOFF_PLAN.md`。
+状态：M1 本轮基线收尾 PASS；全组最终验收仍待 M8。D1–D3、列属性、TAX 保存重开、原第八页 USA 筛选下的实际交易计数及保存后数据一致性均已核实。M2 独立数据对账已发布且由 M1 核对采纳。M1 已采纳 M6 固定提交的两国范围决定及其 Desktop 交互证据；M1 本机因 Desktop 拒绝打开 M6 文件而未能独立重放，M7 八页候选的模型抽检和本机 D3 核心交互现已完成（见 M1_M7_Desktop_Receipt.md）；该候选的实测不能改写旧 M6 源稿的失败记录，M8 跨机验收仍待处理。详见 `M1_D3_Receipt_M6_P7.md` 和 `HANDOFF_PLAN.md`。
 
 ## 来源及范围
 
@@ -80,7 +80,7 @@ Scattersumamount = sum(TRANSACTIONS[AMOUNT])
 3. 已在 Power BI Desktop Column tools 复核 EMPID、TRANSACTION NUMBER (T#)、ZIP 与 TAX；TAX 为 Decimal number、小数位 2，保存交付 PBIX、关闭并重新打开后仍为两位小数（`Evidence/10_TAX_2dp_Reopened.png`）。模型元数据/Scatter 公式/系统日期表检查见上文。
 4. 已在原索引 7 页面确认 COUNTRY=USA 位于 Drill-through 区域；普通页面/全报表筛选区为空。该页临时表格使用现有 `ScatterNumberTransactions`，实际显示 47,791。证据为 `Evidence/11_Page8_USA_Drillthrough.png`、`12_Page8_USA_47791_TemporaryVisual.png`。测试后两次撤销，临时视觉对象已消失，见 `13_Page8_Restored_8Pages.png`，随后关闭 Desktop。此项验证当前目标页筛选结果，不代表已测试未来 M6 的所有跨页钻取路径。
 5. 已重新读取关闭后的磁盘 PBIX：49,008×11 全部单元格与原件逐项相同，三个 Scatter DAX 和 Power Query 相同；8 个原页面、4 个原视觉对象、无地图、无临时验证表。P6 的 >=100 门槛保留在报表定义；其实际交互及最终分析由 M5 验收。执行方法见 `verify_saved_baseline.py`，结果见 `Saved_Baseline_Verification.json`。保存后的列属性另存 `Baseline_Summary_Exports/09_Saved_Column_Metadata.csv`，原 08 文件为最初提取快照。
-6. M2 数据复算已完成并采纳；M8 独立跨机打开仍 NOT_RUN。M6 范围决定待回执。详见 `HANDOFF_PLAN.md`。
+6. M2 数据复算已完成并采纳；M8 独立跨机打开仍 NOT_RUN。M6 范围决定已采纳；M7 候选模型和本机 D3 核心路径已复核。详见 `HANDOFF_PLAN.md`。
 
 本地 CSV checkout 可能因 Git 的 CRLF 转换与 Git blob 字节不同。M2 对账所用固定提交 94081a5 的原始 CSV blob SHA-256 为 `d8e6becdb9e66578f4493b6d19cc53b3e4619434289207fcc4bddbe50872ca56`；本次按该 blob 原字节重跑 M2 脚本，未用换行不同的本地文件冒充相同哈希。
 

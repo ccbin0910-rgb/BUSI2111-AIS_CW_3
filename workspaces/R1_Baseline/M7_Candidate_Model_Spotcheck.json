@@ -1,0 +1,36 @@
+{
+  "candidate_sha256": "a63a81c4b2da17bb882c3fee14e975390bea5ecbff17705aad35767dc9968eab",
+  "candidate_rows": 49008,
+  "candidate_columns": 12,
+  "original_11_fields_match_M1_baseline_exactly": true,
+  "transaction_ids_unique": true,
+  "id_fields_unsummarized": true,
+  "TAX_format_0.00": true,
+  "P7_category_label_hidden": true,
+  "original_Scatter_formulas_unchanged": true,
+  "scatter_formulas": {
+    "ScatterAverageAmount": "AVERAGE(TRANSACTIONS[AMOUNT])",
+    "ScatterNumberTransactions": "count(TRANSACTIONS[TRANSACTION NUMBER (T#)])",
+    "Scattersumamount": "sum(TRANSACTIONS[AMOUNT])"
+  },
+  "transaction_ids": 49008,
+  "amount_total": "6876303.63",
+  "tax_total": "30284.84",
+  "original_fields": [
+    "AMOUNT",
+    "CATEGORY",
+    "COUNTRY",
+    "DATE",
+    "EMPID",
+    "MERCHANT",
+    "TAX",
+    "TRANSACTION NUMBER (T#)",
+    "ZIP",
+    "CITY",
+    "STATE"
+  ],
+  "source_commit": "ee32e6acda8305007d503813802e07a040e59766",
+  "source_path": "workspaces/R7_Integration/GroupNo_dataanalytics_Candidate.pbix",
+  "baseline_sha256": "721421d52963c9965e9343a10fd64f5e5cb25d579693ebbbca2409b613c0ec0b",
+  "method": "PBIXRay 0.15.5; pandas DataFrame.equals on original 11 fields in extracted row order, and exact Scatter Expression equality."
+}
