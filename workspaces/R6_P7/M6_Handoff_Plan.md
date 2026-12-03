@@ -16,7 +16,7 @@
 
 - **输入与原因。** 使用 M1 的逐笔 CSV、M2 工作簿和本版两页英文。工作簿已含两国和 21 个月基准。新商户排名需要按原始 `MERCHANT` 从逐笔数据另算。[M1 逐笔数据](https://github.com/ccbin0910-rgb/BUSI2111-AIS_CW_3/blob/b910c966ace096a7b970737e1e0260100275e9d3/workspaces/R1_Baseline/Baseline_Summary_Exports/TRANSACTIONS_full.csv) · [M2 固定工作簿](https://github.com/ccbin0910-rgb/BUSI2111-AIS_CW_3/blob/f525e815ac090e09356561952ca2df3a45f93547/workspaces/R2_Reconciliation/Reconciliation_Workbook.xlsx)
 - **核验。** 按银行入账日、原商户名和带符号税前 `AMOUNT` 汇总。净额保留到分，按金额降序、同额按名称升序排前五。用同范围全部净额作分母，验证全期 10.39%、国际全期 20.61%、国际 2018 年四月 83.36%。核对后两组前五各涉及 23 笔、5 笔。核对 15923 的 $13,000.00。第二页独立复算前三类别 $138,388.40 占净降幅 94.35%、占所有减少额 59.34%，以及航空六月两笔贷记共 −$13,067.12。审阅两页英文的时段、分母和采购建议，记录需修改的具体句子。[商户范围](Evidence/Merchant_scope.csv) · [商户明细](Evidence/Merchant_top5.csv) · [公司变动](Evidence/Movement_Totals.csv) · [第一页](Evidence/38_Procurement_Review.jpg) · [第二页](Evidence/44_Spending_Drivers.jpg)
-- **交回。** 在 `role/M2` 的 `workspaces/R2_Reconciliation/` 交复算方法、范围、数值与英文意见。差异注明使用的字段或分母。固定链接交 M6。
+- **仓库回执 · 待 M2 提交。** 请在 `role/M2` 的 `workspaces/R2_Reconciliation/M6_P7_Review_Receipt.md` 记录输入提交与 SHA-256、独立复算的结果、差异、两页英文意见及未测范围，按组规追加 SQL 并校验。M2 推送后，M6 从该分支读取固定提交，在联审记录登记处置，M7、M8 可在同一处查阅。[M2 回执状态与交回路径](P7_Joint_Review_Closeout.md#m2-followup)
 
 <a id="m5"></a>
 
