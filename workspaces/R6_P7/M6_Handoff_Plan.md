@@ -1,6 +1,6 @@
 # M6 发起的 Problem 7 双页交接计划
 
-**输入版本**取本计划所在的固定 Git 提交。`role/M6` 的 [v1_P7.pbix](v1_P7.pbix) SHA-256 为 **`493110decf5310d9d5a211ce5bd38e467a43d31ef4dc597c94a371fc0076f468`**。本版将供应商集中度、交易明细和双向导航加到两张官方 P7 页中。M6 已完成本机验证。各项交回内容、测试环境、来源提交、输入哈希、预期及实测差异由接收人写入本人角色目录，再追加 SQL、运行仓库校验，经本人确认推送并回传固定链接。[本机测试及固定输入](README.md) · [本版截图和导出](Evidence/)
+**原派单及 PBIX 的输入提交**为 [`c8b2b85647db8580573b1b7789fba8396110f2eb`](https://github.com/ccbin0910-rgb/BUSI2111-AIS_CW_3/blob/c8b2b85647db8580573b1b7789fba8396110f2eb/workspaces/R6_P7/M6_Handoff_Plan.md)。后文“同提交”均指该次交付。`role/M6` 的 [v1_P7.pbix](v1_P7.pbix) SHA-256 为 **`493110decf5310d9d5a211ce5bd38e467a43d31ef4dc597c94a371fc0076f468`**。本版将供应商集中度、交易明细和双向导航加到两张官方 P7 页中。M6 已完成本机验证。各项交回内容、测试环境、来源提交、输入哈希、预期及实测差异由接收人写入本人角色目录，再追加 SQL、运行仓库校验，经本人确认推送并回传固定链接。[本机测试及固定输入](README.md) · [本版截图和导出](Evidence/)
 
 <a id="m1"></a>
 
@@ -46,4 +46,4 @@
 
 ## M6 收尾
 
-M6 已采用 M1 冻结基线与 M2 已交付的国家、月份及金额口径。M1 的本版 D3 登记、M2 独立复算及英文意见、M5 互测与 P6 文件、M7 候选、M8 跨机验收仍待回执。M6 在收到固定结果后逐项登记采纳、需补测或待决定，并向 M7 同步。[本批 SQL](../../handoff_logs/entries/20261202_1054_M6_merchant_concentration.sql)
+2026-12-03，M1 采纳 D3，其本机打开失败需补测。M5 已交 P7 复点和 P6 源文件，M6 已完成 P6 互审。M2 的新版独立复核与英文意见待回。M7 可按固定哈希迁移 P7，随后回传候选给 M6、M8。[联审结案与 M7 输入](P7_Joint_Review_Closeout.md#m7) · [M6 回交 P6 互审](M5_P6_Review_Receipt.md) · [原版开发日志](../../handoff_logs/entries/20261202_1054_M6_merchant_concentration.sql)

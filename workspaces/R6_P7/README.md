@@ -2,6 +2,8 @@
 
 打开 [v1_P7.pbix](v1_P7.pbix) 后，第一页可以从供应商排名找到一笔待核发票，第二页解释 2018 年四月至六月的公司净支出变动。两页沿用课程模板的左图右文布局和本机现有页签名 **Problem 7 Dashboard 1**、**Problem 7 Dashboard 2**。[第一页全貌](Evidence/38_Procurement_Review.jpg) · [第二页全貌](Evidence/44_Spending_Drivers.jpg) · [交接计划](M6_Handoff_Plan.md)
 
+**2026-12-03 集成状态。** P7 的 M6 固定源文件为 `c8b2b85`，可供 M7 迁移。M1 已采纳 D3，M5 已回交复点，M2 本版独立复核待回。M6 在本机重开 GitHub 下载件，另向 M5、M2、M7 交回 P6 互审与一屏排版证据。[P7 联审结案](P7_Joint_Review_Closeout.md) · [P6 互审回执](M5_P6_Review_Receipt.md)
+
 ## 第一页 · 哪些商户值得先查合同或发票？
 
 左侧第一行选择国家和银行入账日期，并列显示前五商户占比、前五净额和范围内全部净额。其下为可排序的商户表和交易明细。右栏的英文分析分别标明全期、国际全期和国际单月三种范围。
