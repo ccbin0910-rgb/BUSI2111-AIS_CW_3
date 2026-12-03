@@ -1,0 +1,4343 @@
+{
+  "candidate_sha256": "a63a81c4b2da17bb882c3fee14e975390bea5ecbff17705aad35767dc9968eab",
+  "expected_sha256": "a63a81c4b2da17bb882c3fee14e975390bea5ecbff17705aad35767dc9968eab",
+  "sha256_match": true,
+  "zip_entries": 57,
+  "activePageName": "ReportSection318396ad0b4c5ab0601c",
+  "pageOrder": [
+    "ReportSection318396ad0b4c5ab0601c",
+    "ReportSection9f2f9ac016db2cc6dc54",
+    "ReportSection51f316bc965552e94039",
+    "a8ac3e1d117ee81d99db",
+    "afcc67324b54f02c88ad",
+    "ReportSection",
+    "ReportSectionfc0ac0182030085537c9",
+    "ReportSectionb4e3653376e3c5a40e23"
+  ],
+  "report_filters": {},
+  "map_visuals": [],
+  "placeholders_found": [],
+  "textboxes": [
+    {
+      "page": "ReportSection",
+      "page_name": "Problem 6 Analysis",
+      "visual": "00618c84b76bcb37bbdd",
+      "word_count": 245,
+      "text": "The scatter chart plots average pre-tax transaction amount against transaction count for the 70 merchant categories with at least 100 transactions; bubble colour scales with total spend from yellow (low) to red (high). Two patterns are useful for P-Card oversight.\nInsight 1 — frequency does not imply value. Eating places and restaurants had the highest transaction count (5,268) but a low average of $81.71, producing $430,473.22 of net spend. Hotels/motels/inns/resorts had fewer than half as many transactions (2,166), yet a much higher average of $300.77 and the largest total spend ($651,478.39). A volume-only review would concentrate on restaurants, while a value-only review would concentrate on lodging. NASDAX should use both dimensions: sample restaurant purchases for documentation and approval checks, and review lodging charges against travel approvals and negotiated rates.\nInsight 2 — a high average can hide a small total. Miscellaneous publishing and printing had the highest average among the 70 categories ($450.72) but only 172 transactions, so total spend was just $77,524.34. Ranking by average alone would overstate its budget importance, while ranking by total spend alone would overlook it. NASDAX should treat it as a targeted sample for invoice and approval checks, not as a major spend category.\nThese two patterns show how the chart supports triage: frequency, average value and total spend answer different questions. The next step is to inspect the underlying invoices, approvals and refunds before drawing conclusions."
+    },
+    {
+      "page": "ReportSectionb4e3653376e3c5a40e23",
+      "page_name": "Problem 7 Dashboard 2",
+      "visual": "ba216c0015473a0eebe2",
+      "word_count": 11,
+      "text": "Spending drivers     |     April and June 2018   •   Both countries   •   Net pre-tax USD"
+    },
+    {
+      "page": "ReportSectionb4e3653376e3c5a40e23",
+      "page_name": "Problem 7 Dashboard 2",
+      "visual": "cfbc40f976a3ae12b6e6",
+      "word_count": 160,
+      "text": "Dashboard analysis\nApril to June 2018  •  Company benchmarks\nHow the fall reconciles\nNet spend fell $146,680.31 (35.98%). Across 82 categories, decreases totalled $233,202.27. Increases of $86,521.96 across 73 categories absorbed 37.10% of those decreases. Hearing-aid merchants had the largest increase at $7,446.07.\nWhat the ranking measures\nAirlines, hotels and restaurants together contributed $138,388.40. That is 94.35% of the net fall and 59.34% of gross decreases. Offsetting gains reduce the net denominator and raise the three categories’ share. Reverse the Change USD sort to see which purchases moved in the opposite direction.\nAirline charges and credits\nAirline charges fell from $97,415.42 to $9,526.13, accounting for 87.06% of the airline decrease. Two June credits totalling $13,067.12 explain the rest and took June net to −$3,540.99. Match both credits to the original tickets before treating the decline as a saving."
+    },
+    {
+      "page": "ReportSectionfc0ac0182030085537c9",
+      "page_name": "Problem 7 Dashboard 1",
+      "visual": "34264be35e46044b1911",
+      "word_count": 10,
+      "text": "Purchasing card review     March 2017–November 2018   •   Net pre-tax USD"
+    },
+    {
+      "page": "ReportSectionfc0ac0182030085537c9",
+      "page_name": "Problem 7 Dashboard 1",
+      "visual": "ea7cad33200d0d1b5b8d",
+      "word_count": 152,
+      "text": "Dashboard analysis\nFull period unless stated\nWhich merchants merit a review?\nThe top five statement names account for $714,241.14 of $6,876,303.63 (10.39%). United Airlines leads with $250,446.68 across 548 postings. Select its row and match the $13,000 charge (ID 15923) to its invoice and fare terms. Two Amazon names rank separately. Check supplier records before combining their spend.\nHow sensitive is concentration?\nSelect INT. Its top five account for $51,531.62, or 20.61% of international net spend. In April 2018, five single-posting merchants account for 83.36% of net spend across just 21 postings. Review purchase purposes and compare other months before negotiating terms.\nWhere should controls be sampled?\nIllinois accounts for 51.84% of US postings and 38.24% of US net spend over the full period. Select IL to compare cities. Sample processing by volume and approvals by value."
+    }
+  ],
+  "pages": {
+    "ReportSection": {
+      "name": "ReportSection",
+      "displayName": "Problem 6 Analysis",
+      "width": 1280,
+      "height": 720,
+      "page_filters": [],
+      "visualInteractions": [],
+      "visuals": [
+        {
+          "name": "00618c84b76bcb37bbdd",
+          "visualType": "textbox",
+          "position": {
+            "x": 832,
+            "y": 12,
+            "z": 1000,
+            "height": 690,
+            "width": 436
+          },
+          "filterConfig": {},
+          "queryState": null,
+          "sortDefinition": null
+        },
+        {
+          "name": "1131d46e7d9ddbe90600",
+          "visualType": "scatterChart",
+          "position": {
+            "x": 12,
+            "y": 12,
+            "z": 0,
+            "height": 690,
+            "width": 810
+          },
+          "filterConfig": {
+            "filters": [
+              {
+                "name": "130009a93894d6d80bda",
+                "field": {
+                  "Measure": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "TRANSACTIONS"
+                      }
+                    },
+                    "Property": "ScatterNumberTransactions"
+                  }
+                },
+                "type": "Advanced",
+                "filter": {
+                  "Version": 2,
+                  "From": [
+                    {
+                      "Name": "t",
+                      "Entity": "TRANSACTIONS",
+                      "Type": 0
+                    }
+                  ],
+                  "Where": [
+                    {
+                      "Condition": {
+                        "Comparison": {
+                          "ComparisonKind": 2,
+                          "Left": {
+                            "Measure": {
+                              "Expression": {
+                                "SourceRef": {
+                                  "Source": "t"
+                                }
+                              },
+                              "Property": "ScatterNumberTransactions"
+                            }
+                          },
+                          "Right": {
+                            "Literal": {
+                              "Value": "100L"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "queryState": {
+            "Category": {
+              "projections": [
+                {
+                  "field": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "TRANSACTIONS"
+                        }
+                      },
+                      "Property": "CATEGORY"
+                    }
+                  },
+                  "queryRef": "TRANSACTIONS.CATEGORY",
+                  "active": true
+                }
+              ]
+            },
+            "X": {
+              "projections": [
+                {
+                  "field": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "TRANSACTIONS"
+                        }
+                      },
+                      "Property": "ScatterNumberTransactions"
+                    }
+                  },
+                  "queryRef": "TRANSACTIONS.Scatternumbertrans",
+                  "active": true
+                }
+              ]
+            },
+            "Y": {
+              "projections": [
+                {
+                  "field": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "TRANSACTIONS"
+                        }
+                      },
+                      "Property": "ScatterAverageAmount"
+                    }
+                  },
+                  "queryRef": "TRANSACTIONS.Scatterplotavgamount"
+                }
+              ]
+            }
+          },
+          "sortDefinition": null
+        }
+      ]
+    },
+    "ReportSection318396ad0b4c5ab0601c": {
+      "name": "ReportSection318396ad0b4c5ab0601c",
+      "displayName": "Problem 1",
+      "width": 1280,
+      "height": 720,
+      "page_filters": [],
+      "visualInteractions": [],
+      "visuals": [
+        {
+          "name": "2f1d33fc1342a67162e5",
+          "visualType": "cardVisual",
+          "position": {
+            "x": 38.646417360695295,
+            "y": 26.7552120189429,
+            "z": 0,
+            "height": 153.09926877506214,
+            "width": 279.44332553118136,
+            "tabOrder": 0
+          },
+          "filterConfig": {
+            "filters": [
+              {
+                "name": "ae6f2d97d82dc70ce317",
+                "field": {
+                  "Measure": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "TRANSACTIONS"
+                      }
+                    },
+                    "Property": "Total Transactions"
+                  }
+                },
+                "type": "Advanced"
+              }
+            ]
+          },
+          "queryState": {
+            "Data": {
+              "projections": [
+                {
+                  "field": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "TRANSACTIONS"
+                        }
+                      },
+                      "Property": "Total Transactions"
+                    }
+                  },
+                  "queryRef": "TRANSACTIONS.Total Transactions",
+                  "nativeQueryRef": "Total Transactions"
+                }
+              ]
+            }
+          },
+          "sortDefinition": null
+        },
+        {
+          "name": "4d07c1b4074d9dbcf6fb",
+          "visualType": "cardVisual",
+          "position": {
+            "x": 361.19536225572915,
+            "y": 26.7552120189429,
+            "z": 1,
+            "height": 153,
+            "width": 279,
+            "tabOrder": 1
+          },
+          "filterConfig": {
+            "filters": [
+              {
+                "name": "7ef2ccc5ee8b81c3c5de",
+                "field": {
+                  "Measure": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "TRANSACTIONS"
+                      }
+                    },
+                    "Property": "Total Amount Spent"
+                  }
+                },
+                "type": "Advanced"
+              }
+            ]
+          },
+          "queryState": {
+            "Data": {
+              "projections": [
+                {
+                  "field": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "TRANSACTIONS"
+                        }
+                      },
+                      "Property": "Total Amount Spent"
+                    }
+                  },
+                  "queryRef": "TRANSACTIONS.Total Amount Spent",
+                  "nativeQueryRef": "Total Amount Spent"
+                }
+              ]
+            }
+          },
+          "sortDefinition": null
+        },
+        {
+          "name": "8fe45ee39777377a3605",
+          "visualType": "cardVisual",
+          "position": {
+            "x": 39,
+            "y": 243.5,
+            "z": 3,
+            "height": 153,
+            "width": 279,
+            "tabOrder": 3
+          },
+          "filterConfig": {
+            "filters": [
+              {
+                "name": "0e2be9bde53025537a03",
+                "field": {
+                  "Measure": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "TRANSACTIONS"
+                      }
+                    },
+                    "Property": "Total Cardholders"
+                  }
+                },
+                "type": "Advanced"
+              }
+            ]
+          },
+          "queryState": {
+            "Data": {
+              "projections": [
+                {
+                  "field": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "TRANSACTIONS"
+                        }
+                      },
+                      "Property": "Total Cardholders"
+                    }
+                  },
+                  "queryRef": "TRANSACTIONS.Total Cardholders",
+                  "nativeQueryRef": "Total Cardholders"
+                }
+              ]
+            }
+          },
+          "sortDefinition": null
+        },
+        {
+          "name": "90b5c72b2d1e43310775",
+          "visualType": "cardVisual",
+          "position": {
+            "x": 683.7147617025446,
+            "y": 26.759873256459674,
+            "z": 2,
+            "height": 152.53127756182013,
+            "width": 412.10204814947895,
+            "tabOrder": 2
+          },
+          "filterConfig": {
+            "filters": [
+              {
+                "name": "5bf07780e184e28819b1",
+                "field": {
+                  "Measure": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "TRANSACTIONS"
+                      }
+                    },
+                    "Property": "Average Amount per Transaction"
+                  }
+                },
+                "type": "Advanced"
+              }
+            ]
+          },
+          "queryState": {
+            "Data": {
+              "projections": [
+                {
+                  "field": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "TRANSACTIONS"
+                        }
+                      },
+                      "Property": "Average Amount per Transaction"
+                    }
+                  },
+                  "queryRef": "TRANSACTIONS.Average Amount per Transaction",
+                  "nativeQueryRef": "Average Amount per Transaction"
+                }
+              ]
+            }
+          },
+          "sortDefinition": null
+        }
+      ]
+    },
+    "ReportSection51f316bc965552e94039": {
+      "name": "ReportSection51f316bc965552e94039",
+      "displayName": "Problem 3",
+      "width": 1280,
+      "height": 720,
+      "page_filters": [],
+      "visualInteractions": [],
+      "visuals": [
+        {
+          "name": "5c2bdf688c27796177b4",
+          "visualType": "tableEx",
+          "position": {
+            "x": 10.404804674033349,
+            "y": 0,
+            "z": 0,
+            "height": 719.4179231760202,
+            "width": 781.8467512202202,
+            "tabOrder": 0
+          },
+          "filterConfig": {
+            "filters": [
+              {
+                "name": "17d4f67b2ba50f77ead7",
+                "field": {
+                  "Column": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "TRANSACTIONS"
+                      }
+                    },
+                    "Property": "CATEGORY"
+                  }
+                },
+                "type": "Categorical"
+              },
+              {
+                "name": "841a9f4be38dd0037f34",
+                "field": {
+                  "Measure": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "TRANSACTIONS"
+                      }
+                    },
+                    "Property": "Total Transactions"
+                  }
+                },
+                "type": "Advanced"
+              },
+              {
+                "name": "6c1929c4a9af09ddfe9e",
+                "field": {
+                  "Measure": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "TRANSACTIONS"
+                      }
+                    },
+                    "Property": "Total Amount Spent"
+                  }
+                },
+                "type": "Advanced"
+              },
+              {
+                "name": "8a468a2e466a96e4e3c2",
+                "field": {
+                  "Measure": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "TRANSACTIONS"
+                      }
+                    },
+                    "Property": "Average Amount per Transaction"
+                  }
+                },
+                "type": "Advanced"
+              }
+            ]
+          },
+          "queryState": {
+            "Values": {
+              "projections": [
+                {
+                  "field": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "TRANSACTIONS"
+                        }
+                      },
+                      "Property": "CATEGORY"
+                    }
+                  },
+                  "queryRef": "TRANSACTIONS.CATEGORY",
+                  "nativeQueryRef": "CATEGORY"
+                },
+                {
+                  "field": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "TRANSACTIONS"
+                        }
+                      },
+                      "Property": "Total Transactions"
+                    }
+                  },
+                  "queryRef": "TRANSACTIONS.Total Transactions",
+                  "nativeQueryRef": "Total Transactions"
+                },
+                {
+                  "field": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "TRANSACTIONS"
+                        }
+                      },
+                      "Property": "Total Amount Spent"
+                    }
+                  },
+                  "queryRef": "TRANSACTIONS.Total Amount Spent",
+                  "nativeQueryRef": "Total Amount Spent"
+                },
+                {
+                  "field": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "TRANSACTIONS"
+                        }
+                      },
+                      "Property": "Average Amount per Transaction"
+                    }
+                  },
+                  "queryRef": "TRANSACTIONS.Average Amount per Transaction",
+                  "nativeQueryRef": "Average Amount per Transaction"
+                }
+              ]
+            }
+          },
+          "sortDefinition": {
+            "sort": [
+              {
+                "field": {
+                  "Measure": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "TRANSACTIONS"
+                      }
+                    },
+                    "Property": "Total Transactions"
+                  }
+                },
+                "direction": "Descending"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "ReportSection9f2f9ac016db2cc6dc54": {
+      "name": "ReportSection9f2f9ac016db2cc6dc54",
+      "displayName": "Problem 2",
+      "width": 1280,
+      "height": 720,
+      "page_filters": [],
+      "visualInteractions": [],
+      "visuals": [
+        {
+          "name": "5019f8f82afbce2447a4",
+          "visualType": "tableEx",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "height": 520.2402337016674,
+            "width": 439.97459764483875,
+            "tabOrder": 0
+          },
+          "filterConfig": {
+            "filters": [
+              {
+                "name": "4a6b89f35ba6a7463cf1",
+                "field": {
+                  "Column": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "TRANSACTIONS"
+                      }
+                    },
+                    "Property": "CATEGORY"
+                  }
+                },
+                "type": "Categorical"
+              },
+              {
+                "name": "6b4457db67485510d26d",
+                "field": {
+                  "Measure": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "TRANSACTIONS"
+                      }
+                    },
+                    "Property": "Total Amount Spent"
+                  }
+                },
+                "type": "Advanced"
+              }
+            ]
+          },
+          "queryState": {
+            "Values": {
+              "projections": [
+                {
+                  "field": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "TRANSACTIONS"
+                        }
+                      },
+                      "Property": "CATEGORY"
+                    }
+                  },
+                  "queryRef": "TRANSACTIONS.CATEGORY",
+                  "nativeQueryRef": "CATEGORY"
+                },
+                {
+                  "field": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "TRANSACTIONS"
+                        }
+                      },
+                      "Property": "Total Amount Spent"
+                    }
+                  },
+                  "queryRef": "TRANSACTIONS.Total Amount Spent",
+                  "nativeQueryRef": "Total Amount Spent"
+                }
+              ]
+            }
+          },
+          "sortDefinition": {
+            "sort": [
+              {
+                "field": {
+                  "Measure": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "TRANSACTIONS"
+                      }
+                    },
+                    "Property": "Total Amount Spent"
+                  }
+                },
+                "direction": "Descending"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "ReportSectionb4e3653376e3c5a40e23": {
+      "name": "ReportSectionb4e3653376e3c5a40e23",
+      "displayName": "Problem 7 Dashboard 2",
+      "width": 1280,
+      "height": 720,
+      "page_filters": [],
+      "visualInteractions": [
+        {
+          "source": "f4094c0b3aa0154062cc",
+          "target": "3708ba02a47d35d5f9be",
+          "type": "NoFilter"
+        },
+        {
+          "source": "f4094c0b3aa0154062cc",
+          "target": "ddf745319aea85534f28",
+          "type": "NoFilter"
+        },
+        {
+          "source": "f4094c0b3aa0154062cc",
+          "target": "11017fbe02d5d20322c0",
+          "type": "NoFilter"
+        },
+        {
+          "source": "f4094c0b3aa0154062cc",
+          "target": "9eb936fd96617fb4eeab",
+          "type": "NoFilter"
+        },
+        {
+          "source": "f4094c0b3aa0154062cc",
+          "target": "f68e7255a6ba88399028",
+          "type": "NoFilter"
+        },
+        {
+          "source": "3708ba02a47d35d5f9be",
+          "target": "f4094c0b3aa0154062cc",
+          "type": "NoFilter"
+        },
+        {
+          "source": "3708ba02a47d35d5f9be",
+          "target": "ddf745319aea85534f28",
+          "type": "NoFilter"
+        },
+        {
+          "source": "3708ba02a47d35d5f9be",
+          "target": "11017fbe02d5d20322c0",
+          "type": "NoFilter"
+        },
+        {
+          "source": "3708ba02a47d35d5f9be",
+          "target": "9eb936fd96617fb4eeab",
+          "type": "NoFilter"
+        },
+        {
+          "source": "3708ba02a47d35d5f9be",
+          "target": "f68e7255a6ba88399028",
+          "type": "NoFilter"
+        },
+        {
+          "source": "ddf745319aea85534f28",
+          "target": "f4094c0b3aa0154062cc",
+          "type": "NoFilter"
+        },
+        {
+          "source": "ddf745319aea85534f28",
+          "target": "3708ba02a47d35d5f9be",
+          "type": "NoFilter"
+        },
+        {
+          "source": "ddf745319aea85534f28",
+          "target": "11017fbe02d5d20322c0",
+          "type": "NoFilter"
+        },
+        {
+          "source": "ddf745319aea85534f28",
+          "target": "9eb936fd96617fb4eeab",
+          "type": "NoFilter"
+        },
+        {
+          "source": "ddf745319aea85534f28",
+          "target": "f68e7255a6ba88399028",
+          "type": "NoFilter"
+        },
+        {
+          "source": "11017fbe02d5d20322c0",
+          "target": "f4094c0b3aa0154062cc",
+          "type": "NoFilter"
+        },
+        {
+          "source": "11017fbe02d5d20322c0",
+          "target": "3708ba02a47d35d5f9be",
+          "type": "NoFilter"
+        },
+        {
+          "source": "11017fbe02d5d20322c0",
+          "target": "ddf745319aea85534f28",
+          "type": "NoFilter"
+        },
+        {
+          "source": "11017fbe02d5d20322c0",
+          "target": "9eb936fd96617fb4eeab",
+          "type": "NoFilter"
+        },
+        {
+          "source": "9eb936fd96617fb4eeab",
+          "target": "f4094c0b3aa0154062cc",
+          "type": "NoFilter"
+        },
+        {
+          "source": "9eb936fd96617fb4eeab",
+          "target": "3708ba02a47d35d5f9be",
+          "type": "NoFilter"
+        },
+        {
+          "source": "9eb936fd96617fb4eeab",
+          "target": "ddf745319aea85534f28",
+          "type": "NoFilter"
+        },
+        {
+          "source": "9eb936fd96617fb4eeab",
+          "target": "11017fbe02d5d20322c0",
+          "type": "NoFilter"
+        },
+        {
+          "source": "f68e7255a6ba88399028",
+          "target": "f4094c0b3aa0154062cc",
+          "type": "NoFilter"
+        },
+        {
+          "source": "f68e7255a6ba88399028",
+          "target": "3708ba02a47d35d5f9be",
+          "type": "NoFilter"
+        },
+        {
+          "source": "f68e7255a6ba88399028",
+          "target": "ddf745319aea85534f28",
+          "type": "NoFilter"
+        },
+        {
+          "source": "f68e7255a6ba88399028",
+          "target": "11017fbe02d5d20322c0",
+          "type": "NoFilter"
+        },
+        {
+          "source": "f68e7255a6ba88399028",
+          "target": "9eb936fd96617fb4eeab",
+          "type": "NoFilter"
+        }
+      ],
+      "visuals": [
+        {
+          "name": "11017fbe02d5d20322c0",
+          "visualType": "waterfallChart",
+          "position": {
+            "x": 8,
+            "y": 123,
+            "z": 5000,
+            "height": 207,
+            "width": 969,
+            "tabOrder": 4000
+          },
+          "filterConfig": {
+            "filters": [
+              {
+                "name": "1f79bfb951ce5926c015",
+                "field": {
+                  "Column": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "TRANSACTIONS"
+                      }
+                    },
+                    "Property": "DATE"
+                  }
+                },
+                "type": "Advanced",
+                "filter": {
+                  "Version": 2,
+                  "From": [
+                    {
+                      "Name": "t",
+                      "Entity": "TRANSACTIONS",
+                      "Type": 0
+                    }
+                  ],
+                  "Where": [
+                    {
+                      "Condition": {
+                        "Or": {
+                          "Left": {
+                            "And": {
+                              "Left": {
+                                "Comparison": {
+                                  "ComparisonKind": 2,
+                                  "Left": {
+                                    "Column": {
+                                      "Expression": {
+                                        "SourceRef": {
+                                          "Source": "t"
+                                        }
+                                      },
+                                      "Property": "DATE"
+                                    }
+                                  },
+                                  "Right": {
+                                    "Literal": {
+                                      "Value": "datetime'2018-04-01T00:00:00'"
+                                    }
+                                  }
+                                }
+                              },
+                              "Right": {
+                                "Comparison": {
+                                  "ComparisonKind": 3,
+                                  "Left": {
+                                    "Column": {
+                                      "Expression": {
+                                        "SourceRef": {
+                                          "Source": "t"
+                                        }
+                                      },
+                                      "Property": "DATE"
+                                    }
+                                  },
+                                  "Right": {
+                                    "Literal": {
+                                      "Value": "datetime'2018-05-01T00:00:00'"
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          },
+                          "Right": {
+                            "And": {
+                              "Left": {
+                                "Comparison": {
+                                  "ComparisonKind": 2,
+                                  "Left": {
+                                    "Column": {
+                                      "Expression": {
+                                        "SourceRef": {
+                                          "Source": "t"
+                                        }
+                                      },
+                                      "Property": "DATE"
+                                    }
+                                  },
+                                  "Right": {
+                                    "Literal": {
+                                      "Value": "datetime'2018-06-01T00:00:00'"
+                                    }
+                                  }
+                                }
+                              },
+                              "Right": {
+                                "Comparison": {
+                                  "ComparisonKind": 3,
+                                  "Left": {
+                                    "Column": {
+                                      "Expression": {
+                                        "SourceRef": {
+                                          "Source": "t"
+                                        }
+                                      },
+                                      "Property": "DATE"
+                                    }
+                                  },
+                                  "Right": {
+                                    "Literal": {
+                                      "Value": "datetime'2018-07-01T00:00:00'"
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                },
+                "howCreated": "User"
+              }
+            ]
+          },
+          "queryState": {
+            "Breakdown": {
+              "projections": [
+                {
+                  "field": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "TRANSACTIONS"
+                        }
+                      },
+                      "Property": "P7 category label"
+                    }
+                  },
+                  "queryRef": "TRANSACTIONS.P7 category label",
+                  "displayName": "Merchant category"
+                }
+              ]
+            },
+            "Category": {
+              "projections": [
+                {
+                  "field": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "LocalDateTable_e03ca898-628b-4ae4-a338-1def64fff02c"
+                        }
+                      },
+                      "Property": "Month"
+                    }
+                  },
+                  "queryRef": "LocalDateTable_e03ca898-628b-4ae4-a338-1def64fff02c.Month",
+                  "active": true,
+                  "displayName": "Month"
+                }
+              ]
+            },
+            "Y": {
+              "projections": [
+                {
+                  "field": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "TRANSACTIONS"
+                        }
+                      },
+                      "Property": "Scattersumamount"
+                    }
+                  },
+                  "queryRef": "TRANSACTIONS.Scattersumamount",
+                  "displayName": "Net USD"
+                }
+              ]
+            }
+          },
+          "sortDefinition": {
+            "sort": [
+              {
+                "field": {
+                  "Column": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "LocalDateTable_e03ca898-628b-4ae4-a338-1def64fff02c"
+                      }
+                    },
+                    "Property": "Month"
+                  }
+                },
+                "direction": "Ascending"
+              }
+            ]
+          }
+        },
+        {
+          "name": "231225c286851f8fc39d",
+          "visualType": "actionButton",
+          "position": {
+            "x": 795,
+            "y": 3,
+            "z": 8000,
+            "height": 27,
+            "width": 182,
+            "tabOrder": 7000
+          },
+          "filterConfig": {},
+          "queryState": null,
+          "sortDefinition": null
+        },
+        {
+          "name": "3708ba02a47d35d5f9be",
+          "visualType": "card",
+          "position": {
+            "x": 334,
+            "y": 43,
+            "z": 3000,
+            "height": 71,
+            "width": 317,
+            "tabOrder": 2000
+          },
+          "filterConfig": {},
+          "queryState": {
+            "Values": {
+              "projections": [
+                {
+                  "field": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "TRANSACTIONS"
+                        }
+                      },
+                      "Property": "P7 Offsetting increases USD"
+                    }
+                  },
+                  "queryRef": "TRANSACTIONS.P7 Offsetting increases USD",
+                  "displayName": "Offsetting increases  |  USD"
+                }
+              ]
+            }
+          },
+          "sortDefinition": null
+        },
+        {
+          "name": "9eb936fd96617fb4eeab",
+          "visualType": "tableEx",
+          "position": {
+            "x": 8,
+            "y": 339,
+            "z": 6000,
+            "height": 204,
+            "width": 969,
+            "tabOrder": 5000
+          },
+          "filterConfig": {
+            "filters": [
+              {
+                "name": "1f79bfb951ce5926c015",
+                "field": {
+                  "Column": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "TRANSACTIONS"
+                      }
+                    },
+                    "Property": "DATE"
+                  }
+                },
+                "type": "Advanced",
+                "filter": {
+                  "Version": 2,
+                  "From": [
+                    {
+                      "Name": "t",
+                      "Entity": "TRANSACTIONS",
+                      "Type": 0
+                    }
+                  ],
+                  "Where": [
+                    {
+                      "Condition": {
+                        "Or": {
+                          "Left": {
+                            "And": {
+                              "Left": {
+                                "Comparison": {
+                                  "ComparisonKind": 2,
+                                  "Left": {
+                                    "Column": {
+                                      "Expression": {
+                                        "SourceRef": {
+                                          "Source": "t"
+                                        }
+                                      },
+                                      "Property": "DATE"
+                                    }
+                                  },
+                                  "Right": {
+                                    "Literal": {
+                                      "Value": "datetime'2018-04-01T00:00:00'"
+                                    }
+                                  }
+                                }
+                              },
+                              "Right": {
+                                "Comparison": {
+                                  "ComparisonKind": 3,
+                                  "Left": {
+                                    "Column": {
+                                      "Expression": {
+                                        "SourceRef": {
+                                          "Source": "t"
+                                        }
+                                      },
+                                      "Property": "DATE"
+                                    }
+                                  },
+                                  "Right": {
+                                    "Literal": {
+                                      "Value": "datetime'2018-05-01T00:00:00'"
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          },
+                          "Right": {
+                            "And": {
+                              "Left": {
+                                "Comparison": {
+                                  "ComparisonKind": 2,
+                                  "Left": {
+                                    "Column": {
+                                      "Expression": {
+                                        "SourceRef": {
+                                          "Source": "t"
+                                        }
+                                      },
+                                      "Property": "DATE"
+                                    }
+                                  },
+                                  "Right": {
+                                    "Literal": {
+                                      "Value": "datetime'2018-06-01T00:00:00'"
+                                    }
+                                  }
+                                }
+                              },
+                              "Right": {
+                                "Comparison": {
+                                  "ComparisonKind": 3,
+                                  "Left": {
+                                    "Column": {
+                                      "Expression": {
+                                        "SourceRef": {
+                                          "Source": "t"
+                                        }
+                                      },
+                                      "Property": "DATE"
+                                    }
+                                  },
+                                  "Right": {
+                                    "Literal": {
+                                      "Value": "datetime'2018-07-01T00:00:00'"
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                },
+                "howCreated": "User"
+              }
+            ]
+          },
+          "queryState": {
+            "Values": {
+              "projections": [
+                {
+                  "field": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "TRANSACTIONS"
+                        }
+                      },
+                      "Property": "CATEGORY"
+                    }
+                  },
+                  "queryRef": "TRANSACTIONS.CATEGORY",
+                  "displayName": "Merchant category"
+                },
+                {
+                  "field": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "TRANSACTIONS"
+                        }
+                      },
+                      "Property": "P7 April net USD"
+                    }
+                  },
+                  "queryRef": "TRANSACTIONS.P7 April net USD",
+                  "displayName": "April USD"
+                },
+                {
+                  "field": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "TRANSACTIONS"
+                        }
+                      },
+                      "Property": "P7 June net USD"
+                    }
+                  },
+                  "queryRef": "TRANSACTIONS.P7 June net USD",
+                  "displayName": "June USD"
+                },
+                {
+                  "field": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "TRANSACTIONS"
+                        }
+                      },
+                      "Property": "P7 Change USD"
+                    }
+                  },
+                  "queryRef": "TRANSACTIONS.P7 Change USD",
+                  "displayName": "Change USD"
+                },
+                {
+                  "field": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "TRANSACTIONS"
+                        }
+                      },
+                      "Property": "P7 Share of net fall"
+                    }
+                  },
+                  "queryRef": "TRANSACTIONS.P7 Share of net fall",
+                  "displayName": "Share of fall"
+                },
+                {
+                  "field": {
+                    "FilteredEval": {
+                      "Expression": {
+                        "Measure": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "TRANSACTIONS"
+                            }
+                          },
+                          "Property": "ScatterNumberTransactions"
+                        }
+                      },
+                      "Filters": [
+                        {
+                          "Condition": {
+                            "And": {
+                              "Left": {
+                                "Comparison": {
+                                  "ComparisonKind": 2,
+                                  "Left": {
+                                    "Column": {
+                                      "Expression": {
+                                        "SourceRef": {
+                                          "Entity": "TRANSACTIONS"
+                                        }
+                                      },
+                                      "Property": "DATE"
+                                    }
+                                  },
+                                  "Right": {
+                                    "Literal": {
+                                      "Value": "datetime'2018-04-01T00:00:00'"
+                                    }
+                                  }
+                                }
+                              },
+                              "Right": {
+                                "Comparison": {
+                                  "ComparisonKind": 3,
+                                  "Left": {
+                                    "Column": {
+                                      "Expression": {
+                                        "SourceRef": {
+                                          "Entity": "TRANSACTIONS"
+                                        }
+                                      },
+                                      "Property": "DATE"
+                                    }
+                                  },
+                                  "Right": {
+                                    "Literal": {
+                                      "Value": "datetime'2018-05-01T00:00:00'"
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "queryRef": "P7.AprilPosts",
+                  "displayName": "April posts"
+                },
+                {
+                  "field": {
+                    "FilteredEval": {
+                      "Expression": {
+                        "Measure": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "TRANSACTIONS"
+                            }
+                          },
+                          "Property": "ScatterNumberTransactions"
+                        }
+                      },
+                      "Filters": [
+                        {
+                          "Condition": {
+                            "And": {
+                              "Left": {
+                                "Comparison": {
+                                  "ComparisonKind": 2,
+                                  "Left": {
+                                    "Column": {
+                                      "Expression": {
+                                        "SourceRef": {
+                                          "Entity": "TRANSACTIONS"
+                                        }
+                                      },
+                                      "Property": "DATE"
+                                    }
+                                  },
+                                  "Right": {
+                                    "Literal": {
+                                      "Value": "datetime'2018-06-01T00:00:00'"
+                                    }
+                                  }
+                                }
+                              },
+                              "Right": {
+                                "Comparison": {
+                                  "ComparisonKind": 3,
+                                  "Left": {
+                                    "Column": {
+                                      "Expression": {
+                                        "SourceRef": {
+                                          "Entity": "TRANSACTIONS"
+                                        }
+                                      },
+                                      "Property": "DATE"
+                                    }
+                                  },
+                                  "Right": {
+                                    "Literal": {
+                                      "Value": "datetime'2018-07-01T00:00:00'"
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "queryRef": "P7.JunePosts",
+                  "displayName": "June posts"
+                }
+              ]
+            }
+          },
+          "sortDefinition": {
+            "sort": [
+              {
+                "field": {
+                  "Measure": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "TRANSACTIONS"
+                      }
+                    },
+                    "Property": "P7 Change USD"
+                  }
+                },
+                "direction": "Ascending"
+              }
+            ]
+          }
+        },
+        {
+          "name": "ba216c0015473a0eebe2",
+          "visualType": "textbox",
+          "position": {
+            "x": 8,
+            "y": 0,
+            "z": 1000,
+            "height": 39,
+            "width": 733,
+            "tabOrder": 0
+          },
+          "filterConfig": {},
+          "queryState": null,
+          "sortDefinition": null
+        },
+        {
+          "name": "cfbc40f976a3ae12b6e6",
+          "visualType": "textbox",
+          "position": {
+            "x": 989.5108259823577,
+            "y": 0,
+            "z": 0,
+            "height": 678.4923817161186,
+            "width": 290.4891740176423,
+            "tabOrder": 8000
+          },
+          "filterConfig": {},
+          "queryState": null,
+          "sortDefinition": null
+        },
+        {
+          "name": "ddf745319aea85534f28",
+          "visualType": "card",
+          "position": {
+            "x": 660,
+            "y": 43,
+            "z": 4000,
+            "height": 71,
+            "width": 317,
+            "tabOrder": 3000
+          },
+          "filterConfig": {},
+          "queryState": {
+            "Values": {
+              "projections": [
+                {
+                  "field": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "TRANSACTIONS"
+                        }
+                      },
+                      "Property": "P7 Change USD"
+                    }
+                  },
+                  "queryRef": "TRANSACTIONS.P7 Change USD",
+                  "displayName": "Net change  |  June less April, USD"
+                }
+              ]
+            }
+          },
+          "sortDefinition": null
+        },
+        {
+          "name": "f4094c0b3aa0154062cc",
+          "visualType": "card",
+          "position": {
+            "x": 8,
+            "y": 43,
+            "z": 2000,
+            "height": 71,
+            "width": 317,
+            "tabOrder": 1000
+          },
+          "filterConfig": {},
+          "queryState": {
+            "Values": {
+              "projections": [
+                {
+                  "field": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "TRANSACTIONS"
+                        }
+                      },
+                      "Property": "P7 Gross decreases USD"
+                    }
+                  },
+                  "queryRef": "TRANSACTIONS.P7 Gross decreases USD",
+                  "displayName": "Gross decreases  |  USD"
+                }
+              ]
+            }
+          },
+          "sortDefinition": null
+        },
+        {
+          "name": "f68e7255a6ba88399028",
+          "visualType": "tableEx",
+          "position": {
+            "x": 8,
+            "y": 554,
+            "z": 7000,
+            "height": 132,
+            "width": 969,
+            "tabOrder": 6000
+          },
+          "filterConfig": {
+            "filters": [
+              {
+                "name": "1f79bfb951ce5926c015",
+                "field": {
+                  "Column": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "TRANSACTIONS"
+                      }
+                    },
+                    "Property": "DATE"
+                  }
+                },
+                "type": "Advanced",
+                "filter": {
+                  "Version": 2,
+                  "From": [
+                    {
+                      "Name": "t",
+                      "Entity": "TRANSACTIONS",
+                      "Type": 0
+                    }
+                  ],
+                  "Where": [
+                    {
+                      "Condition": {
+                        "Or": {
+                          "Left": {
+                            "And": {
+                              "Left": {
+                                "Comparison": {
+                                  "ComparisonKind": 2,
+                                  "Left": {
+                                    "Column": {
+                                      "Expression": {
+                                        "SourceRef": {
+                                          "Source": "t"
+                                        }
+                                      },
+                                      "Property": "DATE"
+                                    }
+                                  },
+                                  "Right": {
+                                    "Literal": {
+                                      "Value": "datetime'2018-04-01T00:00:00'"
+                                    }
+                                  }
+                                }
+                              },
+                              "Right": {
+                                "Comparison": {
+                                  "ComparisonKind": 3,
+                                  "Left": {
+                                    "Column": {
+                                      "Expression": {
+                                        "SourceRef": {
+                                          "Source": "t"
+                                        }
+                                      },
+                                      "Property": "DATE"
+                                    }
+                                  },
+                                  "Right": {
+                                    "Literal": {
+                                      "Value": "datetime'2018-05-01T00:00:00'"
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          },
+                          "Right": {
+                            "And": {
+                              "Left": {
+                                "Comparison": {
+                                  "ComparisonKind": 2,
+                                  "Left": {
+                                    "Column": {
+                                      "Expression": {
+                                        "SourceRef": {
+                                          "Source": "t"
+                                        }
+                                      },
+                                      "Property": "DATE"
+                                    }
+                                  },
+                                  "Right": {
+                                    "Literal": {
+                                      "Value": "datetime'2018-06-01T00:00:00'"
+                                    }
+                                  }
+                                }
+                              },
+                              "Right": {
+                                "Comparison": {
+                                  "ComparisonKind": 3,
+                                  "Left": {
+                                    "Column": {
+                                      "Expression": {
+                                        "SourceRef": {
+                                          "Source": "t"
+                                        }
+                                      },
+                                      "Property": "DATE"
+                                    }
+                                  },
+                                  "Right": {
+                                    "Literal": {
+                                      "Value": "datetime'2018-07-01T00:00:00'"
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                },
+                "howCreated": "User"
+              }
+            ]
+          },
+          "queryState": {
+            "Values": {
+              "projections": [
+                {
+                  "field": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "LocalDateTable_e03ca898-628b-4ae4-a338-1def64fff02c"
+                        }
+                      },
+                      "Property": "Month"
+                    }
+                  },
+                  "queryRef": "LocalDateTable_e03ca898-628b-4ae4-a338-1def64fff02c.Month",
+                  "displayName": "2018 month"
+                },
+                {
+                  "field": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "TRANSACTIONS"
+                        }
+                      },
+                      "Property": "ScatterNumberTransactions"
+                    }
+                  },
+                  "queryRef": "TRANSACTIONS.ScatterNumberTransactions",
+                  "displayName": "All postings"
+                },
+                {
+                  "field": {
+                    "FilteredEval": {
+                      "Expression": {
+                        "Measure": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "TRANSACTIONS"
+                            }
+                          },
+                          "Property": "ScatterNumberTransactions"
+                        }
+                      },
+                      "Filters": [
+                        {
+                          "Condition": {
+                            "Comparison": {
+                              "ComparisonKind": 1,
+                              "Left": {
+                                "Column": {
+                                  "Expression": {
+                                    "SourceRef": {
+                                      "Entity": "TRANSACTIONS"
+                                    }
+                                  },
+                                  "Property": "AMOUNT"
+                                }
+                              },
+                              "Right": {
+                                "Literal": {
+                                  "Value": "0D"
+                                }
+                              }
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "queryRef": "P7.ChgN",
+                  "displayName": "Charges"
+                },
+                {
+                  "field": {
+                    "FilteredEval": {
+                      "Expression": {
+                        "Measure": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "TRANSACTIONS"
+                            }
+                          },
+                          "Property": "Scattersumamount"
+                        }
+                      },
+                      "Filters": [
+                        {
+                          "Condition": {
+                            "Comparison": {
+                              "ComparisonKind": 1,
+                              "Left": {
+                                "Column": {
+                                  "Expression": {
+                                    "SourceRef": {
+                                      "Entity": "TRANSACTIONS"
+                                    }
+                                  },
+                                  "Property": "AMOUNT"
+                                }
+                              },
+                              "Right": {
+                                "Literal": {
+                                  "Value": "0D"
+                                }
+                              }
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "queryRef": "P7.ChgValue",
+                  "displayName": "Charges USD"
+                },
+                {
+                  "field": {
+                    "FilteredEval": {
+                      "Expression": {
+                        "Measure": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "TRANSACTIONS"
+                            }
+                          },
+                          "Property": "ScatterNumberTransactions"
+                        }
+                      },
+                      "Filters": [
+                        {
+                          "Condition": {
+                            "Comparison": {
+                              "ComparisonKind": 3,
+                              "Left": {
+                                "Column": {
+                                  "Expression": {
+                                    "SourceRef": {
+                                      "Entity": "TRANSACTIONS"
+                                    }
+                                  },
+                                  "Property": "AMOUNT"
+                                }
+                              },
+                              "Right": {
+                                "Literal": {
+                                  "Value": "0D"
+                                }
+                              }
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "queryRef": "P7.CrN",
+                  "displayName": "Credits"
+                },
+                {
+                  "field": {
+                    "FilteredEval": {
+                      "Expression": {
+                        "Measure": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "TRANSACTIONS"
+                            }
+                          },
+                          "Property": "Scattersumamount"
+                        }
+                      },
+                      "Filters": [
+                        {
+                          "Condition": {
+                            "Comparison": {
+                              "ComparisonKind": 3,
+                              "Left": {
+                                "Column": {
+                                  "Expression": {
+                                    "SourceRef": {
+                                      "Entity": "TRANSACTIONS"
+                                    }
+                                  },
+                                  "Property": "AMOUNT"
+                                }
+                              },
+                              "Right": {
+                                "Literal": {
+                                  "Value": "0D"
+                                }
+                              }
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "queryRef": "P7.CrValue",
+                  "displayName": "Credits USD"
+                },
+                {
+                  "field": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "TRANSACTIONS"
+                        }
+                      },
+                      "Property": "Scattersumamount"
+                    }
+                  },
+                  "queryRef": "TRANSACTIONS.Scattersumamount",
+                  "displayName": "Net USD"
+                },
+                {
+                  "field": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "TRANSACTIONS"
+                        }
+                      },
+                      "Property": "ScatterAverageAmount"
+                    }
+                  },
+                  "queryRef": "TRANSACTIONS.ScatterAverageAmount",
+                  "displayName": "Average USD"
+                }
+              ]
+            }
+          },
+          "sortDefinition": {
+            "sort": [
+              {
+                "field": {
+                  "Column": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "LocalDateTable_e03ca898-628b-4ae4-a338-1def64fff02c"
+                      }
+                    },
+                    "Property": "Month"
+                  }
+                },
+                "direction": "Ascending"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "ReportSectionfc0ac0182030085537c9": {
+      "name": "ReportSectionfc0ac0182030085537c9",
+      "displayName": "Problem 7 Dashboard 1",
+      "width": 1280,
+      "height": 720,
+      "page_filters": [],
+      "visualInteractions": [
+        {
+          "source": "1e3baddaa2b8f1c80cdb",
+          "target": "9d9c7b422d05fd789ab7",
+          "type": "NoFilter"
+        },
+        {
+          "source": "1e3baddaa2b8f1c80cdb",
+          "target": "9965ad688e0f971925aa",
+          "type": "NoFilter"
+        },
+        {
+          "source": "1e3baddaa2b8f1c80cdb",
+          "target": "56f9d5c2949fb3eb01cd",
+          "type": "NoFilter"
+        },
+        {
+          "source": "9d9c7b422d05fd789ab7",
+          "target": "1e3baddaa2b8f1c80cdb",
+          "type": "NoFilter"
+        },
+        {
+          "source": "9d9c7b422d05fd789ab7",
+          "target": "9965ad688e0f971925aa",
+          "type": "NoFilter"
+        },
+        {
+          "source": "9d9c7b422d05fd789ab7",
+          "target": "56f9d5c2949fb3eb01cd",
+          "type": "NoFilter"
+        },
+        {
+          "source": "8fe262fd2ec15b63972e",
+          "target": "1e3baddaa2b8f1c80cdb",
+          "type": "NoFilter"
+        },
+        {
+          "source": "8fe262fd2ec15b63972e",
+          "target": "9d9c7b422d05fd789ab7",
+          "type": "NoFilter"
+        },
+        {
+          "source": "8fe262fd2ec15b63972e",
+          "target": "41c09560c2aa956f19e6",
+          "type": "NoFilter"
+        },
+        {
+          "source": "8fe262fd2ec15b63972e",
+          "target": "be40284299c23cca9f70",
+          "type": "NoFilter"
+        },
+        {
+          "source": "8fe262fd2ec15b63972e",
+          "target": "f01b14fb7e8d5ea897c2",
+          "type": "NoFilter"
+        },
+        {
+          "source": "8fe262fd2ec15b63972e",
+          "target": "036a51b3fe51844b9572",
+          "type": "NoFilter"
+        },
+        {
+          "source": "8fe262fd2ec15b63972e",
+          "target": "5680f254ae4830677b92",
+          "type": "NoFilter"
+        },
+        {
+          "source": "8fe262fd2ec15b63972e",
+          "target": "f3518b712fe4efd834b8",
+          "type": "NoFilter"
+        },
+        {
+          "source": "8fe262fd2ec15b63972e",
+          "target": "65f8406814a7878a56c8",
+          "type": "NoFilter"
+        },
+        {
+          "source": "8fe262fd2ec15b63972e",
+          "target": "9965ad688e0f971925aa",
+          "type": "NoFilter"
+        },
+        {
+          "source": "8fe262fd2ec15b63972e",
+          "target": "56f9d5c2949fb3eb01cd",
+          "type": "NoFilter"
+        },
+        {
+          "source": "8fe262fd2ec15b63972e",
+          "target": "ce7ee9a37d7529308f21",
+          "type": "NoFilter"
+        },
+        {
+          "source": "41c09560c2aa956f19e6",
+          "target": "1e3baddaa2b8f1c80cdb",
+          "type": "NoFilter"
+        },
+        {
+          "source": "41c09560c2aa956f19e6",
+          "target": "9d9c7b422d05fd789ab7",
+          "type": "NoFilter"
+        },
+        {
+          "source": "41c09560c2aa956f19e6",
+          "target": "8fe262fd2ec15b63972e",
+          "type": "NoFilter"
+        },
+        {
+          "source": "41c09560c2aa956f19e6",
+          "target": "be40284299c23cca9f70",
+          "type": "NoFilter"
+        },
+        {
+          "source": "41c09560c2aa956f19e6",
+          "target": "f01b14fb7e8d5ea897c2",
+          "type": "NoFilter"
+        },
+        {
+          "source": "41c09560c2aa956f19e6",
+          "target": "036a51b3fe51844b9572",
+          "type": "NoFilter"
+        },
+        {
+          "source": "41c09560c2aa956f19e6",
+          "target": "5680f254ae4830677b92",
+          "type": "NoFilter"
+        },
+        {
+          "source": "41c09560c2aa956f19e6",
+          "target": "f3518b712fe4efd834b8",
+          "type": "NoFilter"
+        },
+        {
+          "source": "41c09560c2aa956f19e6",
+          "target": "65f8406814a7878a56c8",
+          "type": "NoFilter"
+        },
+        {
+          "source": "41c09560c2aa956f19e6",
+          "target": "9965ad688e0f971925aa",
+          "type": "NoFilter"
+        },
+        {
+          "source": "41c09560c2aa956f19e6",
+          "target": "56f9d5c2949fb3eb01cd",
+          "type": "NoFilter"
+        },
+        {
+          "source": "41c09560c2aa956f19e6",
+          "target": "ce7ee9a37d7529308f21",
+          "type": "NoFilter"
+        },
+        {
+          "source": "be40284299c23cca9f70",
+          "target": "1e3baddaa2b8f1c80cdb",
+          "type": "NoFilter"
+        },
+        {
+          "source": "be40284299c23cca9f70",
+          "target": "9d9c7b422d05fd789ab7",
+          "type": "NoFilter"
+        },
+        {
+          "source": "be40284299c23cca9f70",
+          "target": "8fe262fd2ec15b63972e",
+          "type": "NoFilter"
+        },
+        {
+          "source": "be40284299c23cca9f70",
+          "target": "41c09560c2aa956f19e6",
+          "type": "NoFilter"
+        },
+        {
+          "source": "be40284299c23cca9f70",
+          "target": "f01b14fb7e8d5ea897c2",
+          "type": "NoFilter"
+        },
+        {
+          "source": "be40284299c23cca9f70",
+          "target": "036a51b3fe51844b9572",
+          "type": "NoFilter"
+        },
+        {
+          "source": "be40284299c23cca9f70",
+          "target": "5680f254ae4830677b92",
+          "type": "NoFilter"
+        },
+        {
+          "source": "be40284299c23cca9f70",
+          "target": "f3518b712fe4efd834b8",
+          "type": "NoFilter"
+        },
+        {
+          "source": "be40284299c23cca9f70",
+          "target": "65f8406814a7878a56c8",
+          "type": "NoFilter"
+        },
+        {
+          "source": "be40284299c23cca9f70",
+          "target": "9965ad688e0f971925aa",
+          "type": "NoFilter"
+        },
+        {
+          "source": "be40284299c23cca9f70",
+          "target": "56f9d5c2949fb3eb01cd",
+          "type": "NoFilter"
+        },
+        {
+          "source": "be40284299c23cca9f70",
+          "target": "ce7ee9a37d7529308f21",
+          "type": "NoFilter"
+        },
+        {
+          "source": "f01b14fb7e8d5ea897c2",
+          "target": "1e3baddaa2b8f1c80cdb",
+          "type": "NoFilter"
+        },
+        {
+          "source": "f01b14fb7e8d5ea897c2",
+          "target": "9d9c7b422d05fd789ab7",
+          "type": "NoFilter"
+        },
+        {
+          "source": "f01b14fb7e8d5ea897c2",
+          "target": "8fe262fd2ec15b63972e",
+          "type": "NoFilter"
+        },
+        {
+          "source": "f01b14fb7e8d5ea897c2",
+          "target": "41c09560c2aa956f19e6",
+          "type": "NoFilter"
+        },
+        {
+          "source": "f01b14fb7e8d5ea897c2",
+          "target": "be40284299c23cca9f70",
+          "type": "NoFilter"
+        },
+        {
+          "source": "f01b14fb7e8d5ea897c2",
+          "target": "5680f254ae4830677b92",
+          "type": "NoFilter"
+        },
+        {
+          "source": "f01b14fb7e8d5ea897c2",
+          "target": "f3518b712fe4efd834b8",
+          "type": "NoFilter"
+        },
+        {
+          "source": "f01b14fb7e8d5ea897c2",
+          "target": "65f8406814a7878a56c8",
+          "type": "NoFilter"
+        },
+        {
+          "source": "f01b14fb7e8d5ea897c2",
+          "target": "9965ad688e0f971925aa",
+          "type": "NoFilter"
+        },
+        {
+          "source": "f01b14fb7e8d5ea897c2",
+          "target": "56f9d5c2949fb3eb01cd",
+          "type": "NoFilter"
+        },
+        {
+          "source": "f01b14fb7e8d5ea897c2",
+          "target": "ce7ee9a37d7529308f21",
+          "type": "NoFilter"
+        },
+        {
+          "source": "036a51b3fe51844b9572",
+          "target": "1e3baddaa2b8f1c80cdb",
+          "type": "NoFilter"
+        },
+        {
+          "source": "036a51b3fe51844b9572",
+          "target": "9d9c7b422d05fd789ab7",
+          "type": "NoFilter"
+        },
+        {
+          "source": "036a51b3fe51844b9572",
+          "target": "8fe262fd2ec15b63972e",
+          "type": "NoFilter"
+        },
+        {
+          "source": "036a51b3fe51844b9572",
+          "target": "41c09560c2aa956f19e6",
+          "type": "NoFilter"
+        },
+        {
+          "source": "036a51b3fe51844b9572",
+          "target": "be40284299c23cca9f70",
+          "type": "NoFilter"
+        },
+        {
+          "source": "036a51b3fe51844b9572",
+          "target": "f01b14fb7e8d5ea897c2",
+          "type": "NoFilter"
+        },
+        {
+          "source": "036a51b3fe51844b9572",
+          "target": "5680f254ae4830677b92",
+          "type": "NoFilter"
+        },
+        {
+          "source": "036a51b3fe51844b9572",
+          "target": "f3518b712fe4efd834b8",
+          "type": "NoFilter"
+        },
+        {
+          "source": "036a51b3fe51844b9572",
+          "target": "65f8406814a7878a56c8",
+          "type": "NoFilter"
+        },
+        {
+          "source": "036a51b3fe51844b9572",
+          "target": "9965ad688e0f971925aa",
+          "type": "NoFilter"
+        },
+        {
+          "source": "036a51b3fe51844b9572",
+          "target": "56f9d5c2949fb3eb01cd",
+          "type": "NoFilter"
+        },
+        {
+          "source": "036a51b3fe51844b9572",
+          "target": "ce7ee9a37d7529308f21",
+          "type": "NoFilter"
+        },
+        {
+          "source": "5680f254ae4830677b92",
+          "target": "1e3baddaa2b8f1c80cdb",
+          "type": "NoFilter"
+        },
+        {
+          "source": "5680f254ae4830677b92",
+          "target": "9d9c7b422d05fd789ab7",
+          "type": "NoFilter"
+        },
+        {
+          "source": "5680f254ae4830677b92",
+          "target": "9965ad688e0f971925aa",
+          "type": "NoFilter"
+        },
+        {
+          "source": "5680f254ae4830677b92",
+          "target": "56f9d5c2949fb3eb01cd",
+          "type": "NoFilter"
+        },
+        {
+          "source": "5680f254ae4830677b92",
+          "target": "ce7ee9a37d7529308f21",
+          "type": "NoFilter"
+        },
+        {
+          "source": "f3518b712fe4efd834b8",
+          "target": "1e3baddaa2b8f1c80cdb",
+          "type": "NoFilter"
+        },
+        {
+          "source": "f3518b712fe4efd834b8",
+          "target": "9d9c7b422d05fd789ab7",
+          "type": "NoFilter"
+        },
+        {
+          "source": "f3518b712fe4efd834b8",
+          "target": "8fe262fd2ec15b63972e",
+          "type": "NoFilter"
+        },
+        {
+          "source": "f3518b712fe4efd834b8",
+          "target": "41c09560c2aa956f19e6",
+          "type": "NoFilter"
+        },
+        {
+          "source": "f3518b712fe4efd834b8",
+          "target": "be40284299c23cca9f70",
+          "type": "NoFilter"
+        },
+        {
+          "source": "f3518b712fe4efd834b8",
+          "target": "f01b14fb7e8d5ea897c2",
+          "type": "NoFilter"
+        },
+        {
+          "source": "f3518b712fe4efd834b8",
+          "target": "5680f254ae4830677b92",
+          "type": "NoFilter"
+        },
+        {
+          "source": "f3518b712fe4efd834b8",
+          "target": "65f8406814a7878a56c8",
+          "type": "NoFilter"
+        },
+        {
+          "source": "f3518b712fe4efd834b8",
+          "target": "9965ad688e0f971925aa",
+          "type": "NoFilter"
+        },
+        {
+          "source": "f3518b712fe4efd834b8",
+          "target": "56f9d5c2949fb3eb01cd",
+          "type": "NoFilter"
+        },
+        {
+          "source": "f3518b712fe4efd834b8",
+          "target": "ce7ee9a37d7529308f21",
+          "type": "NoFilter"
+        },
+        {
+          "source": "65f8406814a7878a56c8",
+          "target": "1e3baddaa2b8f1c80cdb",
+          "type": "NoFilter"
+        },
+        {
+          "source": "65f8406814a7878a56c8",
+          "target": "9d9c7b422d05fd789ab7",
+          "type": "NoFilter"
+        },
+        {
+          "source": "65f8406814a7878a56c8",
+          "target": "8fe262fd2ec15b63972e",
+          "type": "NoFilter"
+        },
+        {
+          "source": "65f8406814a7878a56c8",
+          "target": "41c09560c2aa956f19e6",
+          "type": "NoFilter"
+        },
+        {
+          "source": "65f8406814a7878a56c8",
+          "target": "be40284299c23cca9f70",
+          "type": "NoFilter"
+        },
+        {
+          "source": "65f8406814a7878a56c8",
+          "target": "f01b14fb7e8d5ea897c2",
+          "type": "NoFilter"
+        },
+        {
+          "source": "65f8406814a7878a56c8",
+          "target": "036a51b3fe51844b9572",
+          "type": "NoFilter"
+        },
+        {
+          "source": "65f8406814a7878a56c8",
+          "target": "5680f254ae4830677b92",
+          "type": "NoFilter"
+        },
+        {
+          "source": "65f8406814a7878a56c8",
+          "target": "f3518b712fe4efd834b8",
+          "type": "NoFilter"
+        },
+        {
+          "source": "65f8406814a7878a56c8",
+          "target": "9965ad688e0f971925aa",
+          "type": "NoFilter"
+        },
+        {
+          "source": "65f8406814a7878a56c8",
+          "target": "56f9d5c2949fb3eb01cd",
+          "type": "NoFilter"
+        },
+        {
+          "source": "65f8406814a7878a56c8",
+          "target": "ce7ee9a37d7529308f21",
+          "type": "NoFilter"
+        },
+        {
+          "source": "9965ad688e0f971925aa",
+          "target": "1e3baddaa2b8f1c80cdb",
+          "type": "NoFilter"
+        },
+        {
+          "source": "9965ad688e0f971925aa",
+          "target": "9d9c7b422d05fd789ab7",
+          "type": "NoFilter"
+        },
+        {
+          "source": "9965ad688e0f971925aa",
+          "target": "8fe262fd2ec15b63972e",
+          "type": "NoFilter"
+        },
+        {
+          "source": "9965ad688e0f971925aa",
+          "target": "41c09560c2aa956f19e6",
+          "type": "NoFilter"
+        },
+        {
+          "source": "9965ad688e0f971925aa",
+          "target": "be40284299c23cca9f70",
+          "type": "NoFilter"
+        },
+        {
+          "source": "9965ad688e0f971925aa",
+          "target": "f01b14fb7e8d5ea897c2",
+          "type": "NoFilter"
+        },
+        {
+          "source": "9965ad688e0f971925aa",
+          "target": "036a51b3fe51844b9572",
+          "type": "NoFilter"
+        },
+        {
+          "source": "9965ad688e0f971925aa",
+          "target": "5680f254ae4830677b92",
+          "type": "NoFilter"
+        },
+        {
+          "source": "9965ad688e0f971925aa",
+          "target": "f3518b712fe4efd834b8",
+          "type": "NoFilter"
+        },
+        {
+          "source": "9965ad688e0f971925aa",
+          "target": "65f8406814a7878a56c8",
+          "type": "NoFilter"
+        },
+        {
+          "source": "9965ad688e0f971925aa",
+          "target": "ce7ee9a37d7529308f21",
+          "type": "NoFilter"
+        },
+        {
+          "source": "56f9d5c2949fb3eb01cd",
+          "target": "1e3baddaa2b8f1c80cdb",
+          "type": "NoFilter"
+        },
+        {
+          "source": "56f9d5c2949fb3eb01cd",
+          "target": "9d9c7b422d05fd789ab7",
+          "type": "NoFilter"
+        },
+        {
+          "source": "56f9d5c2949fb3eb01cd",
+          "target": "8fe262fd2ec15b63972e",
+          "type": "NoFilter"
+        },
+        {
+          "source": "56f9d5c2949fb3eb01cd",
+          "target": "41c09560c2aa956f19e6",
+          "type": "NoFilter"
+        },
+        {
+          "source": "56f9d5c2949fb3eb01cd",
+          "target": "be40284299c23cca9f70",
+          "type": "NoFilter"
+        },
+        {
+          "source": "56f9d5c2949fb3eb01cd",
+          "target": "f01b14fb7e8d5ea897c2",
+          "type": "NoFilter"
+        },
+        {
+          "source": "56f9d5c2949fb3eb01cd",
+          "target": "036a51b3fe51844b9572",
+          "type": "NoFilter"
+        },
+        {
+          "source": "56f9d5c2949fb3eb01cd",
+          "target": "5680f254ae4830677b92",
+          "type": "NoFilter"
+        },
+        {
+          "source": "56f9d5c2949fb3eb01cd",
+          "target": "f3518b712fe4efd834b8",
+          "type": "NoFilter"
+        },
+        {
+          "source": "56f9d5c2949fb3eb01cd",
+          "target": "65f8406814a7878a56c8",
+          "type": "NoFilter"
+        },
+        {
+          "source": "56f9d5c2949fb3eb01cd",
+          "target": "9965ad688e0f971925aa",
+          "type": "NoFilter"
+        },
+        {
+          "source": "56f9d5c2949fb3eb01cd",
+          "target": "ce7ee9a37d7529308f21",
+          "type": "NoFilter"
+        },
+        {
+          "source": "ce7ee9a37d7529308f21",
+          "target": "1e3baddaa2b8f1c80cdb",
+          "type": "NoFilter"
+        },
+        {
+          "source": "ce7ee9a37d7529308f21",
+          "target": "9d9c7b422d05fd789ab7",
+          "type": "NoFilter"
+        },
+        {
+          "source": "ce7ee9a37d7529308f21",
+          "target": "5680f254ae4830677b92",
+          "type": "NoFilter"
+        },
+        {
+          "source": "ce7ee9a37d7529308f21",
+          "target": "9965ad688e0f971925aa",
+          "type": "NoFilter"
+        },
+        {
+          "source": "ce7ee9a37d7529308f21",
+          "target": "56f9d5c2949fb3eb01cd",
+          "type": "NoFilter"
+        }
+      ],
+      "visuals": [
+        {
+          "name": "036a51b3fe51844b9572",
+          "visualType": "tableEx",
+          "position": {
+            "x": 489,
+            "y": 114,
+            "z": 9000,
+            "height": 194,
+            "width": 488,
+            "tabOrder": 8000
+          },
+          "filterConfig": {},
+          "queryState": {
+            "Values": {
+              "projections": [
+                {
+                  "field": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "TRANSACTIONS"
+                        }
+                      },
+                      "Property": "TRANSACTION NUMBER (T#)"
+                    }
+                  },
+                  "queryRef": "TRANSACTIONS.TRANSACTION NUMBER (T#)",
+                  "displayName": "Txn ID"
+                },
+                {
+                  "field": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "TRANSACTIONS"
+                        }
+                      },
+                      "Property": "DATE"
+                    }
+                  },
+                  "queryRef": "TRANSACTIONS.DATE",
+                  "displayName": "Posted"
+                },
+                {
+                  "field": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "TRANSACTIONS"
+                        }
+                      },
+                      "Property": "MERCHANT"
+                    }
+                  },
+                  "queryRef": "TRANSACTIONS.MERCHANT",
+                  "displayName": "Statement merchant"
+                },
+                {
+                  "field": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "TRANSACTIONS"
+                        }
+                      },
+                      "Property": "Scattersumamount"
+                    }
+                  },
+                  "queryRef": "TRANSACTIONS.Scattersumamount",
+                  "displayName": "Net USD"
+                }
+              ]
+            }
+          },
+          "sortDefinition": {
+            "sort": [
+              {
+                "field": {
+                  "Measure": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "TRANSACTIONS"
+                      }
+                    },
+                    "Property": "Scattersumamount"
+                  }
+                },
+                "direction": "Descending"
+              }
+            ]
+          }
+        },
+        {
+          "name": "1e3baddaa2b8f1c80cdb",
+          "visualType": "slicer",
+          "position": {
+            "x": 8,
+            "y": 39,
+            "z": 3000,
+            "height": 65,
+            "width": 117,
+            "tabOrder": 2000
+          },
+          "filterConfig": {},
+          "queryState": {
+            "Values": {
+              "projections": [
+                {
+                  "field": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "TRANSACTIONS"
+                        }
+                      },
+                      "Property": "COUNTRY"
+                    }
+                  },
+                  "queryRef": "TRANSACTIONS.COUNTRY",
+                  "active": true,
+                  "displayName": "Country"
+                }
+              ]
+            }
+          },
+          "sortDefinition": null
+        },
+        {
+          "name": "34264be35e46044b1911",
+          "visualType": "textbox",
+          "position": {
+            "x": 8,
+            "y": 0,
+            "z": 1000,
+            "height": 39,
+            "width": 764,
+            "tabOrder": 0
+          },
+          "filterConfig": {},
+          "queryState": null,
+          "sortDefinition": null
+        },
+        {
+          "name": "41c09560c2aa956f19e6",
+          "visualType": "card",
+          "position": {
+            "x": 579,
+            "y": 39,
+            "z": 6000,
+            "height": 65,
+            "width": 188,
+            "tabOrder": 5000
+          },
+          "filterConfig": {},
+          "queryState": {
+            "Values": {
+              "projections": [
+                {
+                  "field": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "TRANSACTIONS"
+                        }
+                      },
+                      "Property": "P7 Top five merchant net USD"
+                    }
+                  },
+                  "queryRef": "TRANSACTIONS.P7 Top five merchant net USD",
+                  "displayName": "Top five  |  Net USD"
+                }
+              ]
+            }
+          },
+          "sortDefinition": null
+        },
+        {
+          "name": "5680f254ae4830677b92",
+          "visualType": "donutChart",
+          "position": {
+            "x": 8,
+            "y": 319,
+            "z": 10000,
+            "height": 176,
+            "width": 166,
+            "tabOrder": 9000
+          },
+          "filterConfig": {},
+          "queryState": {
+            "Category": {
+              "projections": [
+                {
+                  "field": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "TRANSACTIONS"
+                        }
+                      },
+                      "Property": "COUNTRY"
+                    }
+                  },
+                  "queryRef": "TRANSACTIONS.COUNTRY",
+                  "active": true,
+                  "displayName": "Country"
+                }
+              ]
+            },
+            "Tooltips": {
+              "projections": [
+                {
+                  "field": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "TRANSACTIONS"
+                        }
+                      },
+                      "Property": "ScatterNumberTransactions"
+                    }
+                  },
+                  "queryRef": "TRANSACTIONS.ScatterNumberTransactions",
+                  "displayName": "Postings"
+                },
+                {
+                  "field": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "TRANSACTIONS"
+                        }
+                      },
+                      "Property": "ScatterAverageAmount"
+                    }
+                  },
+                  "queryRef": "TRANSACTIONS.ScatterAverageAmount",
+                  "displayName": "Average USD"
+                }
+              ]
+            },
+            "Y": {
+              "projections": [
+                {
+                  "field": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "TRANSACTIONS"
+                        }
+                      },
+                      "Property": "Scattersumamount"
+                    }
+                  },
+                  "queryRef": "TRANSACTIONS.Scattersumamount",
+                  "displayName": "Net USD"
+                }
+              ]
+            }
+          },
+          "sortDefinition": {
+            "sort": [
+              {
+                "field": {
+                  "Measure": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "TRANSACTIONS"
+                      }
+                    },
+                    "Property": "Scattersumamount"
+                  }
+                },
+                "direction": "Descending"
+              }
+            ]
+          }
+        },
+        {
+          "name": "56f9d5c2949fb3eb01cd",
+          "visualType": "tableEx",
+          "position": {
+            "x": 290,
+            "y": 505,
+            "z": 14000,
+            "height": 192,
+            "width": 443,
+            "tabOrder": 13000
+          },
+          "filterConfig": {
+            "filters": [
+              {
+                "name": "7f35f3c5a3baad7f553a",
+                "field": {
+                  "Column": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "TRANSACTIONS"
+                      }
+                    },
+                    "Property": "COUNTRY"
+                  }
+                },
+                "type": "Categorical",
+                "filter": {
+                  "Version": 2,
+                  "From": [
+                    {
+                      "Name": "t",
+                      "Entity": "TRANSACTIONS",
+                      "Type": 0
+                    }
+                  ],
+                  "Where": [
+                    {
+                      "Condition": {
+                        "In": {
+                          "Expressions": [
+                            {
+                              "Column": {
+                                "Expression": {
+                                  "SourceRef": {
+                                    "Source": "t"
+                                  }
+                                },
+                                "Property": "COUNTRY"
+                              }
+                            }
+                          ],
+                          "Values": [
+                            [
+                              {
+                                "Literal": {
+                                  "Value": "'USA'"
+                                }
+                              }
+                            ]
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                },
+                "howCreated": "User"
+              }
+            ]
+          },
+          "queryState": {
+            "Values": {
+              "projections": [
+                {
+                  "field": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "TRANSACTIONS"
+                        }
+                      },
+                      "Property": "STATE"
+                    }
+                  },
+                  "queryRef": "TRANSACTIONS.STATE",
+                  "displayName": "State"
+                },
+                {
+                  "field": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "TRANSACTIONS"
+                        }
+                      },
+                      "Property": "CITY"
+                    }
+                  },
+                  "queryRef": "TRANSACTIONS.CITY",
+                  "displayName": "City"
+                },
+                {
+                  "field": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "TRANSACTIONS"
+                        }
+                      },
+                      "Property": "ScatterNumberTransactions"
+                    }
+                  },
+                  "queryRef": "TRANSACTIONS.ScatterNumberTransactions",
+                  "displayName": "Posts"
+                },
+                {
+                  "field": {
+                    "Arithmetic": {
+                      "Left": {
+                        "Arithmetic": {
+                          "Left": {
+                            "Measure": {
+                              "Expression": {
+                                "SourceRef": {
+                                  "Entity": "TRANSACTIONS"
+                                }
+                              },
+                              "Property": "ScatterNumberTransactions"
+                            }
+                          },
+                          "Right": {
+                            "Literal": {
+                              "Value": "47791D"
+                            }
+                          },
+                          "Operator": 3
+                        }
+                      },
+                      "Right": {
+                        "Literal": {
+                          "Value": "100D"
+                        }
+                      },
+                      "Operator": 2
+                    }
+                  },
+                  "queryRef": "P7.USPostingPercent",
+                  "displayName": "Posts %"
+                },
+                {
+                  "field": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "TRANSACTIONS"
+                        }
+                      },
+                      "Property": "Scattersumamount"
+                    }
+                  },
+                  "queryRef": "TRANSACTIONS.Scattersumamount",
+                  "displayName": "Net USD"
+                },
+                {
+                  "field": {
+                    "Arithmetic": {
+                      "Left": {
+                        "Arithmetic": {
+                          "Left": {
+                            "Measure": {
+                              "Expression": {
+                                "SourceRef": {
+                                  "Entity": "TRANSACTIONS"
+                                }
+                              },
+                              "Property": "Scattersumamount"
+                            }
+                          },
+                          "Right": {
+                            "Literal": {
+                              "Value": "6626319.15D"
+                            }
+                          },
+                          "Operator": 3
+                        }
+                      },
+                      "Right": {
+                        "Literal": {
+                          "Value": "100D"
+                        }
+                      },
+                      "Operator": 2
+                    }
+                  },
+                  "queryRef": "P7.USNetPercent",
+                  "displayName": "Net %"
+                }
+              ]
+            }
+          },
+          "sortDefinition": {
+            "sort": [
+              {
+                "field": {
+                  "Measure": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "TRANSACTIONS"
+                      }
+                    },
+                    "Property": "ScatterNumberTransactions"
+                  }
+                },
+                "direction": "Descending"
+              }
+            ]
+          }
+        },
+        {
+          "name": "65f8406814a7878a56c8",
+          "visualType": "lineChart",
+          "position": {
+            "x": 622,
+            "y": 319,
+            "z": 12000,
+            "height": 176,
+            "width": 355,
+            "tabOrder": 11000
+          },
+          "filterConfig": {
+            "filters": [
+              {
+                "name": "fd755f6e630c197dc3eb",
+                "field": {
+                  "Column": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "TRANSACTIONS"
+                      }
+                    },
+                    "Property": "DATE"
+                  }
+                },
+                "type": "Advanced",
+                "filter": {
+                  "Version": 2,
+                  "From": [
+                    {
+                      "Name": "t",
+                      "Entity": "TRANSACTIONS",
+                      "Type": 0
+                    }
+                  ],
+                  "Where": [
+                    {
+                      "Condition": {
+                        "And": {
+                          "Left": {
+                            "Comparison": {
+                              "ComparisonKind": 2,
+                              "Left": {
+                                "Column": {
+                                  "Expression": {
+                                    "SourceRef": {
+                                      "Source": "t"
+                                    }
+                                  },
+                                  "Property": "DATE"
+                                }
+                              },
+                              "Right": {
+                                "Literal": {
+                                  "Value": "datetime'2017-07-01T00:00:00'"
+                                }
+                              }
+                            }
+                          },
+                          "Right": {
+                            "Comparison": {
+                              "ComparisonKind": 3,
+                              "Left": {
+                                "Column": {
+                                  "Expression": {
+                                    "SourceRef": {
+                                      "Source": "t"
+                                    }
+                                  },
+                                  "Property": "DATE"
+                                }
+                              },
+                              "Right": {
+                                "Literal": {
+                                  "Value": "datetime'2018-07-01T00:00:00'"
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                },
+                "howCreated": "User"
+              }
+            ]
+          },
+          "queryState": {
+            "Category": {
+              "projections": [
+                {
+                  "field": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "LocalDateTable_e03ca898-628b-4ae4-a338-1def64fff02c"
+                        }
+                      },
+                      "Property": "Month"
+                    }
+                  },
+                  "queryRef": "LocalDateTable_e03ca898-628b-4ae4-a338-1def64fff02c.Month",
+                  "active": true,
+                  "displayName": "Posting month"
+                }
+              ]
+            },
+            "Tooltips": {
+              "projections": [
+                {
+                  "field": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "TRANSACTIONS"
+                        }
+                      },
+                      "Property": "ScatterNumberTransactions"
+                    }
+                  },
+                  "queryRef": "TRANSACTIONS.ScatterNumberTransactions",
+                  "displayName": "Transactions"
+                },
+                {
+                  "field": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "TRANSACTIONS"
+                        }
+                      },
+                      "Property": "ScatterAverageAmount"
+                    }
+                  },
+                  "queryRef": "TRANSACTIONS.ScatterAverageAmount",
+                  "displayName": "Average ($)"
+                },
+                {
+                  "field": {
+                    "Aggregation": {
+                      "Expression": {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "TRANSACTIONS"
+                            }
+                          },
+                          "Property": "DATE"
+                        }
+                      },
+                      "Function": 3
+                    }
+                  },
+                  "queryRef": "Min(TRANSACTIONS.DATE)",
+                  "displayName": "First posting date"
+                }
+              ]
+            },
+            "Y": {
+              "projections": [
+                {
+                  "field": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "TRANSACTIONS"
+                        }
+                      },
+                      "Property": "Scattersumamount"
+                    }
+                  },
+                  "queryRef": "TRANSACTIONS.Scattersumamount",
+                  "displayName": "Net spend ($)"
+                }
+              ]
+            }
+          },
+          "sortDefinition": {
+            "sort": [
+              {
+                "field": {
+                  "Aggregation": {
+                    "Expression": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "TRANSACTIONS"
+                          }
+                        },
+                        "Property": "DATE"
+                      }
+                    },
+                    "Function": 3
+                  }
+                },
+                "direction": "Ascending"
+              }
+            ]
+          }
+        },
+        {
+          "name": "8fe262fd2ec15b63972e",
+          "visualType": "card",
+          "position": {
+            "x": 406,
+            "y": 39,
+            "z": 5000,
+            "height": 65,
+            "width": 166,
+            "tabOrder": 4000
+          },
+          "filterConfig": {},
+          "queryState": {
+            "Values": {
+              "projections": [
+                {
+                  "field": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "TRANSACTIONS"
+                        }
+                      },
+                      "Property": "P7 Top five merchant share"
+                    }
+                  },
+                  "queryRef": "TRANSACTIONS.P7 Top five merchant share",
+                  "displayName": "Top five share"
+                }
+              ]
+            }
+          },
+          "sortDefinition": null
+        },
+        {
+          "name": "9965ad688e0f971925aa",
+          "visualType": "clusteredBarChart",
+          "position": {
+            "x": 8,
+            "y": 505,
+            "z": 13000,
+            "height": 192,
+            "width": 275,
+            "tabOrder": 12000
+          },
+          "filterConfig": {
+            "filters": [
+              {
+                "name": "7f35f3c5a3baad7f553a",
+                "field": {
+                  "Column": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "TRANSACTIONS"
+                      }
+                    },
+                    "Property": "COUNTRY"
+                  }
+                },
+                "type": "Categorical",
+                "filter": {
+                  "Version": 2,
+                  "From": [
+                    {
+                      "Name": "t",
+                      "Entity": "TRANSACTIONS",
+                      "Type": 0
+                    }
+                  ],
+                  "Where": [
+                    {
+                      "Condition": {
+                        "In": {
+                          "Expressions": [
+                            {
+                              "Column": {
+                                "Expression": {
+                                  "SourceRef": {
+                                    "Source": "t"
+                                  }
+                                },
+                                "Property": "COUNTRY"
+                              }
+                            }
+                          ],
+                          "Values": [
+                            [
+                              {
+                                "Literal": {
+                                  "Value": "'USA'"
+                                }
+                              }
+                            ]
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                },
+                "howCreated": "User"
+              }
+            ]
+          },
+          "queryState": {
+            "Category": {
+              "projections": [
+                {
+                  "field": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "TRANSACTIONS"
+                        }
+                      },
+                      "Property": "STATE"
+                    }
+                  },
+                  "queryRef": "TRANSACTIONS.STATE",
+                  "active": true,
+                  "displayName": "State"
+                }
+              ]
+            },
+            "Y": {
+              "projections": [
+                {
+                  "field": {
+                    "Arithmetic": {
+                      "Left": {
+                        "Arithmetic": {
+                          "Left": {
+                            "Measure": {
+                              "Expression": {
+                                "SourceRef": {
+                                  "Entity": "TRANSACTIONS"
+                                }
+                              },
+                              "Property": "ScatterNumberTransactions"
+                            }
+                          },
+                          "Right": {
+                            "Literal": {
+                              "Value": "47791D"
+                            }
+                          },
+                          "Operator": 3
+                        }
+                      },
+                      "Right": {
+                        "Literal": {
+                          "Value": "100D"
+                        }
+                      },
+                      "Operator": 2
+                    }
+                  },
+                  "queryRef": "P7.USPostsShare",
+                  "displayName": "Postings"
+                },
+                {
+                  "field": {
+                    "Arithmetic": {
+                      "Left": {
+                        "Arithmetic": {
+                          "Left": {
+                            "Measure": {
+                              "Expression": {
+                                "SourceRef": {
+                                  "Entity": "TRANSACTIONS"
+                                }
+                              },
+                              "Property": "Scattersumamount"
+                            }
+                          },
+                          "Right": {
+                            "Literal": {
+                              "Value": "6626319.15D"
+                            }
+                          },
+                          "Operator": 3
+                        }
+                      },
+                      "Right": {
+                        "Literal": {
+                          "Value": "100D"
+                        }
+                      },
+                      "Operator": 2
+                    }
+                  },
+                  "queryRef": "P7.USNetShare",
+                  "displayName": "Net spend"
+                }
+              ]
+            }
+          },
+          "sortDefinition": {
+            "sort": [
+              {
+                "field": {
+                  "Arithmetic": {
+                    "Left": {
+                      "Arithmetic": {
+                        "Left": {
+                          "Measure": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "TRANSACTIONS"
+                              }
+                            },
+                            "Property": "ScatterNumberTransactions"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "47791D"
+                          }
+                        },
+                        "Operator": 3
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "100D"
+                      }
+                    },
+                    "Operator": 2
+                  }
+                },
+                "direction": "Descending"
+              }
+            ]
+          }
+        },
+        {
+          "name": "9d9c7b422d05fd789ab7",
+          "visualType": "slicer",
+          "position": {
+            "x": 133,
+            "y": 39,
+            "z": 4000,
+            "height": 65,
+            "width": 264,
+            "tabOrder": 3000
+          },
+          "filterConfig": {},
+          "queryState": {
+            "Values": {
+              "projections": [
+                {
+                  "field": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "TRANSACTIONS"
+                        }
+                      },
+                      "Property": "DATE"
+                    }
+                  },
+                  "queryRef": "TRANSACTIONS.DATE",
+                  "active": true,
+                  "displayName": "Posting dates"
+                }
+              ]
+            }
+          },
+          "sortDefinition": null
+        },
+        {
+          "name": "be40284299c23cca9f70",
+          "visualType": "card",
+          "position": {
+            "x": 774,
+            "y": 39,
+            "z": 7000,
+            "height": 65,
+            "width": 203,
+            "tabOrder": 6000
+          },
+          "filterConfig": {},
+          "queryState": {
+            "Values": {
+              "projections": [
+                {
+                  "field": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "TRANSACTIONS"
+                        }
+                      },
+                      "Property": "Scattersumamount"
+                    }
+                  },
+                  "queryRef": "TRANSACTIONS.Scattersumamount",
+                  "displayName": "All in scope  |  Net USD"
+                }
+              ]
+            }
+          },
+          "sortDefinition": null
+        },
+        {
+          "name": "ce7ee9a37d7529308f21",
+          "visualType": "tableEx",
+          "position": {
+            "x": 739,
+            "y": 505,
+            "z": 15000,
+            "height": 192,
+            "width": 238,
+            "tabOrder": 14000
+          },
+          "filterConfig": {},
+          "queryState": {
+            "Values": {
+              "projections": [
+                {
+                  "field": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "TRANSACTIONS"
+                        }
+                      },
+                      "Property": "COUNTRY"
+                    }
+                  },
+                  "queryRef": "TRANSACTIONS.COUNTRY",
+                  "displayName": "Area"
+                },
+                {
+                  "field": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "TRANSACTIONS"
+                        }
+                      },
+                      "Property": "ScatterNumberTransactions"
+                    }
+                  },
+                  "queryRef": "TRANSACTIONS.ScatterNumberTransactions",
+                  "displayName": "Posts"
+                },
+                {
+                  "field": {
+                    "Arithmetic": {
+                      "Left": {
+                        "Arithmetic": {
+                          "Left": {
+                            "Measure": {
+                              "Expression": {
+                                "SourceRef": {
+                                  "Entity": "TRANSACTIONS"
+                                }
+                              },
+                              "Property": "ScatterNumberTransactions"
+                            }
+                          },
+                          "Right": {
+                            "ScopedEval": {
+                              "Expression": {
+                                "Measure": {
+                                  "Expression": {
+                                    "SourceRef": {
+                                      "Entity": "TRANSACTIONS"
+                                    }
+                                  },
+                                  "Property": "ScatterNumberTransactions"
+                                }
+                              },
+                              "Scope": []
+                            }
+                          },
+                          "Operator": 3
+                        }
+                      },
+                      "Right": {
+                        "Literal": {
+                          "Value": "100D"
+                        }
+                      },
+                      "Operator": 2
+                    }
+                  },
+                  "queryRef": "P7.CountryPostsPct",
+                  "displayName": "Posts %"
+                },
+                {
+                  "field": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "TRANSACTIONS"
+                        }
+                      },
+                      "Property": "ScatterAverageAmount"
+                    }
+                  },
+                  "queryRef": "TRANSACTIONS.ScatterAverageAmount",
+                  "displayName": "Avg USD"
+                }
+              ]
+            }
+          },
+          "sortDefinition": {
+            "sort": [
+              {
+                "field": {
+                  "Measure": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "TRANSACTIONS"
+                      }
+                    },
+                    "Property": "ScatterNumberTransactions"
+                  }
+                },
+                "direction": "Descending"
+              }
+            ]
+          }
+        },
+        {
+          "name": "ea7cad33200d0d1b5b8d",
+          "visualType": "textbox",
+          "position": {
+            "x": 989.5108259823577,
+            "y": 0,
+            "z": 0,
+            "height": 678.4923817161186,
+            "width": 290.4891740176423,
+            "tabOrder": 15000
+          },
+          "filterConfig": {},
+          "queryState": null,
+          "sortDefinition": null
+        },
+        {
+          "name": "f01b14fb7e8d5ea897c2",
+          "visualType": "tableEx",
+          "position": {
+            "x": 8,
+            "y": 114,
+            "z": 8000,
+            "height": 194,
+            "width": 472,
+            "tabOrder": 7000
+          },
+          "filterConfig": {},
+          "queryState": {
+            "Values": {
+              "projections": [
+                {
+                  "field": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "TRANSACTIONS"
+                        }
+                      },
+                      "Property": "MERCHANT"
+                    }
+                  },
+                  "queryRef": "TRANSACTIONS.MERCHANT",
+                  "displayName": "Statement merchant"
+                },
+                {
+                  "field": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "TRANSACTIONS"
+                        }
+                      },
+                      "Property": "ScatterNumberTransactions"
+                    }
+                  },
+                  "queryRef": "TRANSACTIONS.ScatterNumberTransactions",
+                  "displayName": "Posts"
+                },
+                {
+                  "field": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "TRANSACTIONS"
+                        }
+                      },
+                      "Property": "Scattersumamount"
+                    }
+                  },
+                  "queryRef": "TRANSACTIONS.Scattersumamount",
+                  "displayName": "Net USD"
+                },
+                {
+                  "field": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "TRANSACTIONS"
+                        }
+                      },
+                      "Property": "P7 Merchant share of scope"
+                    }
+                  },
+                  "queryRef": "TRANSACTIONS.P7 Merchant share of scope",
+                  "displayName": "Scope %"
+                }
+              ]
+            }
+          },
+          "sortDefinition": {
+            "sort": [
+              {
+                "field": {
+                  "Measure": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "TRANSACTIONS"
+                      }
+                    },
+                    "Property": "Scattersumamount"
+                  }
+                },
+                "direction": "Descending"
+              }
+            ]
+          }
+        },
+        {
+          "name": "f12da10f9dfe568bf37e",
+          "visualType": "actionButton",
+          "position": {
+            "x": 795,
+            "y": 3,
+            "z": 2000,
+            "height": 27,
+            "width": 182,
+            "tabOrder": 1000
+          },
+          "filterConfig": {},
+          "queryState": null,
+          "sortDefinition": null
+        },
+        {
+          "name": "f3518b712fe4efd834b8",
+          "visualType": "tableEx",
+          "position": {
+            "x": 182,
+            "y": 319,
+            "z": 11000,
+            "height": 176,
+            "width": 432,
+            "tabOrder": 10000
+          },
+          "filterConfig": {},
+          "queryState": {
+            "Values": {
+              "projections": [
+                {
+                  "field": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "TRANSACTIONS"
+                        }
+                      },
+                      "Property": "CATEGORY"
+                    }
+                  },
+                  "queryRef": "TRANSACTIONS.CATEGORY",
+                  "displayName": "Merchant category"
+                },
+                {
+                  "field": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "TRANSACTIONS"
+                        }
+                      },
+                      "Property": "ScatterNumberTransactions"
+                    }
+                  },
+                  "queryRef": "TRANSACTIONS.ScatterNumberTransactions",
+                  "displayName": "Posts"
+                },
+                {
+                  "field": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "TRANSACTIONS"
+                        }
+                      },
+                      "Property": "Scattersumamount"
+                    }
+                  },
+                  "queryRef": "TRANSACTIONS.Scattersumamount",
+                  "displayName": "Net USD"
+                },
+                {
+                  "field": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "TRANSACTIONS"
+                        }
+                      },
+                      "Property": "ScatterAverageAmount"
+                    }
+                  },
+                  "queryRef": "TRANSACTIONS.ScatterAverageAmount",
+                  "displayName": "Avg USD"
+                },
+                {
+                  "field": {
+                    "Arithmetic": {
+                      "Left": {
+                        "Arithmetic": {
+                          "Left": {
+                            "Measure": {
+                              "Expression": {
+                                "SourceRef": {
+                                  "Entity": "TRANSACTIONS"
+                                }
+                              },
+                              "Property": "Scattersumamount"
+                            }
+                          },
+                          "Right": {
+                            "ScopedEval": {
+                              "Expression": {
+                                "Measure": {
+                                  "Expression": {
+                                    "SourceRef": {
+                                      "Entity": "TRANSACTIONS"
+                                    }
+                                  },
+                                  "Property": "Scattersumamount"
+                                }
+                              },
+                              "Scope": []
+                            }
+                          },
+                          "Operator": 3
+                        }
+                      },
+                      "Right": {
+                        "Literal": {
+                          "Value": "100D"
+                        }
+                      },
+                      "Operator": 2
+                    }
+                  },
+                  "queryRef": "P7.ScopeSpendPct",
+                  "displayName": "Spend %"
+                }
+              ]
+            }
+          },
+          "sortDefinition": {
+            "sort": [
+              {
+                "field": {
+                  "Measure": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "TRANSACTIONS"
+                      }
+                    },
+                    "Property": "Scattersumamount"
+                  }
+                },
+                "direction": "Descending"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "a8ac3e1d117ee81d99db": {
+      "name": "a8ac3e1d117ee81d99db",
+      "displayName": "Problem 4",
+      "width": 1280,
+      "height": 720,
+      "page_filters": [],
+      "visualInteractions": [],
+      "visuals": [
+        {
+          "name": "718ff78ae6dd111907f0",
+          "visualType": "tableEx",
+          "position": {
+            "x": 379.6802841918295,
+            "y": 45.47069271758437,
+            "z": 1,
+            "height": 636.5896980461812,
+            "width": 852.5754884547069,
+            "tabOrder": 1
+          },
+          "filterConfig": {
+            "filters": [
+              {
+                "name": "74ecc3fb5c6641f79a62",
+                "field": {
+                  "Column": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "TRANSACTIONS"
+                      }
+                    },
+                    "Property": "TRANSACTION NUMBER (T#)"
+                  }
+                },
+                "type": "Categorical"
+              },
+              {
+                "name": "594273fdbb45d874eb8d",
+                "field": {
+                  "Column": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "TRANSACTIONS"
+                      }
+                    },
+                    "Property": "MERCHANT"
+                  }
+                },
+                "type": "Categorical"
+              },
+              {
+                "name": "6cc117be6789d9bc0d8b",
+                "field": {
+                  "Measure": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "TRANSACTIONS"
+                      }
+                    },
+                    "Property": "Refund Amount"
+                  }
+                },
+                "type": "Advanced"
+              },
+              {
+                "name": "5f4fa998e294c46a8662",
+                "field": {
+                  "Column": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "TRANSACTIONS"
+                      }
+                    },
+                    "Property": "DATE"
+                  }
+                },
+                "type": "Categorical"
+              }
+            ]
+          },
+          "queryState": {
+            "Values": {
+              "projections": [
+                {
+                  "field": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "TRANSACTIONS"
+                        }
+                      },
+                      "Property": "TRANSACTION NUMBER (T#)"
+                    }
+                  },
+                  "queryRef": "TRANSACTIONS.TRANSACTION NUMBER (T#)",
+                  "nativeQueryRef": "TRANSACTION NUMBER (T#)"
+                },
+                {
+                  "field": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "TRANSACTIONS"
+                        }
+                      },
+                      "Property": "MERCHANT"
+                    }
+                  },
+                  "queryRef": "TRANSACTIONS.MERCHANT",
+                  "nativeQueryRef": "MERCHANT"
+                },
+                {
+                  "field": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "TRANSACTIONS"
+                        }
+                      },
+                      "Property": "Refund Amount"
+                    }
+                  },
+                  "queryRef": "TRANSACTIONS.Refund Amount",
+                  "nativeQueryRef": "Refund Amount"
+                },
+                {
+                  "field": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "TRANSACTIONS"
+                        }
+                      },
+                      "Property": "DATE"
+                    }
+                  },
+                  "queryRef": "TRANSACTIONS.DATE",
+                  "nativeQueryRef": "DATE"
+                }
+              ]
+            }
+          },
+          "sortDefinition": null
+        },
+        {
+          "name": "737e01532b2fd17fa0cd",
+          "visualType": "tableEx",
+          "position": {
+            "x": 37.80429594272076,
+            "y": 44.67780429594272,
+            "z": 0,
+            "height": 280,
+            "width": 280,
+            "tabOrder": 0
+          },
+          "filterConfig": {
+            "filters": [
+              {
+                "name": "ff43e1055068f61fc052",
+                "field": {
+                  "Column": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "TRANSACTIONS"
+                      }
+                    },
+                    "Property": "EMPID"
+                  }
+                },
+                "type": "Categorical"
+              },
+              {
+                "name": "f03abe7bd711fd6e1bef",
+                "field": {
+                  "Measure": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "TRANSACTIONS"
+                      }
+                    },
+                    "Property": "Airline Return Transactions"
+                  }
+                },
+                "type": "Advanced"
+              }
+            ]
+          },
+          "queryState": {
+            "Values": {
+              "projections": [
+                {
+                  "field": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "TRANSACTIONS"
+                        }
+                      },
+                      "Property": "EMPID"
+                    }
+                  },
+                  "queryRef": "TRANSACTIONS.EMPID",
+                  "nativeQueryRef": "EMPID"
+                },
+                {
+                  "field": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "TRANSACTIONS"
+                        }
+                      },
+                      "Property": "Airline Return Transactions"
+                    }
+                  },
+                  "queryRef": "TRANSACTIONS.Airline Return Transactions",
+                  "nativeQueryRef": "Airline Return Transactions"
+                }
+              ]
+            }
+          },
+          "sortDefinition": {
+            "sort": [
+              {
+                "field": {
+                  "Measure": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "TRANSACTIONS"
+                      }
+                    },
+                    "Property": "Airline Return Transactions"
+                  }
+                },
+                "direction": "Descending"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "afcc67324b54f02c88ad": {
+      "name": "afcc67324b54f02c88ad",
+      "displayName": "Problem 5",
+      "width": 1280,
+      "height": 720,
+      "page_filters": [],
+      "visualInteractions": [],
+      "visuals": [
+        {
+          "name": "26a29c524825f077042c",
+          "visualType": "tableEx",
+          "position": {
+            "x": 56.70644391408114,
+            "y": 51.55131264916467,
+            "z": 0,
+            "height": 280,
+            "width": 280,
+            "tabOrder": 0
+          },
+          "filterConfig": {
+            "filters": [
+              {
+                "name": "8ca98c39c3b287ef18af",
+                "field": {
+                  "Column": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "TRANSACTIONS"
+                      }
+                    },
+                    "Property": "EMPID"
+                  }
+                },
+                "type": "Categorical"
+              },
+              {
+                "name": "bff176e9bd4a2bfe9c87",
+                "field": {
+                  "Measure": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "TRANSACTIONS"
+                      }
+                    },
+                    "Property": "FY17_18 Total Spent"
+                  }
+                },
+                "type": "Advanced"
+              },
+              {
+                "name": "d355a4725d7d96df1929",
+                "field": {
+                  "Measure": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "TRANSACTIONS"
+                      }
+                    },
+                    "Property": "OVERSPENT"
+                  }
+                },
+                "type": "Advanced",
+                "filter": {
+                  "Version": 2,
+                  "From": [
+                    {
+                      "Name": "t",
+                      "Entity": "TRANSACTIONS",
+                      "Type": 0
+                    }
+                  ],
+                  "Where": [
+                    {
+                      "Condition": {
+                        "Not": {
+                          "Expression": {
+                            "Comparison": {
+                              "ComparisonKind": 0,
+                              "Left": {
+                                "Measure": {
+                                  "Expression": {
+                                    "SourceRef": {
+                                      "Source": "t"
+                                    }
+                                  },
+                                  "Property": "OVERSPENT"
+                                }
+                              },
+                              "Right": {
+                                "Literal": {
+                                  "Value": "null"
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                },
+                "isLockedInViewMode": true
+              }
+            ]
+          },
+          "queryState": {
+            "Values": {
+              "projections": [
+                {
+                  "field": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "TRANSACTIONS"
+                        }
+                      },
+                      "Property": "EMPID"
+                    }
+                  },
+                  "queryRef": "TRANSACTIONS.EMPID",
+                  "nativeQueryRef": "EMPID"
+                },
+                {
+                  "field": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "TRANSACTIONS"
+                        }
+                      },
+                      "Property": "FY17_18 Total Spent"
+                    }
+                  },
+                  "queryRef": "TRANSACTIONS.FY17_18 Total Spent",
+                  "nativeQueryRef": "FY17_18 Total Spent"
+                },
+                {
+                  "field": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "TRANSACTIONS"
+                        }
+                      },
+                      "Property": "OVERSPENT"
+                    }
+                  },
+                  "queryRef": "TRANSACTIONS.OVERSPENT",
+                  "nativeQueryRef": "OVERSPENT"
+                }
+              ]
+            }
+          },
+          "sortDefinition": {
+            "sort": [
+              {
+                "field": {
+                  "Measure": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "TRANSACTIONS"
+                      }
+                    },
+                    "Property": "OVERSPENT"
+                  }
+                },
+                "direction": "Descending"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

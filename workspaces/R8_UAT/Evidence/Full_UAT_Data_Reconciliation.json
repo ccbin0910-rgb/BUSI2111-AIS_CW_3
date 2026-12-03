@@ -1,0 +1,24 @@
+{
+  "p3_reconciliation": {
+    "categories_captured": 220,
+    "missing_vs_m2": [],
+    "extra_vs_m2": [],
+    "value_mismatches": [],
+    "sorted_descending_by_tx": true,
+    "total_matches_expected": true
+  },
+  "p2_visible_reconciliation": {
+    "top_rows_captured": 26,
+    "value_mismatches": [],
+    "sorted_descending_by_amt": true,
+    "total_matches_expected": true
+  },
+  "p5_overlimit_reconciliation": {
+    "m2_overlimit_count": 10,
+    "desktop_rows_count": 10,
+    "exact_row_and_order_match": true,
+    "desktop_total_spent": "757000.38",
+    "expected_total_spent": "757000.38",
+    "total_match": true
+  }
+}
