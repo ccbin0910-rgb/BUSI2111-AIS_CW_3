@@ -1,0 +1,39 @@
+{
+  "m2_workbook_headers": [
+    "CATEGORY",
+    "M2 count",
+    "M2 amount",
+    "M2 tax",
+    "M2 average",
+    "M1 count",
+    "M1 amount",
+    "M1 tax",
+    "P2 order",
+    "P3 order",
+    "Check"
+  ],
+  "m2_unique_categories": 220,
+  "p3_live_grid": {
+    "categories_captured": 220,
+    "missing_vs_m2": [],
+    "extra_vs_m2": [],
+    "value_mismatches": [],
+    "sorted_descending_by_tx": true,
+    "total_row": {
+      "tx": "49008",
+      "amt": "6876303.63",
+      "avg": "140.31"
+    },
+    "total_matches_expected": true
+  },
+  "p2_live_grid": {
+    "categories_captured": 52,
+    "note": "Top 52 descending categories captured via UIA live grid scroll; remaining middle/tail rows await interactive Export Data CSV on final build.",
+    "value_mismatches": [],
+    "sorted_descending_by_amt": true,
+    "total_row": {
+      "amt": "6876303.63"
+    },
+    "total_matches_expected": true
+  }
+}

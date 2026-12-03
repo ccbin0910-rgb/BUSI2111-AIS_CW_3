@@ -1,0 +1,774 @@
+{
+  "moodle_originals_all_match": true,
+  "moodle_originals_count": 12,
+  "inputs_sha256": {
+    "v0_Baseline_Inspected.pbix": "721421d52963c9965e9343a10fd64f5e5cb25d579693ebbbca2409b613c0ec0b",
+    "v1_M7_P1_P3_Integrated_Candidate.pbix": "55d5bcf8456a2c2ec46ddee2c82768e1a9342d464e4eda76d88fea67d62b5397",
+    "Reconciliation_Workbook.xlsx": "f14a21cedebfb9cf0f1700f5f404d8b706873e952ebd96f042545e80fd962272"
+  },
+  "v0_baseline": {
+    "sha256": "721421d52963c9965e9343a10fd64f5e5cb25d579693ebbbca2409b613c0ec0b",
+    "zip_entries": 26,
+    "datamodel_bytes": 1503864,
+    "datamodel_sha256": "af829ddc7bd5f4866cff06e78529d9604c9cdf51f789632c12cacba64be9db04",
+    "page_order": [
+      "ReportSection318396ad0b4c5ab0601c",
+      "ReportSection9f2f9ac016db2cc6dc54",
+      "ReportSection51f316bc965552e94039",
+      "a8ac3e1d117ee81d99db",
+      "afcc67324b54f02c88ad",
+      "ReportSection",
+      "ReportSectionfc0ac0182030085537c9",
+      "ReportSectionb4e3653376e3c5a40e23"
+    ],
+    "active_page": "ReportSectionb4e3653376e3c5a40e23",
+    "report_filters": {},
+    "pages": [
+      {
+        "name": "ReportSection",
+        "displayName": "Problem 6 Analysis",
+        "width": 1280,
+        "height": 720,
+        "filters": []
+      },
+      {
+        "name": "ReportSection318396ad0b4c5ab0601c",
+        "displayName": "Problem 1",
+        "width": 1280,
+        "height": 720,
+        "filters": []
+      },
+      {
+        "name": "ReportSection51f316bc965552e94039",
+        "displayName": "Problem 3",
+        "width": 1280,
+        "height": 720,
+        "filters": []
+      },
+      {
+        "name": "ReportSection9f2f9ac016db2cc6dc54",
+        "displayName": "Problem 2",
+        "width": 1280,
+        "height": 720,
+        "filters": []
+      },
+      {
+        "name": "ReportSectionb4e3653376e3c5a40e23",
+        "displayName": "Problem 7 (if needed)",
+        "width": 1280,
+        "height": 720,
+        "filters": [
+          {
+            "name": "Filterd4991870bed2369e2052",
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "TRANSACTIONS"
+                  }
+                },
+                "Property": "COUNTRY"
+              }
+            },
+            "type": "Categorical",
+            "filter": {
+              "Version": 2,
+              "From": [
+                {
+                  "Name": "t",
+                  "Entity": "TRANSACTIONS",
+                  "Type": 0
+                }
+              ],
+              "Where": [
+                {
+                  "Condition": {
+                    "In": {
+                      "Expressions": [
+                        {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Source": "t"
+                              }
+                            },
+                            "Property": "COUNTRY"
+                          }
+                        }
+                      ],
+                      "Values": [
+                        [
+                          {
+                            "Literal": {
+                              "Value": "'USA'"
+                            }
+                          }
+                        ]
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "howCreated": "Drillthrough"
+          }
+        ]
+      },
+      {
+        "name": "ReportSectionfc0ac0182030085537c9",
+        "displayName": "Problem 7 Your own dashboard",
+        "width": 1280,
+        "height": 720,
+        "filters": []
+      },
+      {
+        "name": "a8ac3e1d117ee81d99db",
+        "displayName": "Problem 4",
+        "width": 1280,
+        "height": 720,
+        "filters": []
+      },
+      {
+        "name": "afcc67324b54f02c88ad",
+        "displayName": "Problem 5",
+        "width": 1280,
+        "height": 720,
+        "filters": []
+      }
+    ],
+    "map_visuals": [],
+    "p1_p3_visuals": []
+  },
+  "v1_m7_p1_p3": {
+    "sha256": "55d5bcf8456a2c2ec46ddee2c82768e1a9342d464e4eda76d88fea67d62b5397",
+    "zip_entries": 32,
+    "datamodel_bytes": 1504597,
+    "datamodel_sha256": "29c795c96636e2edb36738695dbfc50bad2c3ed07878e3baaddaa37c128aac22",
+    "page_order": [
+      "ReportSection318396ad0b4c5ab0601c",
+      "ReportSection9f2f9ac016db2cc6dc54",
+      "ReportSection51f316bc965552e94039",
+      "a8ac3e1d117ee81d99db",
+      "afcc67324b54f02c88ad",
+      "ReportSection",
+      "ReportSectionfc0ac0182030085537c9",
+      "ReportSectionb4e3653376e3c5a40e23"
+    ],
+    "active_page": "ReportSection318396ad0b4c5ab0601c",
+    "report_filters": {},
+    "pages": [
+      {
+        "name": "ReportSection",
+        "displayName": "Problem 6 Analysis",
+        "width": 1280,
+        "height": 720,
+        "filters": []
+      },
+      {
+        "name": "ReportSection318396ad0b4c5ab0601c",
+        "displayName": "Problem 1",
+        "width": 1280,
+        "height": 720,
+        "filters": []
+      },
+      {
+        "name": "ReportSection51f316bc965552e94039",
+        "displayName": "Problem 3",
+        "width": 1280,
+        "height": 720,
+        "filters": []
+      },
+      {
+        "name": "ReportSection9f2f9ac016db2cc6dc54",
+        "displayName": "Problem 2",
+        "width": 1280,
+        "height": 720,
+        "filters": []
+      },
+      {
+        "name": "ReportSectionb4e3653376e3c5a40e23",
+        "displayName": "Problem 7 (if needed)",
+        "width": 1280,
+        "height": 720,
+        "filters": [
+          {
+            "name": "Filterd4991870bed2369e2052",
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "TRANSACTIONS"
+                  }
+                },
+                "Property": "COUNTRY"
+              }
+            },
+            "type": "Categorical",
+            "filter": {
+              "Version": 2,
+              "From": [
+                {
+                  "Name": "t",
+                  "Entity": "TRANSACTIONS",
+                  "Type": 0
+                }
+              ],
+              "Where": [
+                {
+                  "Condition": {
+                    "In": {
+                      "Expressions": [
+                        {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Source": "t"
+                              }
+                            },
+                            "Property": "COUNTRY"
+                          }
+                        }
+                      ],
+                      "Values": [
+                        [
+                          {
+                            "Literal": {
+                              "Value": "'USA'"
+                            }
+                          }
+                        ]
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "howCreated": "Drillthrough"
+          }
+        ]
+      },
+      {
+        "name": "ReportSectionfc0ac0182030085537c9",
+        "displayName": "Problem 7 Your own dashboard",
+        "width": 1280,
+        "height": 720,
+        "filters": []
+      },
+      {
+        "name": "a8ac3e1d117ee81d99db",
+        "displayName": "Problem 4",
+        "width": 1280,
+        "height": 720,
+        "filters": []
+      },
+      {
+        "name": "afcc67324b54f02c88ad",
+        "displayName": "Problem 5",
+        "width": 1280,
+        "height": 720,
+        "filters": []
+      }
+    ],
+    "map_visuals": [],
+    "p1_p3_visuals": [
+      {
+        "page_id": "ReportSection318396ad0b4c5ab0601c",
+        "name": "2f1d33fc1342a67162e5",
+        "visualType": "cardVisual",
+        "position": {
+          "x": 38.646417360695295,
+          "y": 26.7552120189429,
+          "z": 0,
+          "height": 153.09926877506214,
+          "width": 279.44332553118136,
+          "tabOrder": 0
+        },
+        "queryState": {
+          "Data": {
+            "projections": [
+              {
+                "field": {
+                  "Measure": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "TRANSACTIONS"
+                      }
+                    },
+                    "Property": "Total Transactions"
+                  }
+                },
+                "queryRef": "TRANSACTIONS.Total Transactions",
+                "nativeQueryRef": "Total Transactions"
+              }
+            ]
+          }
+        },
+        "sortDefinition": null,
+        "filterConfig": {
+          "filters": [
+            {
+              "name": "ae6f2d97d82dc70ce317",
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "TRANSACTIONS"
+                    }
+                  },
+                  "Property": "Total Transactions"
+                }
+              },
+              "type": "Advanced"
+            }
+          ]
+        },
+        "objects": {
+          "value": [
+            {
+              "properties": {
+                "labelDisplayUnits": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "1D"
+                    }
+                  }
+                }
+              },
+              "selector": {
+                "metadata": "TRANSACTIONS.Total Transactions"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "page_id": "ReportSection318396ad0b4c5ab0601c",
+        "name": "4d07c1b4074d9dbcf6fb",
+        "visualType": "cardVisual",
+        "position": {
+          "x": 361.19536225572915,
+          "y": 26.7552120189429,
+          "z": 1,
+          "height": 153,
+          "width": 279,
+          "tabOrder": 1
+        },
+        "queryState": {
+          "Data": {
+            "projections": [
+              {
+                "field": {
+                  "Measure": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "TRANSACTIONS"
+                      }
+                    },
+                    "Property": "Total Amount Spent"
+                  }
+                },
+                "queryRef": "TRANSACTIONS.Total Amount Spent",
+                "nativeQueryRef": "Total Amount Spent"
+              }
+            ]
+          }
+        },
+        "sortDefinition": null,
+        "filterConfig": {
+          "filters": [
+            {
+              "name": "7ef2ccc5ee8b81c3c5de",
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "TRANSACTIONS"
+                    }
+                  },
+                  "Property": "Total Amount Spent"
+                }
+              },
+              "type": "Advanced"
+            }
+          ]
+        },
+        "objects": {
+          "value": [
+            {
+              "properties": {
+                "labelDisplayUnits": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "1D"
+                    }
+                  }
+                }
+              },
+              "selector": {
+                "metadata": "TRANSACTIONS.Total Amount Spent"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "page_id": "ReportSection318396ad0b4c5ab0601c",
+        "name": "8fe45ee39777377a3605",
+        "visualType": "cardVisual",
+        "position": {
+          "x": 39,
+          "y": 243.5,
+          "z": 3,
+          "height": 153,
+          "width": 279,
+          "tabOrder": 3
+        },
+        "queryState": {
+          "Data": {
+            "projections": [
+              {
+                "field": {
+                  "Measure": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "TRANSACTIONS"
+                      }
+                    },
+                    "Property": "Total Cardholders"
+                  }
+                },
+                "queryRef": "TRANSACTIONS.Total Cardholders",
+                "nativeQueryRef": "Total Cardholders"
+              }
+            ]
+          }
+        },
+        "sortDefinition": null,
+        "filterConfig": {
+          "filters": [
+            {
+              "name": "0e2be9bde53025537a03",
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "TRANSACTIONS"
+                    }
+                  },
+                  "Property": "Total Cardholders"
+                }
+              },
+              "type": "Advanced"
+            }
+          ]
+        },
+        "objects": {}
+      },
+      {
+        "page_id": "ReportSection318396ad0b4c5ab0601c",
+        "name": "90b5c72b2d1e43310775",
+        "visualType": "cardVisual",
+        "position": {
+          "x": 683.7147617025446,
+          "y": 26.759873256459674,
+          "z": 2,
+          "height": 152.53127756182013,
+          "width": 412.10204814947895,
+          "tabOrder": 2
+        },
+        "queryState": {
+          "Data": {
+            "projections": [
+              {
+                "field": {
+                  "Measure": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "TRANSACTIONS"
+                      }
+                    },
+                    "Property": "Average Amount per Transaction"
+                  }
+                },
+                "queryRef": "TRANSACTIONS.Average Amount per Transaction",
+                "nativeQueryRef": "Average Amount per Transaction"
+              }
+            ]
+          }
+        },
+        "sortDefinition": null,
+        "filterConfig": {
+          "filters": [
+            {
+              "name": "5bf07780e184e28819b1",
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "TRANSACTIONS"
+                    }
+                  },
+                  "Property": "Average Amount per Transaction"
+                }
+              },
+              "type": "Advanced"
+            }
+          ]
+        },
+        "objects": {}
+      },
+      {
+        "page_id": "ReportSection51f316bc965552e94039",
+        "name": "5c2bdf688c27796177b4",
+        "visualType": "tableEx",
+        "position": {
+          "x": 10.404804674033349,
+          "y": 0,
+          "z": 0,
+          "height": 719.4179231760202,
+          "width": 781.8467512202202,
+          "tabOrder": 0
+        },
+        "queryState": {
+          "Values": {
+            "projections": [
+              {
+                "field": {
+                  "Column": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "TRANSACTIONS"
+                      }
+                    },
+                    "Property": "CATEGORY"
+                  }
+                },
+                "queryRef": "TRANSACTIONS.CATEGORY",
+                "nativeQueryRef": "CATEGORY"
+              },
+              {
+                "field": {
+                  "Measure": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "TRANSACTIONS"
+                      }
+                    },
+                    "Property": "Total Transactions"
+                  }
+                },
+                "queryRef": "TRANSACTIONS.Total Transactions",
+                "nativeQueryRef": "Total Transactions"
+              },
+              {
+                "field": {
+                  "Measure": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "TRANSACTIONS"
+                      }
+                    },
+                    "Property": "Total Amount Spent"
+                  }
+                },
+                "queryRef": "TRANSACTIONS.Total Amount Spent",
+                "nativeQueryRef": "Total Amount Spent"
+              },
+              {
+                "field": {
+                  "Measure": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "TRANSACTIONS"
+                      }
+                    },
+                    "Property": "Average Amount per Transaction"
+                  }
+                },
+                "queryRef": "TRANSACTIONS.Average Amount per Transaction",
+                "nativeQueryRef": "Average Amount per Transaction"
+              }
+            ]
+          }
+        },
+        "sortDefinition": {
+          "sort": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "TRANSACTIONS"
+                    }
+                  },
+                  "Property": "Total Transactions"
+                }
+              },
+              "direction": "Descending"
+            }
+          ]
+        },
+        "filterConfig": {
+          "filters": [
+            {
+              "name": "17d4f67b2ba50f77ead7",
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "TRANSACTIONS"
+                    }
+                  },
+                  "Property": "CATEGORY"
+                }
+              },
+              "type": "Categorical"
+            },
+            {
+              "name": "841a9f4be38dd0037f34",
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "TRANSACTIONS"
+                    }
+                  },
+                  "Property": "Total Transactions"
+                }
+              },
+              "type": "Advanced"
+            },
+            {
+              "name": "6c1929c4a9af09ddfe9e",
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "TRANSACTIONS"
+                    }
+                  },
+                  "Property": "Total Amount Spent"
+                }
+              },
+              "type": "Advanced"
+            },
+            {
+              "name": "8a468a2e466a96e4e3c2",
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "TRANSACTIONS"
+                    }
+                  },
+                  "Property": "Average Amount per Transaction"
+                }
+              },
+              "type": "Advanced"
+            }
+          ]
+        },
+        "objects": {}
+      },
+      {
+        "page_id": "ReportSection9f2f9ac016db2cc6dc54",
+        "name": "5019f8f82afbce2447a4",
+        "visualType": "tableEx",
+        "position": {
+          "x": 0,
+          "y": 0,
+          "z": 0,
+          "height": 520.2402337016674,
+          "width": 439.97459764483875,
+          "tabOrder": 0
+        },
+        "queryState": {
+          "Values": {
+            "projections": [
+              {
+                "field": {
+                  "Column": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "TRANSACTIONS"
+                      }
+                    },
+                    "Property": "CATEGORY"
+                  }
+                },
+                "queryRef": "TRANSACTIONS.CATEGORY",
+                "nativeQueryRef": "CATEGORY"
+              },
+              {
+                "field": {
+                  "Measure": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "TRANSACTIONS"
+                      }
+                    },
+                    "Property": "Total Amount Spent"
+                  }
+                },
+                "queryRef": "TRANSACTIONS.Total Amount Spent",
+                "nativeQueryRef": "Total Amount Spent"
+              }
+            ]
+          }
+        },
+        "sortDefinition": {
+          "sort": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "TRANSACTIONS"
+                    }
+                  },
+                  "Property": "Total Amount Spent"
+                }
+              },
+              "direction": "Descending"
+            }
+          ]
+        },
+        "filterConfig": {
+          "filters": [
+            {
+              "name": "4a6b89f35ba6a7463cf1",
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "TRANSACTIONS"
+                    }
+                  },
+                  "Property": "CATEGORY"
+                }
+              },
+              "type": "Categorical"
+            },
+            {
+              "name": "6b4457db67485510d26d",
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "TRANSACTIONS"
+                    }
+                  },
+                  "Property": "Total Amount Spent"
+                }
+              },
+              "type": "Advanced"
+            }
+          ]
+        },
+        "objects": {}
+      }
+    ]
+  },
+  "v1_p4_p7_byte_identical_to_v0": true,
+  "v1_p4_p7_diffs": []
+}
