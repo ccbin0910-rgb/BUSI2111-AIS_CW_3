@@ -1,0 +1,22 @@
+{
+  "p2_matched_count": 220,
+  "p2_missing": [],
+  "p2_extra": [],
+  "p2_mismatches": [],
+  "p2_total": "6876303.63",
+  "p2_total_match": true,
+  "p3_matched_count": 220,
+  "p3_missing": [],
+  "p3_extra": [],
+  "p3_mismatches": [],
+  "p3_total": [
+    "49008",
+    "6876303.63",
+    "140.31"
+  ],
+  "p3_total_match": true,
+  "p5_matched_count": 10,
+  "p5_mismatches": [],
+  "p5_total": "757000.38",
+  "p5_total_match": true
+}

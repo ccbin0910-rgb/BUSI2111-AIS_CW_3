@@ -1,0 +1,133 @@
+{
+  "polished_pbix_sha256": "40b53f9f33bb2cfacfcf4c5cf9e2c4213e20f6178a04cdd6c97dc4bacf057c9e",
+  "polished_pbix_bytes": 1578299,
+  "datamodel_sha256": "5028e97884e666e018143851f148b8422f19079e2171c192dd9cb2fd24c7b5f4",
+  "datamodel_identical_to_m7_candidate": true,
+  "p6_p7_json_byte_identical_to_m7_candidate": true,
+  "page_count": 8,
+  "activePageName": "ReportSection318396ad0b4c5ab0601c",
+  "map_visuals": [],
+  "placeholders": [],
+  "page_filters_count": 0,
+  "p6_word_count": 245,
+  "p7_d1_word_count": 162,
+  "p7_d2_word_count": 171,
+  "pages": [
+    {
+      "page_id": "ReportSection318396ad0b4c5ab0601c",
+      "displayName": "Problem 1",
+      "size": "1280x720",
+      "visuals": 5
+    },
+    {
+      "page_id": "ReportSection9f2f9ac016db2cc6dc54",
+      "displayName": "Problem 2",
+      "size": "1280x720",
+      "visuals": 2
+    },
+    {
+      "page_id": "ReportSection51f316bc965552e94039",
+      "displayName": "Problem 3",
+      "size": "1280x720",
+      "visuals": 2
+    },
+    {
+      "page_id": "a8ac3e1d117ee81d99db",
+      "displayName": "Problem 4",
+      "size": "1280x720",
+      "visuals": 3
+    },
+    {
+      "page_id": "afcc67324b54f02c88ad",
+      "displayName": "Problem 5",
+      "size": "1280x720",
+      "visuals": 2
+    },
+    {
+      "page_id": "ReportSection",
+      "displayName": "Problem 6 Analysis",
+      "size": "1280x720",
+      "visuals": 2
+    },
+    {
+      "page_id": "ReportSectionfc0ac0182030085537c9",
+      "displayName": "Problem 7 Dashboard 1",
+      "size": "1280x720",
+      "visuals": 16
+    },
+    {
+      "page_id": "ReportSectionb4e3653376e3c5a40e23",
+      "displayName": "Problem 7 Dashboard 2",
+      "size": "1280x720",
+      "visuals": 9
+    }
+  ],
+  "textboxes_by_page": {
+    "Problem 1": [
+      {
+        "visual": "p1header000000000001",
+        "words": 12,
+        "preview": "Overall P-Card Summary     |     March 2017–November 2018   •   All merchant cat"
+      }
+    ],
+    "Problem 2": [
+      {
+        "visual": "p2header000000000001",
+        "words": 14,
+        "preview": "Spend by Merchant Category     |     220 categories ranked by Total Amount Spent"
+      }
+    ],
+    "Problem 3": [
+      {
+        "visual": "p3header000000000001",
+        "words": 15,
+        "preview": "Category Volume, Total Spend & Average Transaction     |     220 categories rank"
+      }
+    ],
+    "Problem 4": [
+      {
+        "visual": "p4header000000000001",
+        "words": 19,
+        "preview": "Airline Return & Refund Analysis     |     Cardholders with airline credit/refun"
+      }
+    ],
+    "Problem 5": [
+      {
+        "visual": "p5header000000000001",
+        "words": 20,
+        "preview": "FY17/18 Cardholders Exceeding $50,000 Annual Limit     |     July 2017–June 2018"
+      }
+    ],
+    "Problem 6 Analysis": [
+      {
+        "visual": "00618c84b76bcb37bbdd",
+        "words": 245,
+        "preview": "The scatter chart plots average pre-tax transaction amount against transaction c"
+      }
+    ],
+    "Problem 7 Dashboard 1": [
+      {
+        "visual": "34264be35e46044b1911",
+        "words": 10,
+        "preview": "Purchasing card review     March 2017–November 2018   •   Net pre-tax USD"
+      },
+      {
+        "visual": "ea7cad33200d0d1b5b8d",
+        "words": 152,
+        "preview": "Dashboard analysis\nFull period unless stated\nWhich merchants merit a review?\nThe"
+      }
+    ],
+    "Problem 7 Dashboard 2": [
+      {
+        "visual": "ba216c0015473a0eebe2",
+        "words": 11,
+        "preview": "Spending drivers     |     April and June 2018   •   Both countries   •   Net pr"
+      },
+      {
+        "visual": "cfbc40f976a3ae12b6e6",
+        "words": 160,
+        "preview": "Dashboard analysis\nApril to June 2018  •  Company benchmarks\nHow the fall reconc"
+      }
+    ]
+  }
+}
