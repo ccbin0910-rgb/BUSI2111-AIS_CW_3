@@ -1,0 +1,8 @@
+P7 bridge category =
+VAR ShortName = TRANSACTIONS[P7 category label]
+RETURN
+    IF (
+        ShortName IN { "Hearing aids", "Direct marketing", "Restaurants", "Hotels", "Airlines" },
+        ShortName,
+        "Other categories"
+    )

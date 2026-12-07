@@ -1,6 +1,10 @@
 # 成员六交付回执 · Problem 7 采购卡支出分析
 
-**当前交付为 [v2_P7.pbix](v2_P7.pbix)。** 打开后选底部第 7、8 页。第一页追踪四月国际采购前五名在其余 20 个月的表现；第二页展示两笔航空贷记对公司降幅的影响，并给出供查票的交易。两页保留官方左图右文布局。下载所在提交中的文件以锁定版本。[采购集中度](Evidence/58_v2_Procurement.jpg) · [支出变动](Evidence/59_v2_Spending.jpg) · [本版交接与实测](P7_v2_Review_and_Handoff.md)
+**当前交付为 [v3_P7.pbix](v3_P7.pbix)。** 第 7、8 页在中文 Power BI Desktop 中也显示英文合计、国家选项和瀑布图标签。其他 150 个类别在四月至六月合计减少 $23,051.36，点选该组可查看两个端点的入账明细。M7 集成时须一并迁入新的英文分组列。 [采购集中度](Evidence/66_v3_Procurement_EN.png) · [支出变动](Evidence/67_v3_Spending_EN.png) · [本轮实测和 M2、M7、M8 交接](P7_v3_English_Display_Receipt.md)
+
+## 归档 · v2 分析更新
+
+**12 月 7 日 v2 分析更新。** 打开后选底部第 7、8 页。第一页追踪四月国际采购前五名在其余 20 个月的表现；第二页展示两笔航空贷记对公司降幅的影响，并给出供查票的交易。两页保留官方左图右文布局。下载所在提交中的文件以锁定版本。[采购集中度](Evidence/58_v2_Procurement.jpg) · [支出变动](Evidence/59_v2_Spending.jpg) · [本版交接与实测](P7_v2_Review_and_Handoff.md)
 
 M2 已回执采纳 v1 的数据及英文。v2 已写明国际四月共 21 笔，并将新增比较交给 M2、M7、M8 分别复核、集成和跨机验收。[M2 已收回执](https://github.com/ccbin0910-rgb/BUSI2111-AIS_CW_3/blob/387f582be4327d77772fe630a5c8daa32fc16de7/workspaces/R2_Reconciliation/M6_P7_Review_Receipt.md) · [组员交接入口](M6_Handoff_Plan.md)
 

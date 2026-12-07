@@ -1,6 +1,10 @@
 # M6 发起的 Problem 7 双页交接计划
 
-**2026-12-07 当前交接。** 本次由 M6 使用 M8 已美化的八页候选制作 [v2_P7.pbix](v2_P7.pbix)。M2 已签收 v1。三位接收人直接在本角色分支回交固定文件及 SQL。[M2 增量复核](P7_v2_Review_and_Handoff.md#m2) · [M7 集成](P7_v2_Review_and_Handoff.md#m7) · [M8 跨机验收](P7_v2_Review_and_Handoff.md#m8)
+**当前批次为 [v3_P7.pbix](v3_P7.pbix)**，输入、哈希、验收数值和接收文件位置见[英文画布验收与分工](P7_v3_English_Display_Receipt.md#handoff-through-the-repository)。M2 复算六组金额，M7 迁入英文分组列及标签，M8 在第二台 Windows 复点。请将回执及 SQL 直接写回各自角色分支。原有 v2 的增量复核继续有效。
+
+## 归档 · 12 月 7 日 v2 交接
+
+**2026-12-07 v2 交接记录。** 本次由 M6 使用 M8 已美化的八页候选制作 [v2_P7.pbix](v2_P7.pbix)。M2 已签收 v1。三位接收人直接在本角色分支回交固定文件及 SQL。[M2 增量复核](P7_v2_Review_and_Handoff.md#m2) · [M7 集成](P7_v2_Review_and_Handoff.md#m7) · [M8 跨机验收](P7_v2_Review_and_Handoff.md#m8)
 
 ## 归档 · 12 月 3 日交接
 
