@@ -1,0 +1,5 @@
+<html>
+	<body>
+		<img src="http://www.agileex.com/upLoad/image/20160522/14638871498328672.gif" />		
+	</body>
+</html>
