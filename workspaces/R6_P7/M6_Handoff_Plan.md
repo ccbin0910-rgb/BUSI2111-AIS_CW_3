@@ -1,5 +1,9 @@
 # M6 发起的 Problem 7 双页交接计划
 
+**2026-12-07 当前交接。** 本次由 M6 使用 M8 已美化的八页候选制作 [v2_P7.pbix](v2_P7.pbix)。M2 已签收 v1。三位接收人直接在本角色分支回交固定文件及 SQL。[M2 增量复核](P7_v2_Review_and_Handoff.md#m2) · [M7 集成](P7_v2_Review_and_Handoff.md#m7) · [M8 跨机验收](P7_v2_Review_and_Handoff.md#m8)
+
+## 归档 · 12 月 3 日交接
+
 **原派单及 PBIX 的输入提交**为 [`c8b2b85647db8580573b1b7789fba8396110f2eb`](https://github.com/ccbin0910-rgb/BUSI2111-AIS_CW_3/blob/c8b2b85647db8580573b1b7789fba8396110f2eb/workspaces/R6_P7/M6_Handoff_Plan.md)。后文“同提交”均指该次交付。`role/M6` 的 [v1_P7.pbix](v1_P7.pbix) SHA-256 为 **`493110decf5310d9d5a211ce5bd38e467a43d31ef4dc597c94a371fc0076f468`**。本版将供应商集中度、交易明细和双向导航加到两张官方 P7 页中。M6 已完成本机验证。各项交回内容、测试环境、来源提交、输入哈希、预期及实测差异由接收人写入本人角色目录，再追加 SQL、运行仓库校验，经本人确认推送并回传固定链接。[本机测试及固定输入](README.md) · [本版截图和导出](Evidence/)
 
 <a id="m1"></a>
@@ -16,7 +20,7 @@
 
 - **输入与原因。** 使用 M1 的逐笔 CSV、M2 工作簿和本版两页英文。工作簿已含两国和 21 个月基准。新商户排名需要按原始 `MERCHANT` 从逐笔数据另算。[M1 逐笔数据](https://github.com/ccbin0910-rgb/BUSI2111-AIS_CW_3/blob/b910c966ace096a7b970737e1e0260100275e9d3/workspaces/R1_Baseline/Baseline_Summary_Exports/TRANSACTIONS_full.csv) · [M2 固定工作簿](https://github.com/ccbin0910-rgb/BUSI2111-AIS_CW_3/blob/f525e815ac090e09356561952ca2df3a45f93547/workspaces/R2_Reconciliation/Reconciliation_Workbook.xlsx)
 - **核验。** 按银行入账日、原商户名和带符号税前 `AMOUNT` 汇总。净额保留到分，按金额降序、同额按名称升序排前五。用同范围全部净额作分母，验证全期 10.39%、国际全期 20.61%、国际 2018 年四月 83.36%。核对后两组前五各涉及 23 笔、5 笔。核对 15923 的 $13,000.00。第二页独立复算前三类别 $138,388.40 占净降幅 94.35%、占所有减少额 59.34%，以及航空六月两笔贷记共 −$13,067.12。审阅两页英文的时段、分母和采购建议，记录需修改的具体句子。[商户范围](Evidence/Merchant_scope.csv) · [商户明细](Evidence/Merchant_top5.csv) · [公司变动](Evidence/Movement_Totals.csv) · [第一页](Evidence/38_Procurement_Review.jpg) · [第二页](Evidence/44_Spending_Drivers.jpg)
-- **仓库回执 · 待 M2 提交。** 请在 `role/M2` 的 `workspaces/R2_Reconciliation/M6_P7_Review_Receipt.md` 记录输入提交与 SHA-256、独立复算的结果、差异、两页英文意见及未测范围，按组规追加 SQL 并校验。M2 推送后，M6 从该分支读取固定提交，在联审记录登记处置，M7、M8 可在同一处查阅。[M2 回执状态与交回路径](P7_Joint_Review_Closeout.md#m2-followup)
+- **v1 回执已收到并采纳。** M2 从固定提交回交了数据与英文意见。v2 的固定商户比较和贷记调整另行发起增量复核。[M2 回执](https://github.com/ccbin0910-rgb/BUSI2111-AIS_CW_3/blob/387f582be4327d77772fe630a5c8daa32fc16de7/workspaces/R2_Reconciliation/M6_P7_Review_Receipt.md) · [本轮 M2 任务](P7_v2_Review_and_Handoff.md#m2)
 
 <a id="m5"></a>
 
@@ -46,4 +50,4 @@
 
 ## M6 收尾
 
-2026-12-03，M1 采纳 D3，其本机打开失败需补测。M5 已交 P7 复点和 P6 源文件，M6 已完成 P6 互审。M2 的新版独立复核与英文意见待回。M7 可按固定哈希迁移 P7，随后回传候选给 M6、M8。[联审结案与 M7 输入](P7_Joint_Review_Closeout.md#m7) · [M6 回交 P6 互审](M5_P6_Review_Receipt.md) · [原版开发日志](../../handoff_logs/entries/20261202_1054_M6_merchant_concentration.sql)
+2026-12-03，M1 采纳 D3，其本机打开失败需补测。M5 已交 P7 复点和 P6 源文件，M6 已完成 P6 互审。该日尚待 M2 的 v1 复核，现已收件。M7 可按固定哈希迁移 P7，随后回传候选给 M6、M8。[联审结案与 M7 输入](P7_Joint_Review_Closeout.md#m7) · [M6 回交 P6 互审](M5_P6_Review_Receipt.md) · [原版开发日志](../../handoff_logs/entries/20261202_1054_M6_merchant_concentration.sql)

@@ -1,0 +1,90 @@
+analysis,scope,subject,measure,value,unit
+P7 D1 | Fixed April merchant cohort,INT | 2018-04,All INT postings,Observed posting months,1,months
+P7 D1 | Fixed April merchant cohort,INT | 2018-04,All INT postings,Postings,21,postings
+P7 D1 | Fixed April merchant cohort,INT | 2018-04,All INT postings,Distinct original statement names,21,names
+P7 D1 | Fixed April merchant cohort,INT | 2018-04,All INT postings,Signed net spend,4188.69,USD
+P7 D1 | Fixed April merchant cohort,INT | 2018-04,Same five April statement names,Names present,5,names
+P7 D1 | Fixed April merchant cohort,INT | 2018-04,Same five April statement names,Postings,5,postings
+P7 D1 | Fixed April merchant cohort,INT | 2018-04,Same five April statement names,Signed net spend,3491.53,USD
+P7 D1 | Fixed April merchant cohort,INT | 2018-04,Same five April statement names,Share of all INT net spend in this period,83.36,percent
+P7 D1 | Fixed April merchant cohort,INT | 2018-04,UNITED RENTALS,Fixed April rank,1,rank
+P7 D1 | Fixed April merchant cohort,INT | 2018-04,UNITED RENTALS,Postings,1,postings
+P7 D1 | Fixed April merchant cohort,INT | 2018-04,UNITED RENTALS,Signed net spend,1711.96,USD
+P7 D1 | Fixed April merchant cohort,INT | 2018-04,JAPAN AIR LINES,Fixed April rank,2,rank
+P7 D1 | Fixed April merchant cohort,INT | 2018-04,JAPAN AIR LINES,Postings,1,postings
+P7 D1 | Fixed April merchant cohort,INT | 2018-04,JAPAN AIR LINES,Signed net spend,802.76,USD
+P7 D1 | Fixed April merchant cohort,INT | 2018-04,EPIC DISPLAYS INC,Fixed April rank,3,rank
+P7 D1 | Fixed April merchant cohort,INT | 2018-04,EPIC DISPLAYS INC,Postings,1,postings
+P7 D1 | Fixed April merchant cohort,INT | 2018-04,EPIC DISPLAYS INC,Signed net spend,535.00,USD
+P7 D1 | Fixed April merchant cohort,INT | 2018-04,BRITISH A,Fixed April rank,4,rank
+P7 D1 | Fixed April merchant cohort,INT | 2018-04,BRITISH A,Postings,1,postings
+P7 D1 | Fixed April merchant cohort,INT | 2018-04,BRITISH A,Signed net spend,223.05,USD
+P7 D1 | Fixed April merchant cohort,INT | 2018-04,FLYSAFAIR DDQLIA-LHANN,Fixed April rank,5,rank
+P7 D1 | Fixed April merchant cohort,INT | 2018-04,FLYSAFAIR DDQLIA-LHANN,Postings,1,postings
+P7 D1 | Fixed April merchant cohort,INT | 2018-04,FLYSAFAIR DDQLIA-LHANN,Signed net spend,218.76,USD
+P7 D1 | Fixed April merchant cohort,INT | All other posting months,All INT postings,Observed posting months,20,months
+P7 D1 | Fixed April merchant cohort,INT | All other posting months,All INT postings,Postings,1196,postings
+P7 D1 | Fixed April merchant cohort,INT | All other posting months,All INT postings,Distinct original statement names,810,names
+P7 D1 | Fixed April merchant cohort,INT | All other posting months,All INT postings,Signed net spend,245795.79,USD
+P7 D1 | Fixed April merchant cohort,INT | All other posting months,Same five April statement names,Names present,2,names
+P7 D1 | Fixed April merchant cohort,INT | All other posting months,Same five April statement names,Postings,5,postings
+P7 D1 | Fixed April merchant cohort,INT | All other posting months,Same five April statement names,Signed net spend,3189.09,USD
+P7 D1 | Fixed April merchant cohort,INT | All other posting months,Same five April statement names,Share of all INT net spend in this period,1.30,percent
+P7 D1 | Fixed April merchant cohort,INT | All other posting months,UNITED RENTALS,Fixed April rank,1,rank
+P7 D1 | Fixed April merchant cohort,INT | All other posting months,UNITED RENTALS,Postings,2,postings
+P7 D1 | Fixed April merchant cohort,INT | All other posting months,UNITED RENTALS,Signed net spend,1611.95,USD
+P7 D1 | Fixed April merchant cohort,INT | All other posting months,JAPAN AIR LINES,Fixed April rank,2,rank
+P7 D1 | Fixed April merchant cohort,INT | All other posting months,JAPAN AIR LINES,Postings,0,postings
+P7 D1 | Fixed April merchant cohort,INT | All other posting months,JAPAN AIR LINES,Signed net spend,0.00,USD
+P7 D1 | Fixed April merchant cohort,INT | All other posting months,EPIC DISPLAYS INC,Fixed April rank,3,rank
+P7 D1 | Fixed April merchant cohort,INT | All other posting months,EPIC DISPLAYS INC,Postings,0,postings
+P7 D1 | Fixed April merchant cohort,INT | All other posting months,EPIC DISPLAYS INC,Signed net spend,0.00,USD
+P7 D1 | Fixed April merchant cohort,INT | All other posting months,BRITISH A,Fixed April rank,4,rank
+P7 D1 | Fixed April merchant cohort,INT | All other posting months,BRITISH A,Postings,3,postings
+P7 D1 | Fixed April merchant cohort,INT | All other posting months,BRITISH A,Signed net spend,1577.14,USD
+P7 D1 | Fixed April merchant cohort,INT | All other posting months,FLYSAFAIR DDQLIA-LHANN,Fixed April rank,5,rank
+P7 D1 | Fixed April merchant cohort,INT | All other posting months,FLYSAFAIR DDQLIA-LHANN,Postings,0,postings
+P7 D1 | Fixed April merchant cohort,INT | All other posting months,FLYSAFAIR DDQLIA-LHANN,Signed net spend,0.00,USD
+P7 D2 | Credits and company movement,Both countries | Full posting period,Absolute USD 13000,Matching postings,2,postings
+P7 D2 | Credits and company movement,Both countries | Full posting period,Absolute USD 13000,Days between the two posting dates,259,days
+P7 D2 | Credits and company movement,Both countries | Full posting period,Absolute USD 13000,Confirmation evidence,Original invoice or ticket reference required,interpretation
+P7 D2 | Credits and company movement,Both countries | Full posting period,Transaction 15923,Posting date,2017-09-29,ISO date
+P7 D2 | Credits and company movement,Both countries | Full posting period,Transaction 15923,Signed net spend,13000.00,USD
+P7 D2 | Credits and company movement,Both countries | Full posting period,Transaction 15923,Original statement name,UNITED AIRLINES,source text
+P7 D2 | Credits and company movement,Both countries | Full posting period,Transaction 15923,Employee ID,30,source ID
+P7 D2 | Credits and company movement,Both countries | Full posting period,Transaction 15923,Merchant category,AIRLINES,source text
+P7 D2 | Credits and company movement,Both countries | Full posting period,Transaction 15923,Country,USA,source text
+P7 D2 | Credits and company movement,Both countries | Full posting period,Transaction 36198,Posting date,2018-06-15,ISO date
+P7 D2 | Credits and company movement,Both countries | Full posting period,Transaction 36198,Signed net spend,-13000.00,USD
+P7 D2 | Credits and company movement,Both countries | Full posting period,Transaction 36198,Original statement name,UNITED AIRLINES,source text
+P7 D2 | Credits and company movement,Both countries | Full posting period,Transaction 36198,Employee ID,30,source ID
+P7 D2 | Credits and company movement,Both countries | Full posting period,Transaction 36198,Merchant category,AIRLINES,source text
+P7 D2 | Credits and company movement,Both countries | Full posting period,Transaction 36198,Country,USA,source text
+P7 D2 | Credits and company movement,Both countries | 2018-06,AIRLINES positive postings,Postings,40,postings
+P7 D2 | Credits and company movement,Both countries | 2018-06,AIRLINES positive postings,Signed net spend,9526.13,USD
+P7 D2 | Credits and company movement,Both countries | 2018-06,AIRLINES credits,Postings,2,postings
+P7 D2 | Credits and company movement,Both countries | 2018-06,AIRLINES credits,Signed net spend,-13067.12,USD
+P7 D2 | Credits and company movement,Both countries | 2018-06,All AIRLINES postings,Postings,42,postings
+P7 D2 | Credits and company movement,Both countries | 2018-06,All AIRLINES postings,Signed net spend,-3540.99,USD
+P7 D2 | Credits and company movement,Both countries | 2018-06,AIRLINES credit 36198,Original statement name,UNITED AIRLINES,source text
+P7 D2 | Credits and company movement,Both countries | 2018-06,AIRLINES credit 36198,Signed net spend,-13000.00,USD
+P7 D2 | Credits and company movement,Both countries | 2018-06,AIRLINES credit 36908,Original statement name,DELTA,source text
+P7 D2 | Credits and company movement,Both countries | 2018-06,AIRLINES credit 36908,Signed net spend,-67.12,USD
+P7 D2 | Credits and company movement,Both countries | 2018-04,Observed company total,Postings,2656,postings
+P7 D2 | Credits and company movement,Both countries | 2018-04,Observed company total,Signed net spend,407623.65,USD
+P7 D2 | Credits and company movement,Both countries | 2018-06 compared with 2018-04,As posted,June postings retained,2057,postings
+P7 D2 | Credits and company movement,Both countries | 2018-06 compared with 2018-04,As posted,June signed net spend,260943.34,USD
+P7 D2 | Credits and company movement,Both countries | 2018-06 compared with 2018-04,As posted,June minus April,-146680.31,USD
+P7 D2 | Credits and company movement,Both countries | 2018-06 compared with 2018-04,As posted,Amount of decline divided by April net spend,35.98,percent
+P7 D2 | Credits and company movement,Both countries | 2018-06 compared with 2018-04,Without June AIRLINES credits,June postings retained,2055,postings
+P7 D2 | Credits and company movement,Both countries | 2018-06 compared with 2018-04,Without June AIRLINES credits,June signed net spend,274010.46,USD
+P7 D2 | Credits and company movement,Both countries | 2018-06 compared with 2018-04,Without June AIRLINES credits,June minus April,-133613.19,USD
+P7 D2 | Credits and company movement,Both countries | 2018-06 compared with 2018-04,Without June AIRLINES credits,Amount of decline divided by April net spend,32.78,percent
+P7 D2 | Credits and company movement,Both countries | 2018-06 compared with 2018-04,AIRLINES,June minus April,-100956.41,USD
+P7 D2 | Credits and company movement,Both countries | 2018-06 compared with 2018-04,HOTELS/MOTELS/INNS/RESORT,June minus April,-24166.20,USD
+P7 D2 | Credits and company movement,Both countries | 2018-06 compared with 2018-04,"EATING PLACES, RESTAURANTS",June minus April,-13265.79,USD
+P7 D2 | Credits and company movement,Both countries | 2018-06 compared with 2018-04,Three largest category declines,"Combined decline, absolute value",138388.40,USD
+P7 D2 | Credits and company movement,Both countries | 2018-06 compared with 2018-04,Three largest category declines,"Company net decline, absolute value",146680.31,USD
+P7 D2 | Credits and company movement,Both countries | 2018-06 compared with 2018-04,Three largest category declines,"All category decreases, absolute sum",233202.27,USD
+P7 D2 | Credits and company movement,Both countries | 2018-06 compared with 2018-04,Three largest category declines,Share of company net decline,94.35,percent
+P7 D2 | Credits and company movement,Both countries | 2018-06 compared with 2018-04,Three largest category declines,Share of all category decreases,59.34,percent

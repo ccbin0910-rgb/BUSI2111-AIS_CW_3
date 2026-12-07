@@ -1,6 +1,10 @@
 # Problem 7 联审处置与成员六冻结版
 
-2026-12-03，M6 交付双页 P7 供 M7 集成。**固定源文件为 `c8b2b85647db8580573b1b7789fba8396110f2eb` 的 `v1_P7.pbix`，SHA-256 为 `493110decf5310d9d5a211ce5bd38e467a43d31ef4dc597c94a371fc0076f468`。** M1 已采纳两页国家范围，M5 已回交桌面复点，M2 的新版独立复核仍待回执。M7 现在可使用此固定源文件，M8 按 M7 回传的候选另行验收。[下载 P7 固定源文件][p7] · [原交接计划][plan] · [M8 催办清单][request]
+**12 月 7 日收尾。** M2 已采纳 v1 的数字及两页英文；M7 已集成原双页，M8 已验过其候选。M1 后续在本机打开集成候选并复核 D3。下文按日期保留 v1 历史，v2 收件及验收独立记录。[M2 回执](https://github.com/ccbin0910-rgb/BUSI2111-AIS_CW_3/blob/387f582be4327d77772fe630a5c8daa32fc16de7/workspaces/R2_Reconciliation/M6_P7_Review_Receipt.md) · [M7 完整集成](https://github.com/ccbin0910-rgb/BUSI2111-AIS_CW_3/blob/ee32e6acda8305007d503813802e07a040e59766/workspaces/R7_Integration/M7_Full_Integration_Receipt.md) · [M8 候选验收](https://github.com/ccbin0910-rgb/BUSI2111-AIS_CW_3/blob/ac8a36f508a2b4fbeba47791eb013cac273efca0/workspaces/R8_UAT/M8_PostUAT_Remaining_Optimizations.md) · [M1 候选复测](https://github.com/ccbin0910-rgb/BUSI2111-AIS_CW_3/blob/522331b99b05e12d9a75931612c7c4b0ff04c620/workspaces/R1_Baseline/M1_M7_Desktop_Receipt.md) · [v2 当前交接](P7_v2_Review_and_Handoff.md)
+
+## 归档 · 12 月 3 日冻结源
+
+2026-12-03，M6 交付双页 P7 供 M7 集成。**固定源文件为 `c8b2b85647db8580573b1b7789fba8396110f2eb` 的 `v1_P7.pbix`，SHA-256 为 `493110decf5310d9d5a211ce5bd38e467a43d31ef4dc597c94a371fc0076f468`。** M1 已采纳两页国家范围，M5 已回交桌面复点，M2 的 v1 回执已于 12 月 7 日核收。M7 现在可使用此固定源文件，M8 按 M7 回传的候选另行验收。[下载 P7 固定源文件][p7] · [原交接计划][plan] · [M8 催办清单][request]
 
 ## 收到的决定与证据
 
@@ -9,7 +13,7 @@
 | M1 · D3 国家范围 | **采纳** | 首页默认两国，国家及日期筛选采购数据，州图与城市表各自固定全美全期。第二页固定比较两国 2018 年四月、六月。M1 按逐笔基线核对 49,008 行 × 11 个原字段，三个原 `Scatter*`、ID 不汇总、`TAX` 两位小数均保留。M7 应保留两页空的页面级筛选。[M1 回执][m1] |
 | M1 · 在其设备重开 | **需补测** | M1 打开同哈希副本时显示“文件已损坏，或是使用无法识别的 Power BI Desktop 版本创建的”。M1 未记录可读取的版本号，原因待查。其目录里七张 `M6_` 图片与本组先前截图逐字节一致。M1 自有证据为打开失败画面。M1 后续在能读取该文件的 Desktop 记录版本并重放；收到 M7 候选后另作基线抽查。[M1 自有报错截图][m1error] · [M1 SQL][m1sql] |
 | M5 · P7 查账、导航、重置及右栏 | **采纳** | M5 回执记录本人在 Desktop 复点，核对 UNITED AIRLINES 交易 15923 的 $13,000，INT 的 EURAIL 5 笔 $17,217，国际四月航空 30675、31742 合计 $1,025.81，六月航空收支，返回、重置与 IL 城市联动。两页右栏在 M5 所用缩放下可读。回执沿用 M6 的截图 38–49，未列 M5 设备分辨率、缩放值或新截图。M6 的本次重放见下表。[M5 回执][m5] · [M5 SQL][m5sql] |
-| M2 · 新商户与降幅分母、两页英文 | **待决定** | 已检查 `origin/role/M2` 固定到 `953cfbd` 时的角色目录。目录已有工作簿和 M3 回执，尚无针对本版 `c8b2b85` 的 P7 回执。M6 已按原始交易独立复算，并核过 M2 工作簿中两国、21 个月。M2 审定后由 M6 登记差异。若需改右栏或分母，M6 更新 PBIX、截图、词数、模型审计及哈希，再向 M7 回传新固定版本。[M2 已检查的目录][m2tree] · [M2 原任务][m2plan] |
+| M2 · v1 商户与降幅分母、两页英文 | **采纳** | M2 固定回执确认三个范围、净降幅与总下降双分母及航空贷记。v2 已采用其国际四月措辞建议。[正式回执](https://github.com/ccbin0910-rgb/BUSI2111-AIS_CW_3/blob/387f582be4327d77772fe630a5c8daa32fc16de7/workspaces/R2_Reconciliation/M6_P7_Review_Receipt.md) |
 | M5 → M6 · P6 互审 | **采纳数字与英文，候选版面需补测** | M6 重开 P6，70 类与基线逐类相符。在独立副本重排后，原文 245 词、12pt 可以一屏读完。M7 可按回执坐标实施，并交 M8 验收。[P6 正式互审回执](M5_P6_Review_Receipt.md) |
 
 **M6 对 M5 记录中两处数值的判读。** 两页右栏逐页为 152 和 160 词，共 **312 词**。计入两页页眉后逐页为 162 和 171 词，共 **333 词**，均在 P7 的 600 词限额内。六月航空有 **40 笔正额 $9,526.13，2 笔贷记 −$13,067.12**，带符号合计 **−$3,540.99**。M5 的实测表正确，SQL 对正额和贷记的计数方向写反。候选据此验收。[六月航空实测](Evidence/56_P7_M6_GitHub_Company_Comparison.jpg) · [六月两笔贷记](Evidence/June_Airline_Credits.csv) · [逐月收支构成](Evidence/Posting_Drivers.csv)
@@ -47,9 +51,11 @@ GitHub 下载件为 1,530,623 字节，SHA-256 与上文一致。ZIP 所有条�
 
 <a id="m2-followup"></a>
 
-## M2 的 P7 独立复核回执仍待提交
+## M2 的 v1 独立复核已收件
 
-**M6 核验于 2026-12-03 14:26（北京时间）。** 远端 `role/M2` 指向 `953cfbdc7cebc5afe103d91eb428672c1fe477a1`。该提交有早期 P6/P7 英文草稿、对账工作簿和针对 M3 的回执。角色目录及 M2 交接 SQL 中均未见对本版 P7（`c8b2b85`）的独立复核结论。本项登记为**待回执**，责任人为 M2，接收人为 M6，M7 和 M8 可直接从仓库跟进。[已核对的 M2 目录][m2tree] · [M6 本次登记](../../handoff_logs/entries/20261203_1426_M6_m2_p7_receipt_pending.sql)
+**2026-12-07 已收件并采纳。** M2 在 `387f582be4327d77772fe630a5c8daa32fc16de7` 提交的回执 SHA-256 为 `acee8c78b9b506d35af9473e9ba52c241d848bdb7d2bd3e379c67bb4bfbcbaf0`。下表保留当时催办记录。v2 新增事项见最新交接。[M2 固定回执](https://github.com/ccbin0910-rgb/BUSI2111-AIS_CW_3/blob/387f582be4327d77772fe630a5c8daa32fc16de7/workspaces/R2_Reconciliation/M6_P7_Review_Receipt.md) · [v2 交接](P7_v2_Review_and_Handoff.md#m2)
+
+**M6 核验于 2026-12-03 14:26（北京时间）。** 远端 `role/M2` 指向 `953cfbdc7cebc5afe103d91eb428672c1fe477a1`。该提交有早期 P6/P7 英文草稿、对账工作簿和针对 M3 的回执。角色目录及 M2 交接 SQL 中均未见对本版 P7（`c8b2b85`）的独立复核结论。当时登记为**待回执**，责任人为 M2，接收人为 M6，M7 和 M8 可直接从仓库跟进。[已核对的 M2 目录][m2tree] · [M6 本次登记](../../handoff_logs/entries/20261203_1426_M6_m2_p7_receipt_pending.sql)
 
 | 交接环节 | 仓库中的执行与验收依据 |
 | --- | --- |

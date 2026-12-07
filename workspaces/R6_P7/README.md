@@ -1,8 +1,14 @@
 # 成员六交付回执 · Problem 7 采购卡支出分析
 
+**当前交付为 [v2_P7.pbix](v2_P7.pbix)。** 打开后选底部第 7、8 页。第一页追踪四月国际采购前五名在其余 20 个月的表现；第二页展示两笔航空贷记对公司降幅的影响，并给出供查票的交易。两页保留官方左图右文布局。下载所在提交中的文件以锁定版本。[采购集中度](Evidence/58_v2_Procurement.jpg) · [支出变动](Evidence/59_v2_Spending.jpg) · [本版交接与实测](P7_v2_Review_and_Handoff.md)
+
+M2 已回执采纳 v1 的数据及英文。v2 已写明国际四月共 21 笔，并将新增比较交给 M2、M7、M8 分别复核、集成和跨机验收。[M2 已收回执](https://github.com/ccbin0910-rgb/BUSI2111-AIS_CW_3/blob/387f582be4327d77772fe630a5c8daa32fc16de7/workspaces/R2_Reconciliation/M6_P7_Review_Receipt.md) · [组员交接入口](M6_Handoff_Plan.md)
+
+## 归档 · 12 月 3 日 v1 计算口径与证据
+
 打开 [v1_P7.pbix](v1_P7.pbix) 后，第一页可以从供应商排名找到一笔待核发票，第二页解释 2018 年四月至六月的公司净支出变动。两页沿用课程模板的左图右文布局和本机现有页签名 **Problem 7 Dashboard 1**、**Problem 7 Dashboard 2**。[第一页全貌](Evidence/38_Procurement_Review.jpg) · [第二页全貌](Evidence/44_Spending_Drivers.jpg) · [交接计划](M6_Handoff_Plan.md)
 
-**2026-12-03 集成状态。** P7 的 M6 固定源文件为 `c8b2b85`，可供 M7 迁移。M1 已采纳 D3，M5 已回交复点，M2 本版独立复核待回。M6 在本机重开 GitHub 下载件，另向 M5、M2、M7 交回 P6 互审与一屏排版证据。[P7 联审结案](P7_Joint_Review_Closeout.md) · [P6 互审回执](M5_P6_Review_Receipt.md)
+**2026-12-03 集成状态。** P7 的 M6 固定源文件为 `c8b2b85`，可供 M7 迁移。M1 已采纳 D3，M5 已回交复点，M2 当时待回，已在 12 月 7 日收件。M6 在本机重开 GitHub 下载件，另向 M5、M2、M7 交回 P6 互审与一屏排版证据。[P7 联审结案](P7_Joint_Review_Closeout.md) · [P6 互审回执](M5_P6_Review_Receipt.md)
 
 ## 第一页 · 哪些商户值得先查合同或发票？
 
@@ -46,7 +52,7 @@
 | [M2 英文稿](https://github.com/ccbin0910-rgb/BUSI2111-AIS_CW_3/blob/f525e815ac090e09356561952ca2df3a45f93547/workspaces/R2_Reconciliation/P6_P7_Narratives_Draft.md) | `8ac38c2f97007dc80371879bce6a29a95a81fabfe5a4db921e5cc7055686f291` |
 | [组内创意建议](https://github.com/ccbin0910-rgb/BUSI2111-AIS_CW_3/blob/6e8c8fb418bf9874ce65b1c795f2b109d831e509/关于创意与批判性思考的建议.md)，与本机附件一致 | `d1d271b0c2635415b742023f66c1783b90c1006545c66dc92e78100e34e14aab` |
 | [上次 M6 双页文件](https://github.com/ccbin0910-rgb/BUSI2111-AIS_CW_3/blob/0d9fa9f347ba4b0a0c67194aa92c5ca8b55c79e9/workspaces/R6_P7/v1_P7.pbix) | `6e197e5bbf1b2fffb7a2991c53c17dcb2a6f60704ef8cc30c289b8e79bcc1885` |
-| [本次 M6 成品](v1_P7.pbix) | **`493110decf5310d9d5a211ce5bd38e467a43d31ef4dc597c94a371fc0076f468`** |
+| [12 月 3 日 M6 成品](v1_P7.pbix) | **`493110decf5310d9d5a211ce5bd38e467a43d31ef4dc597c94a371fc0076f468`** |
 
 在仓库根目录运行下列命令。第一条读取 M1 的固定 Git 提交。需要复核 M2 时加 `--m2-workbook "工作簿路径"`（需 openpyxl）。以验证查询末尾的可选段导出完整交易后，加 `--desktop-facts "本地 CSV 路径"` 可再次逐笔比较。
 
