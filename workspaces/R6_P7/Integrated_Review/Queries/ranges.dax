@@ -1,0 +1,1 @@
+EVALUATE CALCULATETABLE(ROW("postings",[ScatterNumberTransactions],"net_usd",[Scattersumamount],"top_five",[P7 Top five merchant net USD],"share",[P7 Top five merchant share]),TRANSACTIONS[DATE]>=DATE(2018,7,11),TRANSACTIONS[DATE]<=DATE(2018,11,30))

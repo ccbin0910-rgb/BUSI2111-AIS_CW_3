@@ -1,0 +1,134 @@
+{
+  "pbix_sha256": "2bb50cc77527f174882f82aef16d9760c9e175a397a607beb191896ddb9ede76",
+  "capture_method": "Power BI Desktop 2.160.1233.0 x64, native Windows capture; cropped to the report canvas without changing its content.",
+  "screenshots": [
+    {
+      "file": "01_Overview.png",
+      "sha256": "5bf18097d5eee7907c5042fe21a4e30c28cfa3d34c0713f3a6a548b60f10ae85",
+      "source_capture_sha256": "205636c9014d48328b53e15f4c6cabe41ec060574e8f85d8e5766bb1312e81b5",
+      "crop": [
+        41,
+        161,
+        1357,
+        901
+      ],
+      "source_pbix_sha256": "2bb50cc77527f174882f82aef16d9760c9e175a397a607beb191896ddb9ede76"
+    },
+    {
+      "file": "02_Category_Spend.png",
+      "sha256": "327f62a45524ba48986c9c839f5292d01656c8f0b5380b346783ca58cbd335a4",
+      "source_capture_sha256": "fcb7dfec8b9f2b8a8c1eba6bcaefd5e294c2e47993540cf765b1b2fe52d6c9da",
+      "crop": [
+        41,
+        161,
+        1357,
+        901
+      ],
+      "source_pbix_sha256": "2bb50cc77527f174882f82aef16d9760c9e175a397a607beb191896ddb9ede76"
+    },
+    {
+      "file": "03_Frequency.png",
+      "sha256": "8bea744183a6cff391a128a5cac345e0ab4969a15a8761405c98bfccb0e3d886",
+      "source_capture_sha256": "4754ea01d524b64189364d77fad37b919dbec91b73311c0561e682b149300da4",
+      "crop": [
+        41,
+        161,
+        1357,
+        901
+      ],
+      "source_pbix_sha256": "2bb50cc77527f174882f82aef16d9760c9e175a397a607beb191896ddb9ede76"
+    },
+    {
+      "file": "04_Refunds.png",
+      "sha256": "3e5032585e2c609f5fb619705f33449ee9c9af097cf75f4793d6ac3be232e8b1",
+      "source_capture_sha256": "1f90ad65de48766b7dd8d7bfa4379a9a0b97e4181b78e4df1692c4e9bd074e74",
+      "crop": [
+        41,
+        161,
+        1357,
+        901
+      ],
+      "source_pbix_sha256": "2bb50cc77527f174882f82aef16d9760c9e175a397a607beb191896ddb9ede76"
+    },
+    {
+      "file": "05_Annual_Limit.png",
+      "sha256": "bb83e495e4207545bc7161cbc63311097050aeb611b7741e1ad64eb2840d54ed",
+      "source_capture_sha256": "35a922772b017d260b0b31a0ac8f77bd8a9d8cabab823391f725bba094c22d81",
+      "crop": [
+        41,
+        161,
+        1357,
+        901
+      ],
+      "source_pbix_sha256": "2bb50cc77527f174882f82aef16d9760c9e175a397a607beb191896ddb9ede76"
+    },
+    {
+      "file": "06_Scatter.png",
+      "sha256": "c59e80daab180f5786703a09807c9c50b2c4b91209957ac5773affc5f8be22a6",
+      "source_capture_sha256": "b06a432b3233644f8d3074425a575cd7ded8b3b72dc990389bc6b848a51292de",
+      "crop": [
+        41,
+        161,
+        1357,
+        901
+      ],
+      "source_pbix_sha256": "2bb50cc77527f174882f82aef16d9760c9e175a397a607beb191896ddb9ede76"
+    },
+    {
+      "file": "07_Procurement.png",
+      "sha256": "83c5b6bea050157aeebe868d71049c843fcf66cd08abfa0804575ae25d65eb1e",
+      "source_capture_sha256": "0492eddf2a06d50b801ede8d6934ed8c1bb0909ef73889f3343786f3ded6369e",
+      "crop": [
+        41,
+        161,
+        1357,
+        901
+      ],
+      "source_pbix_sha256": "2bb50cc77527f174882f82aef16d9760c9e175a397a607beb191896ddb9ede76"
+    },
+    {
+      "file": "08_Spending_Drivers.png",
+      "sha256": "c3925d0fa679bcaf62c95a82ccc935bfc18c74e5608059a678990fc7cabeefbb",
+      "source_capture_sha256": "7aceb1cf90e58c9a7c06e3fdbe626c3e09d695ba8c01d95a727e49ea4f63ddbb",
+      "crop": [
+        41,
+        161,
+        1357,
+        901
+      ],
+      "source_pbix_sha256": "2bb50cc77527f174882f82aef16d9760c9e175a397a607beb191896ddb9ede76"
+    },
+    {
+      "file": "09_Review_Queue.png",
+      "sha256": "c2b1ada2f863bfc180eba9511a601ac76fc0484d78afa652e2b36ed297d37f19",
+      "source_capture_sha256": "842e4aab6bf29a2838ca7f286f9aae1032906ad243fee9853069dff7a6c492da",
+      "crop": [
+        41,
+        161,
+        1357,
+        901
+      ],
+      "source_pbix_sha256": "2bb50cc77527f174882f82aef16d9760c9e175a397a607beb191896ddb9ede76"
+    },
+    {
+      "file": "10_Case_Evidence.png",
+      "sha256": "dcb108c6e168216f5efd456398063ccf667992b64340244cc9621261de41e323",
+      "source_capture_sha256": "b834862548f65c593d9fa40174caac2219c1d7228a24d45b199eeb6b4100ff60",
+      "crop": [
+        41,
+        161,
+        1357,
+        901
+      ],
+      "source_pbix_sha256": "2bb50cc77527f174882f82aef16d9760c9e175a397a607beb191896ddb9ede76"
+    }
+  ],
+  "native_ui_export": {
+    "file": "Native/handoff_33874.csv",
+    "sha256": "e9b89e8564b87cfab0c6ee32a38b1b778a75049d9e1838262f8e8c2fb27c07d2",
+    "method": "Desktop visual More options > Export data; actual local CSV saved and read back.",
+    "rows": 1,
+    "status": "PASS"
+  },
+  "large_native_exports": "facts.csv, review_rows.csv, handoff.csv and model_definition.json are reproducible with export_native_evidence.ps1. Their CSV hashes are in native_checks.json; bulk duplicate copies are not committed."
+}

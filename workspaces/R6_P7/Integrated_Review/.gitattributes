@@ -1,0 +1,8 @@
+# Native CSV export hashes must survive Git checkout without newline conversion.
+Evidence/Native/*.csv -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+*.md text eol=lf
+*.ps1 text eol=lf
+Queries/*.dax text eol=lf
+Evidence/*.json text eol=lf
+Evidence/*.txt text eol=lf
+Evidence/*.csv text eol=lf

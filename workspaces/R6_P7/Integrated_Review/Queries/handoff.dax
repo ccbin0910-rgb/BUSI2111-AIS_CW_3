@@ -1,0 +1,1 @@
+EVALUATE SUMMARIZECOLUMNS('Review cases'[Txn ID],"reason",[Reason to review],"request",[Evidence to request],"next_action",[Next review action])

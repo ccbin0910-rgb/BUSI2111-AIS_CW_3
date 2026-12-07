@@ -1,0 +1,1268 @@
+{
+  "name": "8932007d-2107-4c9a-9bd3-29fc11b4b0c4",
+  "compatibilityLevel": 1606,
+  "createdTimestamp": "2019-08-01T09:56:32.62+08:00",
+  "lastUpdate": "2026-12-07T19:18:29.146667+08:00",
+  "lastSchemaUpdate": "2026-12-03T14:25:22.543333+08:00",
+  "lastProcessed": "2019-08-01T10:00:41.43+08:00",
+  "model": {
+    "culture": "en-US",
+    "dataAccessOptions": {
+      "legacyRedirects": true,
+      "returnErrorValuesAsNull": true
+    },
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "sourceQueryCulture": "en-US",
+    "modifiedTime": "2021-04-10T04:30:33.946667",
+    "structureModifiedTime": "2021-04-10T04:30:33.946667",
+    "tables": [
+      {
+        "name": "TRANSACTIONS",
+        "lineageTag": "52e72dba-178c-4a86-9d9f-aeb02baa91ef",
+        "modifiedTime": "2022-05-10T23:12:50.983333",
+        "structureModifiedTime": "2026-12-07T11:10:58.413333",
+        "columns": [
+          {
+            "type": "rowNumber",
+            "name": "RowNumber-2662979B-1795-4F74-8F37-6A1BA8059B61",
+            "dataType": "int64",
+            "isHidden": true,
+            "isUnique": true,
+            "isKey": true,
+            "isNullable": false,
+            "modifiedTime": "2019-08-01T02:00:36.396667",
+            "structureModifiedTime": "2019-08-01T02:00:36.386667",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2019-08-01T02:00:41.48",
+              "refreshedTime": "2019-08-01T02:00:41.48"
+            }
+          },
+          {
+            "name": "AMOUNT",
+            "dataType": "double",
+            "sourceColumn": "AMOUNT",
+            "formatString": "#,0.00",
+            "lineageTag": "4767254d-bb01-44c4-94d5-263197bfc39b",
+            "summarizeBy": "sum",
+            "modifiedTime": "2022-05-17T22:32:52.396667",
+            "structureModifiedTime": "2023-10-02T00:51:52.046667",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2019-08-01T02:00:41.483333",
+              "refreshedTime": "2019-08-01T02:00:41.483333"
+            },
+            "changedProperties": [
+              {
+                "property": "FormatString"
+              }
+            ],
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic",
+                "modifiedTime": "2019-08-01T02:00:36.623333"
+              }
+            ]
+          },
+          {
+            "name": "CATEGORY",
+            "dataType": "string",
+            "sourceColumn": "CATEGORY",
+            "lineageTag": "3dd47f19-609f-40db-8ec4-3aa592af55b5",
+            "summarizeBy": "none",
+            "modifiedTime": "2022-05-10T23:12:50.983333",
+            "structureModifiedTime": "2019-08-01T02:00:36.62",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2019-08-01T02:00:41.48",
+              "refreshedTime": "2019-08-01T02:00:41.48"
+            },
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic",
+                "modifiedTime": "2019-08-01T02:00:36.623333"
+              }
+            ]
+          },
+          {
+            "name": "COUNTRY",
+            "dataType": "string",
+            "sourceColumn": "COUNTRY",
+            "lineageTag": "ab9f4c70-2690-4928-9535-6689bb7afb98",
+            "summarizeBy": "none",
+            "modifiedTime": "2022-05-10T23:12:50.983333",
+            "structureModifiedTime": "2019-08-01T02:00:36.62",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2019-08-01T02:00:41.48",
+              "refreshedTime": "2019-08-01T02:00:41.48"
+            },
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic",
+                "modifiedTime": "2019-08-01T02:00:36.623333"
+              }
+            ]
+          },
+          {
+            "name": "DATE",
+            "dataType": "dateTime",
+            "sourceColumn": "DATE",
+            "lineageTag": "d32321c7-94ce-4cf5-b798-2a97a69850f9",
+            "summarizeBy": "none",
+            "modifiedTime": "2022-05-10T23:12:50.983333",
+            "structureModifiedTime": "2019-08-01T02:00:36.62",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2019-08-01T02:00:41.48",
+              "refreshedTime": "2019-08-01T02:00:41.48"
+            },
+            "variations": [
+              {
+                "name": "Variation",
+                "relationship": "977ba58a-9529-4ffd-b616-5ccdedd56a37",
+                "defaultHierarchy": {
+                  "table": "LocalDateTable_e03ca898-628b-4ae4-a338-1def64fff02c",
+                  "hierarchy": "Date Hierarchy"
+                },
+                "isDefault": true
+              }
+            ],
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic",
+                "modifiedTime": "2019-08-01T02:00:36.623333"
+              },
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date",
+                "modifiedTime": "2019-08-01T02:00:36.623333"
+              },
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isDateTimeCustom\":true}",
+                "modifiedTime": "2022-05-10T23:12:50.983333"
+              }
+            ]
+          },
+          {
+            "name": "EMPID",
+            "dataType": "string",
+            "sourceColumn": "EMPID",
+            "lineageTag": "aa388975-9f60-47cf-a8fb-1bfe4085e8f3",
+            "summarizeBy": "none",
+            "modifiedTime": "2022-05-24T05:07:14.67",
+            "structureModifiedTime": "2023-10-02T00:51:52.046667",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2022-05-24T05:07:14.683333",
+              "refreshedTime": "2022-05-24T05:07:14.683333"
+            },
+            "changedProperties": [
+              {
+                "property": "DataType"
+              }
+            ],
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic",
+                "modifiedTime": "2019-08-01T02:00:36.623333"
+              }
+            ]
+          },
+          {
+            "name": "MERCHANT",
+            "dataType": "string",
+            "sourceColumn": "MERCHANT",
+            "lineageTag": "c296a95d-4613-47ce-9281-b5e5247f2e43",
+            "summarizeBy": "none",
+            "modifiedTime": "2022-05-10T23:12:50.983333",
+            "structureModifiedTime": "2019-08-01T02:00:36.62",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2019-08-01T02:00:41.513333",
+              "refreshedTime": "2019-08-01T02:00:41.513333"
+            },
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic",
+                "modifiedTime": "2019-08-01T02:00:36.623333"
+              }
+            ]
+          },
+          {
+            "name": "TAX",
+            "dataType": "double",
+            "sourceColumn": "TAX",
+            "formatString": "0.00",
+            "lineageTag": "e5cd56f4-9221-4c00-9d58-50446fe47919",
+            "summarizeBy": "sum",
+            "modifiedTime": "2026-12-01T11:42:43.71",
+            "structureModifiedTime": "2019-08-01T02:00:36.62",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2019-08-01T02:00:41.48",
+              "refreshedTime": "2019-08-01T02:00:41.48"
+            },
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic",
+                "modifiedTime": "2019-08-01T02:00:36.623333"
+              }
+            ]
+          },
+          {
+            "name": "TRANSACTION NUMBER (T#)",
+            "dataType": "string",
+            "sourceColumn": "TRANSACTION NUMBER (T#)",
+            "lineageTag": "dda52331-388f-4a54-bdba-0471c89b0041",
+            "summarizeBy": "none",
+            "modifiedTime": "2022-05-24T05:07:31.73",
+            "structureModifiedTime": "2023-10-02T00:51:52.046667",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2022-05-24T05:07:31.863333",
+              "refreshedTime": "2022-05-24T05:07:31.863333"
+            },
+            "changedProperties": [
+              {
+                "property": "DataType"
+              }
+            ],
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic",
+                "modifiedTime": "2019-08-01T02:00:36.623333"
+              }
+            ]
+          },
+          {
+            "name": "ZIP",
+            "dataType": "string",
+            "sourceColumn": "ZIP",
+            "lineageTag": "f206c756-e1ea-4aa3-af0f-8896a2c88d3f",
+            "summarizeBy": "none",
+            "modifiedTime": "2022-05-10T23:12:50.983333",
+            "structureModifiedTime": "2019-08-01T02:00:36.62",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2019-08-01T02:00:41.486667",
+              "refreshedTime": "2019-08-01T02:00:41.486667"
+            },
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic",
+                "modifiedTime": "2019-08-01T02:00:36.623333"
+              }
+            ]
+          },
+          {
+            "name": "CITY",
+            "dataType": "string",
+            "sourceColumn": "CITY",
+            "lineageTag": "55dc155f-1f9e-4cb1-a36b-467764159694",
+            "summarizeBy": "none",
+            "modifiedTime": "2022-05-10T23:12:50.983333",
+            "structureModifiedTime": "2019-08-01T02:00:36.62",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2019-08-01T02:00:41.486667",
+              "refreshedTime": "2019-08-01T02:00:41.486667"
+            },
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic",
+                "modifiedTime": "2019-08-01T02:00:36.623333"
+              }
+            ]
+          },
+          {
+            "name": "STATE",
+            "dataType": "string",
+            "sourceColumn": "STATE",
+            "lineageTag": "fc60cfbc-6ed3-4585-9a96-f0dcff66e26d",
+            "summarizeBy": "none",
+            "modifiedTime": "2022-05-10T23:12:50.983333",
+            "structureModifiedTime": "2019-08-01T02:00:36.62",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2019-08-01T02:00:41.486667",
+              "refreshedTime": "2019-08-01T02:00:41.486667"
+            },
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic",
+                "modifiedTime": "2019-08-01T02:00:36.623333"
+              }
+            ]
+          },
+          {
+            "type": "calculated",
+            "name": "P7 category label",
+            "dataType": "string",
+            "description": "One-to-one display names for the waterfall. The ledger retains all original merchant category names.",
+            "isHidden": true,
+            "expression": "SWITCH (\n    TRANSACTIONS[CATEGORY],\n    \"AIRLINES\", \"Airlines\",\n    \"HOTELS/MOTELS/INNS/RESORT\", \"Hotels\",\n    \"EATING PLACES, RESTAURANTS\", \"Restaurants\",\n    \"HEARING AIDS-SALES, SERVICE, SUPPLY STORES\", \"Hearing aids\",\n    \"DIRECT MARKETING-OTHER DIRECT MARKETERS/NOT ELSEW.\", \"Direct marketing\",\n    TRANSACTIONS[CATEGORY]\n)",
+            "displayFolder": "P7 spending drivers",
+            "lineageTag": "9840cab2-81a9-4511-8a11-5598e9999d3d",
+            "summarizeBy": "none",
+            "modifiedTime": "2026-12-02T01:49:14.493333",
+            "structureModifiedTime": "2026-12-02T01:48:01.286667",
+            "refreshedTime": "2026-12-02T01:49:14.493333",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2026-12-02T01:49:14.493333",
+              "refreshedTime": "2026-12-02T01:49:14.493333"
+            }
+          },
+          {
+            "type": "calculated",
+            "name": "P7 bridge category",
+            "dataType": "string",
+            "isHidden": true,
+            "expression": "VAR ShortName = TRANSACTIONS[P7 category label]\nRETURN\n    IF (\n        ShortName IN { \"Hearing aids\", \"Direct marketing\", \"Restaurants\", \"Hotels\", \"Airlines\" },\n        ShortName,\n        \"Other categories\"\n    )",
+            "displayFolder": "P7 spending drivers",
+            "lineageTag": "64ffb580-d072-41c8-9cc1-3c827c812d25",
+            "summarizeBy": "none",
+            "modifiedTime": "2026-12-07T11:18:28.983333",
+            "structureModifiedTime": "2026-12-07T11:10:58.413333",
+            "refreshedTime": "2026-12-07T11:10:58.456667",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2026-12-07T11:10:58.456667",
+              "refreshedTime": "2026-12-07T11:10:58.456667"
+            }
+          }
+        ],
+        "partitions": [
+          {
+            "name": "TRANSACTIONS-95a01f8e-9ec1-4203-bcd1-cf2c637e6f58",
+            "mode": "import",
+            "state": "ready",
+            "modifiedTime": "2021-04-10T04:30:33.946667",
+            "refreshedTime": "2019-08-01T02:00:41.43",
+            "source": {
+              "type": "m",
+              "expression": "let\n    Source = Excel.Workbook(File.Contents(\"C:\\Users\\Nadia Schwartz\\Dropbox\\NS-IAE-PCARD CASE\\DATA SETS\\EXCEL\\PCARDDATASET.xlsx\"), null, true),\n    TRANSACTIONS_Sheet = Source{[Item=\"TRANSACTIONS\",Kind=\"Sheet\"]}[Data],\n    #\"Promoted Headers\" = Table.PromoteHeaders(TRANSACTIONS_Sheet, [PromoteAllScalars=true]),\n    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\",{{\"AMOUNT\", type number}, {\"CATEGORY\", type text}, {\"COUNTRY\", type text}, {\"DATE\", type date}, {\"EMPID\", Int64.Type}, {\"MERCHANT\", type text}, {\"TAX\", type number}, {\"TRANSACTION NUMBER (T#)\", Int64.Type}, {\"ZIP\", type text}, {\"CITY\", type text}, {\"STATE\", type text}})\nin\n    #\"Changed Type\""
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "ScatterAverageAmount",
+            "expression": "AVERAGE(TRANSACTIONS[AMOUNT])",
+            "lineageTag": "d86b34cb-6035-4b8e-b7d5-a8afae06d6cb",
+            "dataType": "double",
+            "modifiedTime": "2022-05-10T23:12:50.983333",
+            "structureModifiedTime": "2021-04-10T05:02:47.376667",
+            "annotations": [
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":true}",
+                "modifiedTime": "2022-05-10T23:12:50.983333"
+              }
+            ]
+          },
+          {
+            "name": "ScatterNumberTransactions",
+            "expression": "count(TRANSACTIONS[TRANSACTION NUMBER (T#)])",
+            "formatString": "0",
+            "lineageTag": "9bd5d2ad-ad88-4856-bf94-75dca763e0d9",
+            "dataType": "int64",
+            "modifiedTime": "2022-05-10T23:12:50.983333",
+            "structureModifiedTime": "2021-04-10T05:03:27.626667"
+          },
+          {
+            "name": "Scattersumamount",
+            "expression": "sum(TRANSACTIONS[AMOUNT])",
+            "lineageTag": "3110862f-a642-47fc-859c-809c85cd2d3e",
+            "dataType": "double",
+            "modifiedTime": "2022-05-10T23:12:50.983333",
+            "structureModifiedTime": "2021-04-10T05:10:35.313333",
+            "annotations": [
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":true}",
+                "modifiedTime": "2022-05-10T23:12:50.983333"
+              }
+            ]
+          },
+          {
+            "name": "P7 April net USD",
+            "description": "Net pre-tax bank postings in April 2018 within the current category.",
+            "expression": "CALCULATE (\n    [Scattersumamount],\n    DATESBETWEEN ( TRANSACTIONS[DATE], DATE ( 2018, 4, 1 ), DATE ( 2018, 4, 30 ) )\n)",
+            "formatString": "#,0.00;-#,0.00;0.00",
+            "displayFolder": "P7 spending drivers",
+            "lineageTag": "5cd8f631-2409-4c0e-9623-093e362052cb",
+            "dataType": "double",
+            "modifiedTime": "2026-12-02T01:49:14.466667",
+            "structureModifiedTime": "2026-12-02T01:40:08.316667"
+          },
+          {
+            "name": "P7 June net USD",
+            "description": "Net pre-tax bank postings in June 2018 within the current category.",
+            "expression": "CALCULATE (\n    [Scattersumamount],\n    DATESBETWEEN ( TRANSACTIONS[DATE], DATE ( 2018, 6, 1 ), DATE ( 2018, 6, 30 ) )\n)",
+            "formatString": "#,0.00;-#,0.00;0.00",
+            "displayFolder": "P7 spending drivers",
+            "lineageTag": "dd18cab0-4453-4b71-b922-ec1b36062804",
+            "dataType": "double",
+            "modifiedTime": "2026-12-02T01:49:14.466667",
+            "structureModifiedTime": "2026-12-02T01:40:08.316667"
+          },
+          {
+            "name": "P7 Change USD",
+            "description": "June less April. A missing month counts as zero when the other month has activity.",
+            "expression": "VAR AprilNet = [P7 April net USD]\nVAR JuneNet = [P7 June net USD]\nRETURN\n    IF (\n        NOT ( ISBLANK ( AprilNet ) && ISBLANK ( JuneNet ) ),\n        ROUND ( COALESCE ( JuneNet, 0 ) - COALESCE ( AprilNet, 0 ), 2 )\n    )",
+            "formatString": "#,0.00;-#,0.00;0.00",
+            "displayFolder": "P7 spending drivers",
+            "lineageTag": "824abe2f-ce0e-48a9-8a90-794e032cdffb",
+            "dataType": "double",
+            "modifiedTime": "2026-12-02T01:49:14.466667",
+            "structureModifiedTime": "2026-12-02T01:40:08.316667"
+          },
+          {
+            "name": "P7 Share of net fall",
+            "description": "Category change divided by the change across all merchant categories. Offsetting rises have a negative share of a company fall.",
+            "expression": "DIVIDE (\n    [P7 Change USD],\n    CALCULATE ( [P7 Change USD], REMOVEFILTERS ( TRANSACTIONS[CATEGORY], TRANSACTIONS[P7 category label] ) )\n)",
+            "formatString": "0.00%;-0.00%;0.00%",
+            "displayFolder": "P7 spending drivers",
+            "lineageTag": "2c75875a-8345-4fb7-b0fc-b0f20165e1e4",
+            "dataType": "double",
+            "modifiedTime": "2026-12-02T01:49:14.466667",
+            "structureModifiedTime": "2026-12-02T01:40:08.316667"
+          },
+          {
+            "name": "P7 Gross decreases USD",
+            "description": "Sum of negative category movements. The result is a signed amount.",
+            "expression": "SUMX (\n    FILTER ( VALUES ( TRANSACTIONS[CATEGORY] ), [P7 Change USD] < 0 ),\n    [P7 Change USD]\n)",
+            "formatString": "#,0.00;-#,0.00;0.00",
+            "displayFolder": "P7 spending drivers",
+            "lineageTag": "b05ebd9b-da52-4922-9bc0-1137746b0ebc",
+            "dataType": "double",
+            "modifiedTime": "2026-12-02T01:49:14.466667",
+            "structureModifiedTime": "2026-12-02T01:40:08.316667"
+          },
+          {
+            "name": "P7 Offsetting increases USD",
+            "description": "Sum of positive category movements that offset the decreases.",
+            "expression": "SUMX (\n    FILTER ( VALUES ( TRANSACTIONS[CATEGORY] ), [P7 Change USD] > 0 ),\n    [P7 Change USD]\n)",
+            "formatString": "#,0.00;-#,0.00;0.00",
+            "displayFolder": "P7 spending drivers",
+            "lineageTag": "cf46208d-7dff-4149-88e5-f5cd65e85cca",
+            "dataType": "double",
+            "modifiedTime": "2026-12-02T01:49:14.466667",
+            "structureModifiedTime": "2026-12-02T01:40:08.316667"
+          },
+          {
+            "name": "P7 Top five merchant net USD",
+            "description": "Net pre-tax spend for up to five active statement merchant names in the selected country and posting dates. Amounts are ranked to cents, with merchant name resolving ties.",
+            "expression": "VAR MerchantTotals =\n    ADDCOLUMNS ( VALUES ( TRANSACTIONS[MERCHANT] ), \"@Net\", ROUND ( [Scattersumamount], 2 ) )\nVAR Leaders = TOPN ( 5, MerchantTotals, [@Net], DESC, TRANSACTIONS[MERCHANT], ASC )\nRETURN SUMX ( Leaders, [@Net] )",
+            "formatString": "#,0.00;-#,0.00;0.00",
+            "displayFolder": "P7 merchant review",
+            "lineageTag": "2001f63f-e466-46c2-96d1-fb1aaf470061",
+            "dataType": "double",
+            "modifiedTime": "2026-12-03T05:30:24.286667",
+            "structureModifiedTime": "2026-12-02T02:29:28.156667"
+          },
+          {
+            "name": "P7 Top five merchant share",
+            "description": "Share of scoped signed net spend for the five leading merchant descriptors. Blank when the scoped net is nonpositive.",
+            "expression": "VAR ScopeNet = [Scattersumamount]\nRETURN IF ( ScopeNet > 0, DIVIDE ( [P7 Top five merchant net USD], ScopeNet ) )",
+            "formatString": "0.00%;-0.00%;0.00%",
+            "displayFolder": "P7 merchant review",
+            "lineageTag": "e4251e07-801c-4397-a01d-2c936d00bbe4",
+            "dataType": "double",
+            "modifiedTime": "2026-12-03T05:30:24.286667",
+            "structureModifiedTime": "2026-12-02T02:29:28.156667"
+          },
+          {
+            "name": "P7 Merchant share of scope",
+            "description": "Share of signed net spend within the current country and posting-date selection. Removes only the merchant row filter.",
+            "expression": "VAR ScopeNet = CALCULATE ( [Scattersumamount], REMOVEFILTERS ( TRANSACTIONS[MERCHANT] ) )\nRETURN IF ( ScopeNet > 0, DIVIDE ( [Scattersumamount], ScopeNet ) )",
+            "formatString": "0.00%;-0.00%;0.00%",
+            "displayFolder": "P7 merchant review",
+            "lineageTag": "d9956977-f382-4fa9-88c7-2226541008c5",
+            "dataType": "double",
+            "modifiedTime": "2026-12-03T05:30:24.286667",
+            "structureModifiedTime": "2026-12-02T02:29:28.156667"
+          },
+          {
+            "name": "Total Transactions",
+            "expression": "COUNTROWS ( TRANSACTIONS )",
+            "formatString": "0",
+            "lineageTag": "bcde7e84-544a-4fb7-8cee-8f348d7adfd9",
+            "dataType": "int64",
+            "modifiedTime": "2026-12-03T06:21:14.136667",
+            "structureModifiedTime": "2026-12-03T05:38:17.25"
+          },
+          {
+            "name": "Total Amount Spent",
+            "expression": "SUM ( TRANSACTIONS[AMOUNT] )",
+            "formatString": "#,0.00;-#,0.00;0.00",
+            "lineageTag": "9b6c3664-79bf-468c-8f07-25f28f50cc38",
+            "dataType": "double",
+            "modifiedTime": "2026-12-03T06:21:14.136667",
+            "structureModifiedTime": "2026-12-03T05:38:17.25"
+          },
+          {
+            "name": "Average Amount per Transaction",
+            "expression": "DIVIDE ( [Total Amount Spent], [Total Transactions] )",
+            "formatString": "#,0.00;-#,0.00;0.00",
+            "lineageTag": "ca9079b4-1fb1-4e47-a0e8-a9cb232230b8",
+            "dataType": "double",
+            "modifiedTime": "2026-12-03T06:21:14.136667",
+            "structureModifiedTime": "2026-12-03T05:38:17.25"
+          },
+          {
+            "name": "Total Cardholders",
+            "expression": "DISTINCTCOUNT ( TRANSACTIONS[EMPID] )",
+            "formatString": "0",
+            "lineageTag": "8563eef3-5bfe-4075-800c-cf92cbc63210",
+            "dataType": "int64",
+            "modifiedTime": "2026-12-03T06:21:14.136667",
+            "structureModifiedTime": "2026-12-03T05:38:17.25"
+          },
+          {
+            "name": "FY17_18 Total Spent",
+            "expression": "CALCULATE(SUM('TRANSACTIONS'[AMOUNT]), 'TRANSACTIONS'[DATE] >= DATE(2017,7,1), 'TRANSACTIONS'[DATE] < DATE(2018,7,1))",
+            "formatString": "#,0.00;-#,0.00;0.00",
+            "lineageTag": "9d5a3bca-7504-445b-923a-ea7b2d7c43f8",
+            "dataType": "double",
+            "modifiedTime": "2026-12-03T06:21:14.136667",
+            "structureModifiedTime": "2026-12-03T05:38:17.25"
+          },
+          {
+            "name": "OVERSPENT",
+            "expression": "VAR Spend = [FY17_18 Total Spent] RETURN IF(ISINSCOPE('TRANSACTIONS'[EMPID]) && Spend > 50000, Spend - 50000)",
+            "formatString": "#,0.00;-#,0.00;0.00",
+            "lineageTag": "3a9c2bf2-84da-475d-914a-c0b9a5fa656a",
+            "dataType": "double",
+            "modifiedTime": "2026-12-03T06:21:14.136667",
+            "structureModifiedTime": "2026-12-03T05:38:17.25"
+          },
+          {
+            "name": "Airline Return Transactions",
+            "expression": "VAR N = CALCULATE(COUNTROWS('TRANSACTIONS'), 'TRANSACTIONS'[CATEGORY] = \"AIRLINES\", 'TRANSACTIONS'[AMOUNT] < 0) RETURN IF(ISINSCOPE('TRANSACTIONS'[EMPID]) && N >= 3, N)",
+            "formatString": "0",
+            "lineageTag": "91663ab9-81a0-4891-b73d-6feec7efb9a0",
+            "dataType": "int64",
+            "modifiedTime": "2026-12-03T06:21:14.136667",
+            "structureModifiedTime": "2026-12-03T05:38:17.25"
+          },
+          {
+            "name": "Refund Amount",
+            "expression": "VAR Employee = SELECTEDVALUE('TRANSACTIONS'[EMPID]) VAR Refund = SELECTEDVALUE('TRANSACTIONS'[AMOUNT]) RETURN IF(ISINSCOPE('TRANSACTIONS'[TRANSACTION NUMBER (T#)]) && SELECTEDVALUE('TRANSACTIONS'[CATEGORY]) = \"AIRLINES\" && Refund < 0, VAR N = CALCULATE(COUNTROWS('TRANSACTIONS'), REMOVEFILTERS('TRANSACTIONS'), 'TRANSACTIONS'[EMPID] = Employee, 'TRANSACTIONS'[CATEGORY] = \"AIRLINES\", 'TRANSACTIONS'[AMOUNT] < 0) RETURN IF(N >= 3, Refund))",
+            "formatString": "#,0.00;-#,0.00;0.00",
+            "lineageTag": "0cb971de-0d10-4b62-9a20-aedabaf53cc8",
+            "dataType": "double",
+            "modifiedTime": "2026-12-03T06:21:14.136667",
+            "structureModifiedTime": "2026-12-03T05:38:17.25"
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_NavigationStepName",
+            "value": "Navigation",
+            "modifiedTime": "2021-04-10T04:30:33.946667"
+          },
+          {
+            "name": "PBI_ResultType",
+            "value": "Exception",
+            "modifiedTime": "2021-04-10T04:30:33.946667"
+          }
+        ]
+      },
+      {
+        "name": "DateTableTemplate_91d39a64-758d-46ae-a3bb-8669e76aba59",
+        "isHidden": true,
+        "isPrivate": true,
+        "lineageTag": "d93511d0-77eb-46d5-919f-0726490513ab",
+        "modifiedTime": "2022-05-10T23:12:50.983333",
+        "structureModifiedTime": "2019-08-01T02:00:36.39",
+        "columns": [
+          {
+            "type": "rowNumber",
+            "name": "RowNumber-2662979B-1795-4F74-8F37-6A1BA8059B61",
+            "dataType": "int64",
+            "isHidden": true,
+            "isUnique": true,
+            "isKey": true,
+            "isNullable": false,
+            "modifiedTime": "2019-08-01T02:00:36.396667",
+            "structureModifiedTime": "2019-08-01T02:00:36.39",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2019-08-01T02:00:36.73",
+              "refreshedTime": "2019-08-01T02:00:36.73"
+            }
+          },
+          {
+            "type": "calculatedTableColumn",
+            "name": "Date",
+            "dataType": "dateTime",
+            "isNameInferred": true,
+            "isDataTypeInferred": true,
+            "isHidden": true,
+            "sourceColumn": "[Date]",
+            "lineageTag": "5136b259-4fd7-4734-aaf6-6c39af8255fd",
+            "dataCategory": "PaddedDateTableDates",
+            "summarizeBy": "none",
+            "modifiedTime": "2022-05-10T23:12:50.983333",
+            "structureModifiedTime": "2019-08-01T02:00:36.39",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2019-08-01T02:00:36.73",
+              "refreshedTime": "2019-08-01T02:00:36.73"
+            },
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User",
+                "modifiedTime": "2019-08-01T02:00:36.393333"
+              }
+            ]
+          },
+          {
+            "type": "calculated",
+            "name": "Year",
+            "dataType": "int64",
+            "isDataTypeInferred": true,
+            "isHidden": true,
+            "expression": "YEAR([Date])",
+            "lineageTag": "3fa686b4-8116-4e47-bc81-73008f98070e",
+            "dataCategory": "Years",
+            "summarizeBy": "none",
+            "modifiedTime": "2022-05-10T23:12:50.983333",
+            "structureModifiedTime": "2019-08-01T02:00:36.39",
+            "refreshedTime": "2019-08-01T02:00:36.736667",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2019-08-01T02:00:36.736667",
+              "refreshedTime": "2019-08-01T02:00:36.736667"
+            },
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User",
+                "modifiedTime": "2019-08-01T02:00:36.393333"
+              },
+              {
+                "name": "TemplateId",
+                "value": "Year",
+                "modifiedTime": "2019-08-01T02:00:36.393333"
+              }
+            ]
+          },
+          {
+            "type": "calculated",
+            "name": "MonthNo",
+            "dataType": "int64",
+            "isDataTypeInferred": true,
+            "isHidden": true,
+            "expression": "MONTH([Date])",
+            "lineageTag": "438a4cf4-4be1-4933-bb4b-2abca4b8250a",
+            "dataCategory": "MonthOfYear",
+            "summarizeBy": "none",
+            "modifiedTime": "2022-05-10T23:12:50.983333",
+            "structureModifiedTime": "2019-08-01T02:00:36.39",
+            "refreshedTime": "2019-08-01T02:00:36.733333",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2019-08-01T02:00:36.736667",
+              "refreshedTime": "2019-08-01T02:00:36.736667"
+            },
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User",
+                "modifiedTime": "2019-08-01T02:00:36.393333"
+              },
+              {
+                "name": "TemplateId",
+                "value": "MonthNumber",
+                "modifiedTime": "2019-08-01T02:00:36.393333"
+              }
+            ]
+          },
+          {
+            "type": "calculated",
+            "name": "Month",
+            "dataType": "string",
+            "isDataTypeInferred": true,
+            "isHidden": true,
+            "expression": "FORMAT([Date], \"MMMM\")",
+            "sortByColumn": "MonthNo",
+            "lineageTag": "3c31a60d-e419-4e0b-8533-70f91ae75032",
+            "dataCategory": "Months",
+            "summarizeBy": "none",
+            "modifiedTime": "2022-05-10T23:12:50.983333",
+            "structureModifiedTime": "2019-08-01T02:00:36.39",
+            "refreshedTime": "2019-08-01T02:00:36.736667",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2019-08-01T02:00:36.736667",
+              "refreshedTime": "2019-08-01T02:00:36.736667"
+            },
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User",
+                "modifiedTime": "2019-08-01T02:00:36.393333"
+              },
+              {
+                "name": "TemplateId",
+                "value": "Month",
+                "modifiedTime": "2019-08-01T02:00:36.393333"
+              }
+            ]
+          },
+          {
+            "type": "calculated",
+            "name": "QuarterNo",
+            "dataType": "int64",
+            "isDataTypeInferred": true,
+            "isHidden": true,
+            "expression": "INT(([MonthNo] + 2) / 3)",
+            "lineageTag": "a5c4cb3f-afab-487c-84e0-833e8e2bcfd1",
+            "dataCategory": "QuarterOfYear",
+            "summarizeBy": "none",
+            "modifiedTime": "2022-05-10T23:12:50.983333",
+            "structureModifiedTime": "2019-08-01T02:00:36.39",
+            "refreshedTime": "2019-08-01T02:00:36.736667",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2019-08-01T02:00:36.74",
+              "refreshedTime": "2019-08-01T02:00:36.74"
+            },
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User",
+                "modifiedTime": "2019-08-01T02:00:36.393333"
+              },
+              {
+                "name": "TemplateId",
+                "value": "QuarterNumber",
+                "modifiedTime": "2019-08-01T02:00:36.393333"
+              }
+            ]
+          },
+          {
+            "type": "calculated",
+            "name": "Quarter",
+            "dataType": "string",
+            "isDataTypeInferred": true,
+            "isHidden": true,
+            "expression": "\"Qtr \" & [QuarterNo]",
+            "sortByColumn": "QuarterNo",
+            "lineageTag": "48365232-8069-4771-af47-11771ea4019b",
+            "dataCategory": "Quarters",
+            "summarizeBy": "none",
+            "modifiedTime": "2022-05-10T23:12:50.983333",
+            "structureModifiedTime": "2019-08-01T02:00:36.39",
+            "refreshedTime": "2019-08-01T02:00:36.743333",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2019-08-01T02:00:36.743333",
+              "refreshedTime": "2019-08-01T02:00:36.743333"
+            },
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User",
+                "modifiedTime": "2019-08-01T02:00:36.393333"
+              },
+              {
+                "name": "TemplateId",
+                "value": "Quarter",
+                "modifiedTime": "2019-08-01T02:00:36.393333"
+              }
+            ]
+          },
+          {
+            "type": "calculated",
+            "name": "Day",
+            "dataType": "int64",
+            "isDataTypeInferred": true,
+            "isHidden": true,
+            "expression": "DAY([Date])",
+            "lineageTag": "c6e82d49-10fb-406c-be3c-af71fe542041",
+            "dataCategory": "DayOfMonth",
+            "summarizeBy": "none",
+            "modifiedTime": "2022-05-10T23:12:50.983333",
+            "structureModifiedTime": "2019-08-01T02:00:36.39",
+            "refreshedTime": "2019-08-01T02:00:36.736667",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2019-08-01T02:00:36.736667",
+              "refreshedTime": "2019-08-01T02:00:36.736667"
+            },
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User",
+                "modifiedTime": "2019-08-01T02:00:36.393333"
+              },
+              {
+                "name": "TemplateId",
+                "value": "Day",
+                "modifiedTime": "2019-08-01T02:00:36.393333"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DateTableTemplate_91d39a64-758d-46ae-a3bb-8669e76aba59-f99de47e-527d-416a-84fb-36703f8a4bd3",
+            "mode": "import",
+            "state": "ready",
+            "modifiedTime": "2019-08-01T02:00:36.726667",
+            "refreshedTime": "2019-08-01T02:00:36.726667",
+            "source": {
+              "type": "calculated",
+              "expression": "Calendar(Date(2015,1,1), Date(2015,1,1))"
+            }
+          }
+        ],
+        "hierarchies": [
+          {
+            "name": "Date Hierarchy",
+            "lineageTag": "50b3b6c2-e0f2-47af-bcc0-af5817ef548e",
+            "state": "ready",
+            "modifiedTime": "2022-05-10T23:12:50.983333",
+            "structureModifiedTime": "2019-08-01T02:00:36.393333",
+            "refreshedTime": "2019-08-01T02:00:36.746667",
+            "levels": [
+              {
+                "name": "Year",
+                "ordinal": 0,
+                "column": "Year",
+                "lineageTag": "74ae1990-c78d-46ce-8a89-37828ffc6062",
+                "modifiedTime": "2022-05-10T23:12:50.983333"
+              },
+              {
+                "name": "Quarter",
+                "ordinal": 1,
+                "column": "Quarter",
+                "lineageTag": "6ea510ec-33c3-4ed0-97a3-c0e50c81236b",
+                "modifiedTime": "2022-05-10T23:12:50.983333"
+              },
+              {
+                "name": "Month",
+                "ordinal": 2,
+                "column": "Month",
+                "lineageTag": "a820b719-7597-4b50-941e-11de1b33c159",
+                "modifiedTime": "2022-05-10T23:12:50.983333"
+              },
+              {
+                "name": "Day",
+                "ordinal": 3,
+                "column": "Day",
+                "lineageTag": "297800df-7494-4943-8d2b-fa7ee7f78f8f",
+                "modifiedTime": "2022-05-10T23:12:50.983333"
+              }
+            ],
+            "annotations": [
+              {
+                "name": "TemplateId",
+                "value": "DateHierarchy",
+                "modifiedTime": "2019-08-01T02:00:36.393333"
+              }
+            ]
+          }
+        ],
+        "annotations": [
+          {
+            "name": "__PBI_TemplateDateTable",
+            "value": "true",
+            "modifiedTime": "2019-08-01T02:00:36.393333"
+          },
+          {
+            "name": "DefaultItem",
+            "value": "DateHierarchy",
+            "modifiedTime": "2019-08-01T02:00:36.393333"
+          }
+        ]
+      },
+      {
+        "name": "LocalDateTable_e03ca898-628b-4ae4-a338-1def64fff02c",
+        "isHidden": true,
+        "showAsVariationsOnly": true,
+        "lineageTag": "24fcc0cc-3ef0-48a7-970f-50bd43af8449",
+        "modifiedTime": "2022-05-10T23:12:50.983333",
+        "structureModifiedTime": "2019-08-01T02:00:36.616667",
+        "columns": [
+          {
+            "type": "rowNumber",
+            "name": "RowNumber-2662979B-1795-4F74-8F37-6A1BA8059B61",
+            "dataType": "int64",
+            "isHidden": true,
+            "isUnique": true,
+            "isKey": true,
+            "isNullable": false,
+            "modifiedTime": "2019-08-01T02:00:36.623333",
+            "structureModifiedTime": "2019-08-01T02:00:36.616667",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2019-08-01T02:00:41.493333",
+              "refreshedTime": "2019-08-01T02:00:41.493333"
+            }
+          },
+          {
+            "type": "calculatedTableColumn",
+            "name": "Date",
+            "dataType": "dateTime",
+            "isNameInferred": true,
+            "isDataTypeInferred": true,
+            "isHidden": true,
+            "sourceColumn": "[Date]",
+            "lineageTag": "12361cd2-aaad-42c1-8b35-08138792a93c",
+            "dataCategory": "PaddedDateTableDates",
+            "summarizeBy": "none",
+            "modifiedTime": "2022-05-10T23:12:50.983333",
+            "structureModifiedTime": "2019-08-01T02:00:36.62",
+            "refreshedTime": "1699-12-31T00:00:00",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2019-08-01T02:00:41.493333",
+              "refreshedTime": "2019-08-01T02:00:41.493333"
+            },
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User",
+                "modifiedTime": "2019-08-01T02:00:36.623333"
+              }
+            ]
+          },
+          {
+            "type": "calculated",
+            "name": "Year",
+            "dataType": "int64",
+            "isDataTypeInferred": true,
+            "isHidden": true,
+            "expression": "YEAR([Date])",
+            "lineageTag": "0a2fea5c-85b2-4f64-a479-67d082132613",
+            "dataCategory": "Years",
+            "summarizeBy": "none",
+            "modifiedTime": "2022-05-10T23:12:50.983333",
+            "structureModifiedTime": "2019-08-01T02:00:36.62",
+            "refreshedTime": "2019-08-01T02:00:41.493333",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2019-08-01T02:00:41.496667",
+              "refreshedTime": "2019-08-01T02:00:41.496667"
+            },
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User",
+                "modifiedTime": "2019-08-01T02:00:36.623333"
+              },
+              {
+                "name": "TemplateId",
+                "value": "Year",
+                "modifiedTime": "2019-08-01T02:00:36.623333"
+              }
+            ]
+          },
+          {
+            "type": "calculated",
+            "name": "MonthNo",
+            "dataType": "int64",
+            "isDataTypeInferred": true,
+            "isHidden": true,
+            "expression": "MONTH([Date])",
+            "lineageTag": "6559e9c9-3c28-4e78-b91b-f6d7cbb4c477",
+            "dataCategory": "MonthOfYear",
+            "summarizeBy": "none",
+            "modifiedTime": "2022-05-10T23:12:50.983333",
+            "structureModifiedTime": "2019-08-01T02:00:36.62",
+            "refreshedTime": "2019-08-01T02:00:41.496667",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2019-08-01T02:00:41.496667",
+              "refreshedTime": "2019-08-01T02:00:41.496667"
+            },
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User",
+                "modifiedTime": "2019-08-01T02:00:36.623333"
+              },
+              {
+                "name": "TemplateId",
+                "value": "MonthNumber",
+                "modifiedTime": "2019-08-01T02:00:36.623333"
+              }
+            ]
+          },
+          {
+            "type": "calculated",
+            "name": "Month",
+            "dataType": "string",
+            "isDataTypeInferred": true,
+            "isHidden": true,
+            "expression": "FORMAT([Date], \"MMMM\")",
+            "sortByColumn": "MonthNo",
+            "lineageTag": "97d7443a-742b-46e1-8962-b928d08436bb",
+            "dataCategory": "Months",
+            "summarizeBy": "none",
+            "modifiedTime": "2022-05-10T23:12:50.983333",
+            "structureModifiedTime": "2019-08-01T02:00:36.62",
+            "refreshedTime": "2019-08-01T02:00:41.496667",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2019-08-01T02:00:41.496667",
+              "refreshedTime": "2019-08-01T02:00:41.496667"
+            },
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User",
+                "modifiedTime": "2019-08-01T02:00:36.623333"
+              },
+              {
+                "name": "TemplateId",
+                "value": "Month",
+                "modifiedTime": "2019-08-01T02:00:36.623333"
+              }
+            ]
+          },
+          {
+            "type": "calculated",
+            "name": "QuarterNo",
+            "dataType": "int64",
+            "isDataTypeInferred": true,
+            "isHidden": true,
+            "expression": "INT(([MonthNo] + 2) / 3)",
+            "lineageTag": "ff6f4739-c881-4379-8014-f25751760dad",
+            "dataCategory": "QuarterOfYear",
+            "summarizeBy": "none",
+            "modifiedTime": "2022-05-10T23:12:50.983333",
+            "structureModifiedTime": "2019-08-01T02:00:36.62",
+            "refreshedTime": "2019-08-01T02:00:41.496667",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2019-08-01T02:00:41.496667",
+              "refreshedTime": "2019-08-01T02:00:41.496667"
+            },
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User",
+                "modifiedTime": "2019-08-01T02:00:36.623333"
+              },
+              {
+                "name": "TemplateId",
+                "value": "QuarterNumber",
+                "modifiedTime": "2019-08-01T02:00:36.623333"
+              }
+            ]
+          },
+          {
+            "type": "calculated",
+            "name": "Quarter",
+            "dataType": "string",
+            "isDataTypeInferred": true,
+            "isHidden": true,
+            "expression": "\"Qtr \" & [QuarterNo]",
+            "sortByColumn": "QuarterNo",
+            "lineageTag": "3d0ac4fd-0b80-423a-a26b-1512259eac36",
+            "dataCategory": "Quarters",
+            "summarizeBy": "none",
+            "modifiedTime": "2022-05-10T23:12:50.983333",
+            "structureModifiedTime": "2019-08-01T02:00:36.62",
+            "refreshedTime": "2019-08-01T02:00:41.496667",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2019-08-01T02:00:41.5",
+              "refreshedTime": "2019-08-01T02:00:41.5"
+            },
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User",
+                "modifiedTime": "2019-08-01T02:00:36.623333"
+              },
+              {
+                "name": "TemplateId",
+                "value": "Quarter",
+                "modifiedTime": "2019-08-01T02:00:36.623333"
+              }
+            ]
+          },
+          {
+            "type": "calculated",
+            "name": "Day",
+            "dataType": "int64",
+            "isDataTypeInferred": true,
+            "isHidden": true,
+            "expression": "DAY([Date])",
+            "lineageTag": "a3a7dab2-d95c-4a12-83a1-1b86738663b2",
+            "dataCategory": "DayOfMonth",
+            "summarizeBy": "none",
+            "modifiedTime": "2022-05-10T23:12:50.983333",
+            "structureModifiedTime": "2019-08-01T02:00:36.62",
+            "refreshedTime": "2019-08-01T02:00:41.496667",
+            "attributeHierarchy": {
+              "state": "ready",
+              "modifiedTime": "2019-08-01T02:00:41.496667",
+              "refreshedTime": "2019-08-01T02:00:41.496667"
+            },
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User",
+                "modifiedTime": "2019-08-01T02:00:36.623333"
+              },
+              {
+                "name": "TemplateId",
+                "value": "Day",
+                "modifiedTime": "2019-08-01T02:00:36.623333"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "LocalDateTable_e03ca898-628b-4ae4-a338-1def64fff02c-88596c20-91d5-4f2e-8677-d90cc0d4b64c",
+            "mode": "import",
+            "state": "ready",
+            "modifiedTime": "2019-08-01T02:00:41.49",
+            "refreshedTime": "2019-08-01T02:00:41.49",
+            "source": {
+              "type": "calculated",
+              "expression": "Calendar(Date(Year(MIN('TRANSACTIONS'[DATE])), 1, 1), Date(Year(MAX('TRANSACTIONS'[DATE])), 12, 31))"
+            }
+          }
+        ],
+        "hierarchies": [
+          {
+            "name": "Date Hierarchy",
+            "lineageTag": "34a08801-3705-4369-9dce-cbee8ae716d1",
+            "state": "ready",
+            "modifiedTime": "2022-05-10T23:12:50.983333",
+            "structureModifiedTime": "2019-08-01T02:00:36.62",
+            "refreshedTime": "2019-08-01T02:00:41.503333",
+            "levels": [
+              {
+                "name": "Year",
+                "ordinal": 0,
+                "column": "Year",
+                "lineageTag": "7a80a87d-e36a-45e0-b024-553a5eecb29b",
+                "modifiedTime": "2022-05-10T23:12:50.983333"
+              },
+              {
+                "name": "Quarter",
+                "ordinal": 1,
+                "column": "Quarter",
+                "lineageTag": "619a2ff8-e94c-450b-ada8-6bc01f0eb487",
+                "modifiedTime": "2022-05-10T23:12:50.983333"
+              },
+              {
+                "name": "Month",
+                "ordinal": 2,
+                "column": "Month",
+                "lineageTag": "07607cf9-f235-4521-84de-616ca48921b5",
+                "modifiedTime": "2022-05-10T23:12:50.983333"
+              },
+              {
+                "name": "Day",
+                "ordinal": 3,
+                "column": "Day",
+                "lineageTag": "26055629-e94c-46d5-9daf-c8e5e1ca7da7",
+                "modifiedTime": "2022-05-10T23:12:50.983333"
+              }
+            ],
+            "annotations": [
+              {
+                "name": "TemplateId",
+                "value": "DateHierarchy",
+                "modifiedTime": "2019-08-01T02:00:36.623333"
+              }
+            ]
+          }
+        ],
+        "annotations": [
+          {
+            "name": "__PBI_LocalDateTable",
+            "value": "true",
+            "modifiedTime": "2019-08-01T02:00:36.623333"
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "977ba58a-9529-4ffd-b616-5ccdedd56a37",
+        "fromTable": "TRANSACTIONS",
+        "fromColumn": "DATE",
+        "toTable": "LocalDateTable_e03ca898-628b-4ae4-a338-1def64fff02c",
+        "toColumn": "Date",
+        "joinOnDateBehavior": "datePartOnly",
+        "state": "ready",
+        "modifiedTime": "2019-08-01T02:00:41.503333",
+        "refreshedTime": "2019-08-01T02:00:41.503333"
+      }
+    ],
+    "cultures": [
+      {
+        "name": "en-US",
+        "modifiedTime": "2019-08-01T01:56:32.723333",
+        "structureModifiedTime": "2026-12-01T11:37:01.06",
+        "linguisticMetadata": {
+          "content": {
+            "Version": "1.0.0",
+            "Language": "en-US"
+          },
+          "contentType": "json",
+          "modifiedTime": "2026-12-03T06:25:22.636667"
+        }
+      }
+    ],
+    "annotations": [
+      {
+        "name": "__PBI_TimeIntelligenceEnabled",
+        "value": "1",
+        "modifiedTime": "2019-08-01T02:00:36.393333"
+      },
+      {
+        "name": "PBI_QueryOrder",
+        "value": "[\"TRANSACTIONS\"]",
+        "modifiedTime": "2021-04-10T04:30:33.946667"
+      },
+      {
+        "name": "PBI_ProTooling",
+        "value": "[\"DaxQueryView_Desktop\",\"DevMode\"]",
+        "modifiedTime": "2026-12-03T06:21:14.136667"
+      }
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "status": "PASS",
+  "pbix_sha256": "2bb50cc77527f174882f82aef16d9760c9e175a397a607beb191896ddb9ede76",
+  "tested_copy_sha256": "2bb50cc77527f174882f82aef16d9760c9e175a397a607beb191896ddb9ede76",
+  "model_sha256": "7d378ae53bb76540f20b8b2470f727f56935d08504733380fca84e37b97cd81b",
+  "original_source": {
+    "rows": 49008,
+    "source_fields": 11,
+    "categories": 220,
+    "canonical_sha256": "81cfa0721f6c8098661e1ce9ce6c95ce8dedb5e192c729dddd016ed914c77694"
+  },
+  "original_measures_preserved": 20,
+  "review_projection_rows": 49008,
+  "handoff_rows_checked": 49008,
+  "category_rows_checked": 220,
+  "threshold_cases": 20,
+  "refund_cases": 898,
+  "duplicate_groups": 1241,
+  "duplicate_postings": 3862,
+  "date_range": {
+    "postings": "11305",
+    "net_usd": "1549787.16",
+    "top_five": "126774.6",
+    "share": "0.08180129715360399"
+  },
+  "lenses": {
+    "All signals": 4848,
+    "Potential duplicates": 3862,
+    "Credits": 898,
+    "Above threshold": 88
+  },
+  "native_export_files": {
+    "categories.csv": "96bf60fabce120acb47fe0bcdf187d0c60e7a8c847e1632a09e6de64b31253ca",
+    "coverage.csv": "b703950d3e146a19e15b6adf5990e453e98f0623fbf2db19ef3fe51263baa7c1",
+    "facts.csv": "df61faea00eb8d50631ad6fe1ddd1851fd8b10a6b4575e164b8c4b6c16436f4b",
+    "handoff.csv": "38788e098bee893b56abf8ad38f9ad50cbc7e4ab38c73073470bccd19750f59b",
+    "lenses.csv": "e3954f84334dec61e9fd6a39caa332e386e59371461ce8e97d3306775429084b",
+    "peers.csv": "c239f2a53b98ed409820f158857dc2846103b070ee93f1b658d405d98185dfa1",
+    "ranges.csv": "e9efb16fbc248e18317826cd021ffac49ac3efaadd9be305dcdf4f22d03c814d",
+    "refund.csv": "9c42d546859b81d992db35f7505a699e49342a341b2ec84359853a1f32fb38ff",
+    "review_rows.csv": "4d786be00c5da903e8fa0a16381cce53b3069ff6ec6522dff42c3baaadd1000e",
+    "threshold.csv": "ecbd90fe328abc49a2fac0d89a6d2870d914d380b558ee67e8accf7ec83508d2"
+  }
+}

@@ -1,0 +1,37 @@
+[
+  {
+    "file": "04 Power BI 视觉模块插件/Timeline/Timeline.pbix",
+    "sha256": "323e51053c816eadf46a38c46da10efcc5f2463f9329d40a8f8e319d4548280e",
+    "method": "Read PBIX Report/Layout and visual configuration"
+  },
+  {
+    "file": "01 Power BI 可视化视觉对象和demo/UltimateWaterfall1.0.2.1.0.2.0.pbix",
+    "sha256": "4f34ca3b2943f6b307628640a0149640eb7f9389d9fda47b639b46b5a1343fee",
+    "method": "Read PBIX Report/Layout and visual configuration"
+  },
+  {
+    "file": "Power BI_数据可视化/课件/5.2报告的筛选设置.pbix",
+    "sha256": "c10588803aa89ffb6e2830c7201faee680480a24fa3597e8448d61bf0a662dd7",
+    "method": "Read PBIX Report/Layout and visual configuration"
+  },
+  {
+    "file": "Power BI_数据可视化/课件/5.3报告的格式设置.pbix",
+    "sha256": "8c612ac69d76ea75a5729ef3d5ee0ebd0d21c0203cfc0d46494bd8cc0e67e1c6",
+    "method": "Read PBIX Report/Layout and visual configuration"
+  },
+  {
+    "file": "Power BI_数据可视化/课件/5.4编辑交互.pbix",
+    "sha256": "d02852badcc3700512a3a8f20c805c91d590ec5eb3764ed8392a36cb2a5b7d44",
+    "method": "Read PBIX Report/Layout and visual configuration"
+  },
+  {
+    "file": "Power BI_数据可视化/课件/5.5设置报告的钻取.pbix",
+    "sha256": "f05459dda4cf854ba51ad78fad1b267bc12173a99c65729e865d35b3e44bc5b0",
+    "method": "Read PBIX Report/Layout and visual configuration"
+  },
+  {
+    "file": "04 Power BI 视觉模块插件/Bullet Chart by OKViz/bulletchart-sample.pbix",
+    "sha256": "caaa5afc3ee65cd7a15b58ebc0f7536173da6b0f48397e1262d8e1d44a079577",
+    "method": "Read PBIX Report/Layout and visual configuration"
+  }
+]

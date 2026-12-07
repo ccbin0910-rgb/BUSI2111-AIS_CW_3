@@ -1,0 +1,1 @@
+EVALUATE SUMMARIZECOLUMNS(TRANSACTIONS[CATEGORY],"postings",[ScatterNumberTransactions],"net_usd",[Scattersumamount],"average_usd",[ScatterAverageAmount])

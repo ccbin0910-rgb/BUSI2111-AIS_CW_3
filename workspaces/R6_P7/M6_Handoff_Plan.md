@@ -1,5 +1,9 @@
 # M6 发起的 Problem 7 双页交接计划
 
+**当前批次为全文件增强候选。** 请 M2、M7、M8 直接执行 [Integrated_Review/Handoff.md](Integrated_Review/Handoff.md)，以该计划同提交的 PBIX 及 SHA-256 锁定输入。交接覆盖新增五项审查功能和全文件视觉更新；旧版回执不自动覆盖本版。接收方在各自角色目录写回执及 SQL，经本人确认推送。
+
+## 归档 · 12 月 7 日 v3 英文显示
+
 **当前批次为 [v3_P7.pbix](v3_P7.pbix)**，输入、哈希、验收数值和接收文件位置见[英文画布验收与分工](P7_v3_English_Display_Receipt.md#handoff-through-the-repository)。M2 复算六组金额，M7 迁入英文分组列及标签，M8 在第二台 Windows 复点。请将回执及 SQL 直接写回各自角色分支。原有 v2 的增量复核继续有效。
 
 ## 归档 · 12 月 7 日 v2 交接

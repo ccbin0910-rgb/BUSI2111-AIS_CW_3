@@ -1,0 +1,1 @@
+EVALUATE SELECTCOLUMNS('Review cases',"Txn ID",[Txn ID],"Employee",[Employee],"Posted",[Posted],"Merchant",[Merchant],"Signed USD",[Signed USD],"Copies",[Copies])

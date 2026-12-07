@@ -1,0 +1,1 @@
+EVALUATE ROW("facts",COUNTROWS(TRANSACTIONS),"cases",COUNTROWS('Review cases'),"unique",DISTINCTCOUNT('Review cases'[Txn ID]),"duplicates",COUNTROWS(FILTER('Review cases','Review cases'[Copies]>1)),"credits",COUNTROWS(FILTER('Review cases','Review cases'[Signed USD]<0)),"months",DISTINCTCOUNT(TRANSACTIONS[Posting batch]))

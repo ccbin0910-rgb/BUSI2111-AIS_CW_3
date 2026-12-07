@@ -1,0 +1,75 @@
+{
+  "status": "PASS",
+  "pbix_sha256": "2bb50cc77527f174882f82aef16d9760c9e175a397a607beb191896ddb9ede76",
+  "model_sha256": "7d378ae53bb76540f20b8b2470f727f56935d08504733380fca84e37b97cd81b",
+  "pages": [
+    {
+      "page": "Problem 1",
+      "visuals": 8,
+      "textbox_words": 9
+    },
+    {
+      "page": "Problem 2",
+      "visuals": 4,
+      "textbox_words": 12
+    },
+    {
+      "page": "Problem 3",
+      "visuals": 4,
+      "textbox_words": 12
+    },
+    {
+      "page": "Problem 4",
+      "visuals": 4,
+      "textbox_words": 10
+    },
+    {
+      "page": "Problem 5",
+      "visuals": 4,
+      "textbox_words": 13
+    },
+    {
+      "page": "Problem 6 Analysis",
+      "visuals": 2,
+      "textbox_words": 245
+    },
+    {
+      "page": "Problem 7 Dashboard 1",
+      "visuals": 19,
+      "textbox_words": 191
+    },
+    {
+      "page": "Problem 7 Dashboard 2",
+      "visuals": 13,
+      "textbox_words": 186
+    },
+    {
+      "page": "Review queue",
+      "visuals": 13,
+      "textbox_words": 110
+    },
+    {
+      "page": "Case evidence",
+      "visuals": 12,
+      "textbox_words": 95
+    }
+  ],
+  "visuals": 83,
+  "visual_types": {
+    "cardVisual": 4,
+    "textbox": 16,
+    "actionButton": 12,
+    "lineChart": 2,
+    "donutChart": 2,
+    "tableEx": 15,
+    "clusteredBarChart": 6,
+    "scatterChart": 1,
+    "slicer": 4,
+    "card": 20,
+    "waterfallChart": 1
+  },
+  "hover_help": 83,
+  "english_total_labels": 9,
+  "p6_words": 245,
+  "p7_including_review_words": 582
+}

@@ -1,0 +1,1 @@
+EVALUATE CALCULATETABLE(SUMMARIZECOLUMNS('Review cases'[Txn ID], "candidates",[Candidate charges], "suggested_id",[Suggested charge ID], "residual",[Uncredited USD], "days",[Days earlier]),'Review cases'[Signed USD]<0)

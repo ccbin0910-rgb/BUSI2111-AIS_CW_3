@@ -1,0 +1,47 @@
+Checked 2026-12-07 Asia/Shanghai
+
+Repository rules
+Command: ['C:\\Users\\33478\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'scripts/verify_cw3_repo.py', '--strict-warnings', '--pbix', 'workspaces/R6_P7/Integrated_Review/GroupNo_dataanalytics_Enhanced_Candidate.pbix']
+Exit: 0
+[PASS] moodle_originals_sha256: All 12 Moodle original files match source_manifest.json SHA-256 and byte size.
+[PASS] sql_handoff_logs: Validated 20 SQL log file(s) (20 row(s)) against schema.sql.
+[PASS] markdown_relative_links: Verified 318 relative link(s) across 34 markdown file(s) (0 broken).
+[PASS] pbix_no_maps:Assignment_3/Group Project Assignment 3 - POWER BI FILE.pbix: 0 map visuals across 8 page(s).
+[PASS] pbix_p6_scatter_filter:Assignment_3/Group Project Assignment 3 - POWER BI FILE.pbix: Problem 6 scatterChart retains ScatterNumberTransactions >= 100 filter.
+[INFO] pbix_d3_usa_filter:Assignment_3/Group Project Assignment 3 - POWER BI FILE.pbix: Page filter COUNTRY='USA' present on: Problem 7 (if needed) (D3 requires explicit verification/handling).
+[PASS] pbix_word_limit:Assignment_3/Group Project Assignment 3 - POWER BI FILE.pbix: Problem 6/7 textbox <= 600 words (placeholder-only / no custom prose yet).
+[PASS] pbix_no_maps:workspaces/R6_P7/Integrated_Review/GroupNo_dataanalytics_Enhanced_Candidate.pbix: 0 map visuals across 10 page(s).
+[PASS] pbix_p6_scatter_filter:workspaces/R6_P7/Integrated_Review/GroupNo_dataanalytics_Enhanced_Candidate.pbix: Problem 6 scatterChart retains ScatterNumberTransactions >= 100 filter.
+[PASS] pbix_word_limit:workspaces/R6_P7/Integrated_Review/GroupNo_dataanalytics_Enhanced_Candidate.pbix: Problem 6/7 textbox <= 600 words (Problem 6 Analysis=245w, Problem 7 Dashboard 1=191w, Problem 7 Dashboard 2=186w, Problem 7 combined=377w).
+[PASS] pbix_no_maps:workspaces/R6_P7/v1_P7.pbix: 0 map visuals across 8 page(s).
+[PASS] pbix_p6_scatter_filter:workspaces/R6_P7/v1_P7.pbix: Problem 6 scatterChart retains ScatterNumberTransactions >= 100 filter.
+[PASS] pbix_word_limit:workspaces/R6_P7/v1_P7.pbix: Problem 6/7 textbox <= 600 words (Problem 7 Dashboard 1=162w, Problem 7 Dashboard 2=171w, Problem 7 combined=333w).
+[PASS] pbix_no_maps:workspaces/R6_P7/v2_P7.pbix: 0 map visuals across 8 page(s).
+[PASS] pbix_p6_scatter_filter:workspaces/R6_P7/v2_P7.pbix: Problem 6 scatterChart retains ScatterNumberTransactions >= 100 filter.
+[PASS] pbix_word_limit:workspaces/R6_P7/v2_P7.pbix: Problem 6/7 textbox <= 600 words (Problem 6 Analysis=245w, Problem 7 Dashboard 1=192w, Problem 7 Dashboard 2=186w, Problem 7 combined=378w).
+[PASS] pbix_no_maps:workspaces/R6_P7/v3_P7.pbix: 0 map visuals across 8 page(s).
+[PASS] pbix_p6_scatter_filter:workspaces/R6_P7/v3_P7.pbix: Problem 6 scatterChart retains ScatterNumberTransactions >= 100 filter.
+[PASS] pbix_word_limit:workspaces/R6_P7/v3_P7.pbix: Problem 6/7 textbox <= 600 words (Problem 6 Analysis=245w, Problem 7 Dashboard 1=192w, Problem 7 Dashboard 2=186w, Problem 7 combined=378w).
+[INFO] p6_p7_narrative_drafts: No P6_P7_Narratives*.md draft in workspaces/ yet (checked when Member 2 adds draft).
+[PASS] thinking_boundary_purity: 05_AI思考约束边界_课程对齐Prompt.md contains 0 CW1/CW2 rule terms.
+[PASS] gitignore_rules: All required local cache/archive ignore rules present.
+
+Summary: 22 checks | FAIL=0 | WARN=0
+
+
+SQL handoff log validation
+Command: ['C:\\Users\\33478\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'handoff_logs/query_logs.py', '--check', '--summary']
+Exit: 0
+[OK] Validated 20 SQL handoff log entries against schema.sql.
+[OK] Updated handoff_cache.sqlite3 and LOG_SUMMARY.md.
+
+
+Tracked diff whitespace
+Command: ['git', '-c', 'core.safecrlf=false', 'diff', '--check']
+Exit: 0
+
+Native CSV preservation
+PASS: all eight CSV exports have identical git hash-object filtered/unfiltered hashes. Seven query export SHA-256 values match native_checks.json; the UI export is bound to capture_manifest.json.
+
+Publication package
+PASS: staged paths are exactly the 51 authorised files in the M6 directory and two new SQL entries. Staged PBIX and all eight native CSV exports are byte-identical to tested files. Staged diff whitespace check passes. The scoped attributes preserve native CSV CRLF and recognise CR-at-EOL while retaining ordinary whitespace checks.

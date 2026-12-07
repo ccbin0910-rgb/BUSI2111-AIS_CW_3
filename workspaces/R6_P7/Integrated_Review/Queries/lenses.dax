@@ -1,0 +1,1 @@
+EVALUATE SUMMARIZECOLUMNS('Review lens'[Lens],"rows",[Queue count])

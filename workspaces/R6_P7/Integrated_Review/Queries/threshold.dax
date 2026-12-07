@@ -1,0 +1,1 @@
+EVALUATE SUMMARIZECOLUMNS('Review threshold'[Value],"charges",[Charge count above],"employees",[Employees above],"charge_usd",[Charge USD above],"queue",[Queue count])

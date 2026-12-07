@@ -1,5 +1,9 @@
 # 成员六交付回执 · Problem 7 采购卡支出分析
 
+**当前增强候选见 [Integrated_Review](Integrated_Review/README.md)。** 本轮按成员授权优化全文件视觉，并实现审查清单、疑似重复、退款候选、门槛模拟和 CSV 交接。P7 两页保持左图右文，恢复日期滑块与 21 个月批次图，第二页加入正额/贷记对照。共 10 页、83 项英文帮助；M6 本机已实测，M2/M7/M8 待本版回执。[候选 PBIX](Integrated_Review/GroupNo_dataanalytics_Enhanced_Candidate.pbix) · [测试与方法](Integrated_Review/Validation_and_Methods.md) · [本轮仓库交接](Integrated_Review/Handoff.md)
+
+## 归档 · 12 月 7 日 v3 英文显示
+
 **当前交付为 [v3_P7.pbix](v3_P7.pbix)。** 第 7、8 页在中文 Power BI Desktop 中也显示英文合计、国家选项和瀑布图标签。其他 150 个类别在四月至六月合计减少 $23,051.36，点选该组可查看两个端点的入账明细。M7 集成时须一并迁入新的英文分组列。 [采购集中度](Evidence/66_v3_Procurement_EN.png) · [支出变动](Evidence/67_v3_Spending_EN.png) · [本轮实测和 M2、M7、M8 交接](P7_v3_English_Display_Receipt.md)
 
 ## 归档 · v2 分析更新
