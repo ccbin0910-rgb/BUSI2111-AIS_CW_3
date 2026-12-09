@@ -1,0 +1,166 @@
+// ============================================================================
+// BUSI2111 Assignment 3 - Optional Advanced Critical Thinking DAX Measures Pack
+// ============================================================================
+// Purpose:
+//   Strictly additive measures & calculated columns for optional Desktop/Tabular
+//   model adoption. ZERO changes to existing baseline measures (Problem 1-7,
+//   Scatter*, OVERSPENT, FY17_18 Total Spent, Airline Return Transactions).
+//
+// Verified against: M1 frozen TRANSACTIONS_full.csv (49,008 rows, 2017-03-01..2018-11-30)
+// ============================================================================
+
+// ----------------------------------------------------------------------------
+// 1. TAX LEAKAGE & NON-PROFIT DATA INTEGRITY AUDIT (Activates unused TAX col)
+// ----------------------------------------------------------------------------
+Total Tax Paid =
+SUM ( TRANSACTIONS[TAX] )
+// Expected full-period value: $30,284.84 across 7,636 positive-tax postings
+
+Tax Charged Postings =
+CALCULATE ( COUNTROWS ( TRANSACTIONS ), TRANSACTIONS[TAX] > 0 )
+// Expected: 7,636
+
+Effective Tax Rate % =
+DIVIDE ( SUM ( TRANSACTIONS[TAX] ), SUM ( TRANSACTIONS[AMOUNT] ) )
+// Note: Overall 0.44%; Utilities category = 48.95% on taxed rows; AZ = 47.00%
+
+Extreme Tax Anomaly Count =
+CALCULATE (
+    COUNTROWS ( TRANSACTIONS ),
+    FILTER (
+        TRANSACTIONS,
+        TRANSACTIONS[AMOUNT] > 0
+            && TRANSACTIONS[TAX] > 0
+            && DIVIDE ( TRANSACTIONS[TAX], TRANSACTIONS[AMOUNT] ) > 0.15
+    )
+)
+// Expected: 189 postings (>15% effective tax); includes 11 rows TAX=AMOUNT (100%)
+// and 5 rows TAX>AMOUNT (133%-292%, all REPUBLIC SERVICES TRAS in AZ)
+
+// ----------------------------------------------------------------------------
+// 2. FY18-19 LIVE RUN-RATE CAP-BREACH EARLY WARNING (Predictive Preventive Control)
+//    Observed FY18-19 window: 2018-07-01 to 2018-11-30 (5 full months)
+//    Assumption disclosed: Linear 12/5 run-rate projection; subject to seasonality
+// ----------------------------------------------------------------------------
+FY18_19 5M YTD Spend =
+CALCULATE (
+    SUM ( TRANSACTIONS[AMOUNT] ),
+    DATESBETWEEN ( TRANSACTIONS[DATE], DATE ( 2018, 7, 1 ), DATE ( 2018, 11, 30 ) )
+)
+// Expected full company: $1,629,347.34 across 11,828 postings / 334 cardholders
+
+FY18_19 Projected Annual Spend =
+VAR _YTD = [FY18_19 5M YTD Spend]
+RETURN
+    IF ( NOT ISBLANK ( _YTD ), _YTD * ( 12 / 5 ) )
+
+FY18_19 Cap Risk Status =
+VAR _YTD = [FY18_19 5M YTD Spend]
+VAR _Proj = [FY18_19 Projected Annual Spend]
+RETURN
+    SWITCH (
+        TRUE (),
+        ISBLANK ( _YTD ), BLANK (),
+        _YTD > 50000, "1 · Already Breached (> $50k in 5M)",
+        _YTD >= 45000, "2 · Imminent Breach ($45k-$50k in 5M)",
+        _Proj > 50000, "3 · On Pace to Breach (Run-Rate > $50k)",
+        "4 · Within Pace"
+    )
+// Expected counts across 334 active FY18-19 cardholders:
+//   Already Breached: 2 (EMPID 190 = $80,635.28; EMPID 22 = $69,242.36)
+//   Imminent Breach:  1 (EMPID 195 = $49,288.91)
+//   On Pace to Breach: 5 (EMPID 328, 270, 280, 90, 362) -> 8 total (6 NEW vs FY17-18!)
+
+// ----------------------------------------------------------------------------
+// 3. NORMALIZED VENDOR BRAND CONSOLIDATION (Optional Calculated Column on TRANSACTIONS)
+//    Uncovers 506 fragmented Amazon statement names ($279,514.29 > United $250,446.68!)
+// ----------------------------------------------------------------------------
+/* Calculated Column on TRANSACTIONS:
+Vendor Brand Family =
+VAR _M = UPPER ( TRANSACTIONS[MERCHANT] )
+RETURN
+    SWITCH (
+        TRUE (),
+        CONTAINSSTRING ( _M, "AMAZON" ) || CONTAINSSTRING ( _M, "AMZN" ), "AMAZON (506 Statement Names)",
+        CONTAINSSTRING ( _M, "UNITED AIR" ), "UNITED AIRLINES",
+        CONTAINSSTRING ( _M, "AMERICAN AIR" ), "AMERICAN AIRLINES",
+        CONTAINSSTRING ( _M, "HILTON" ) || CONTAINSSTRING ( _M, "HAMPTON INN" ) || CONTAINSSTRING ( _M, "DOUBLETREE" ) || CONTAINSSTRING ( _M, "EMBASSY SUITES" ) || CONTAINSSTRING ( _M, "HOMEWOOD" ), "HILTON GROUP",
+        CONTAINSSTRING ( _M, "MARRIOTT" ) || CONTAINSSTRING ( _M, "COURTYARD" ) || CONTAINSSTRING ( _M, "FAIRFIELD INN" ) || CONTAINSSTRING ( _M, "SPRINGHILL" ) || CONTAINSSTRING ( _M, "RESIDENCE INN" ), "MARRIOTT GROUP",
+        TRANSACTIONS[MERCHANT]
+    )
+*/
+
+// ----------------------------------------------------------------------------
+// 4. SAME-DAY SPLIT-PURCHASE / BATCHING BLIND-SPOT MEASURE
+//    Detects same Employee + Date + Merchant where EVERY posting <= $2,500
+//    yet combined same-day total > $2,500 (131 groups, $629,794.43 company-wide!)
+// ----------------------------------------------------------------------------
+Same-Day Split Groups (> $2.5k, Each <= $2.5k) =
+VAR _DayBuckets =
+    FILTER (
+        SUMMARIZE (
+            FILTER ( TRANSACTIONS, TRANSACTIONS[AMOUNT] > 0 ),
+            TRANSACTIONS[EMPID],
+            TRANSACTIONS[DATE],
+            TRANSACTIONS[MERCHANT],
+            "_Cnt", COUNTROWS ( TRANSACTIONS ),
+            "_Max", MAX ( TRANSACTIONS[AMOUNT] ),
+            "_Sum", SUM ( TRANSACTIONS[AMOUNT] )
+        ),
+        [_Cnt] >= 2 && [_Max] <= 2500 && [_Sum] > 2500
+    )
+RETURN
+    COUNTROWS ( _DayBuckets )
+
+// ----------------------------------------------------------------------------
+// 5. REFUND MATCHING UPGRADE (Fixes M6's 118 Same-Day Missed Refunds!)
+//    Change TRANSACTIONS[DATE] < Dt  -->  TRANSACTIONS[DATE] <= Dt
+//    Recovers all 20 of Problem 4 EMPID 348's 2018-01-17 SAS credits against
+//    the 40 same-day +$297.36 SAS charges!
+// ----------------------------------------------------------------------------
+Candidate Charges (Incl Same-Day 0-365d) =
+VAR SelectedID = SELECTEDVALUE ( 'Review cases'[Txn ID] )
+VAR Amt = SELECTEDVALUE ( 'Review cases'[Signed USD] )
+VAR Emp = SELECTEDVALUE ( 'Review cases'[Employee] )
+VAR Shop = SELECTEDVALUE ( 'Review cases'[Merchant] )
+VAR Dt = SELECTEDVALUE ( 'Review cases'[Posted] )
+RETURN
+    IF (
+        NOT ISBLANK ( SelectedID ) && Amt < 0,
+        COALESCE (
+            COUNTROWS (
+                FILTER (
+                    ALL ( TRANSACTIONS ),
+                    TRANSACTIONS[EMPID] = Emp
+                        && TRANSACTIONS[MERCHANT] = Shop
+                        && TRANSACTIONS[DATE] <= Dt
+                        && TRANSACTIONS[DATE] >= Dt - 365
+                        && ROUND ( TRANSACTIONS[AMOUNT], 2 ) >= ROUND ( -Amt, 2 )
+                )
+            ),
+            0
+        )
+    )
+
+// ----------------------------------------------------------------------------
+// 6. BENFORD'S LAW FIRST-DIGIT FORENSIC SCREENING (Optional Calculated Table/Column)
+//    Full dataset MAD = 0.00541 (Nigrini Close Conformity: 0.000-0.006)
+// ----------------------------------------------------------------------------
+/* Calculated Column on TRANSACTIONS:
+Leading Digit =
+VAR _Amt = TRANSACTIONS[AMOUNT]
+VAR _Scaled = IF ( _Amt > 0, _Amt * POWER ( 10, 6 - INT ( LOG10 ( _Amt ) ) ) )
+RETURN
+    IF ( _Amt > 0, VALUE ( LEFT ( FORMAT ( _Scaled, "0" ), 1 ) ), BLANK () )
+*/
+
+Benford Expected % =
+VAR _D = SELECTEDVALUE ( TRANSACTIONS[Leading Digit] )
+RETURN
+    IF ( NOT ISBLANK ( _D ) && _D >= 1 && _D <= 9, LOG10 ( 1 + DIVIDE ( 1, _D ) ) )
+
+Benford Observed % =
+VAR _PosAll = CALCULATE ( COUNTROWS ( TRANSACTIONS ), ALL ( TRANSACTIONS[Leading Digit] ), TRANSACTIONS[AMOUNT] > 0 )
+VAR _PosDig = CALCULATE ( COUNTROWS ( TRANSACTIONS ), TRANSACTIONS[AMOUNT] > 0 )
+RETURN
+    DIVIDE ( _PosDig, _PosAll )

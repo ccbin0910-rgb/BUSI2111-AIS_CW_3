@@ -1,0 +1,1317 @@
+{
+  "global": {
+    "rows": 49008,
+    "unique_tids": 49008,
+    "total_amount": "6876303.63",
+    "total_tax": "30284.84",
+    "total_with_tax": "6906588.47",
+    "avg_amount": "140.31",
+    "cardholders": 464,
+    "min_date": "2017-03-01",
+    "max_date": "2018-11-30",
+    "zero_amount_rows": 2
+  },
+  "p4_qualified": {
+    "198": 3,
+    "348": 20,
+    "362": 6
+  },
+  "p5_over_50k": [
+    [
+      190,
+      "190484.79",
+      "140484.79"
+    ],
+    [
+      327,
+      "86372.71",
+      "36372.71"
+    ],
+    [
+      46,
+      "72779.30",
+      "22779.30"
+    ],
+    [
+      77,
+      "64971.42",
+      "14971.42"
+    ],
+    [
+      308,
+      "64947.32",
+      "14947.32"
+    ],
+    [
+      66,
+      "61398.04",
+      "11398.04"
+    ],
+    [
+      12,
+      "60031.32",
+      "10031.32"
+    ],
+    [
+      270,
+      "52077.08",
+      "2077.08"
+    ],
+    [
+      158,
+      "52020.93",
+      "2020.93"
+    ],
+    [
+      141,
+      "51917.47",
+      "1917.47"
+    ]
+  ],
+  "p5_fy1718_rows": 27919,
+  "p5_total_spent_of_over": "757000.38",
+  "p5_total_overspent": "257000.38",
+  "p6_category_count": 70,
+  "r4_m2_audit": {
+    "above_2500_count": 88,
+    "above_2500_employees": 53,
+    "above_2500_usd": "369834.50",
+    "dup_groups": 1241,
+    "dup_postings": 3862,
+    "credits_count": 898,
+    "overlap_above2500_and_dup": 0,
+    "overlap_above2500_and_dup_tids": [],
+    "union_distinct_2500": 4848,
+    "naive_sum_2500": 4848,
+    "refund_covering_matches_1_365d": 688,
+    "refund_exact_matches_1_365d": 257,
+    "refund_unmatched_1_365d": 210,
+    "refund_same_day_missed_by_1_365d": 118,
+    "thresholds": [
+      {
+        "threshold": 500,
+        "charges_above": 3181,
+        "employees_above": 366,
+        "usd_above": "3264963.31",
+        "overlap_with_dups": 339,
+        "union_distinct": 7602,
+        "naive_sum": 7941
+      },
+      {
+        "threshold": 1000,
+        "charges_above": 1048,
+        "employees_above": 232,
+        "usd_above": "1770462.81",
+        "overlap_with_dups": 125,
+        "union_distinct": 5683,
+        "naive_sum": 5808
+      },
+      {
+        "threshold": 1500,
+        "charges_above": 434,
+        "employees_above": 155,
+        "usd_above": "1005038.59",
+        "overlap_with_dups": 28,
+        "union_distinct": 5166,
+        "naive_sum": 5194
+      },
+      {
+        "threshold": 2000,
+        "charges_above": 142,
+        "employees_above": 76,
+        "usd_above": "491246.76",
+        "overlap_with_dups": 5,
+        "union_distinct": 4897,
+        "naive_sum": 4902
+      },
+      {
+        "threshold": 2500,
+        "charges_above": 88,
+        "employees_above": 53,
+        "usd_above": "369834.50",
+        "overlap_with_dups": 0,
+        "union_distinct": 4848,
+        "naive_sum": 4848
+      },
+      {
+        "threshold": 3000,
+        "charges_above": 58,
+        "employees_above": 39,
+        "usd_above": "287129.91",
+        "overlap_with_dups": 0,
+        "union_distinct": 4818,
+        "naive_sum": 4818
+      },
+      {
+        "threshold": 3500,
+        "charges_above": 42,
+        "employees_above": 33,
+        "usd_above": "235227.81",
+        "overlap_with_dups": 0,
+        "union_distinct": 4802,
+        "naive_sum": 4802
+      },
+      {
+        "threshold": 4000,
+        "charges_above": 33,
+        "employees_above": 27,
+        "usd_above": "200865.60",
+        "overlap_with_dups": 0,
+        "union_distinct": 4793,
+        "naive_sum": 4793
+      },
+      {
+        "threshold": 4500,
+        "charges_above": 30,
+        "employees_above": 26,
+        "usd_above": "188371.68",
+        "overlap_with_dups": 0,
+        "union_distinct": 4790,
+        "naive_sum": 4790
+      },
+      {
+        "threshold": 5000,
+        "charges_above": 15,
+        "employees_above": 15,
+        "usd_above": "117077.35",
+        "overlap_with_dups": 0,
+        "union_distinct": 4775,
+        "naive_sum": 4775
+      },
+      {
+        "threshold": 5500,
+        "charges_above": 10,
+        "employees_above": 10,
+        "usd_above": "91056.38",
+        "overlap_with_dups": 0,
+        "union_distinct": 4770,
+        "naive_sum": 4770
+      },
+      {
+        "threshold": 6000,
+        "charges_above": 9,
+        "employees_above": 9,
+        "usd_above": "85316.53",
+        "overlap_with_dups": 0,
+        "union_distinct": 4769,
+        "naive_sum": 4769
+      },
+      {
+        "threshold": 6500,
+        "charges_above": 8,
+        "employees_above": 8,
+        "usd_above": "79056.85",
+        "overlap_with_dups": 0,
+        "union_distinct": 4768,
+        "naive_sum": 4768
+      },
+      {
+        "threshold": 7000,
+        "charges_above": 7,
+        "employees_above": 7,
+        "usd_above": "72220.81",
+        "overlap_with_dups": 0,
+        "union_distinct": 4767,
+        "naive_sum": 4767
+      },
+      {
+        "threshold": 7500,
+        "charges_above": 5,
+        "employees_above": 5,
+        "usd_above": "57884.50",
+        "overlap_with_dups": 0,
+        "union_distinct": 4765,
+        "naive_sum": 4765
+      },
+      {
+        "threshold": 8000,
+        "charges_above": 4,
+        "employees_above": 4,
+        "usd_above": "50074.93",
+        "overlap_with_dups": 0,
+        "union_distinct": 4764,
+        "naive_sum": 4764
+      },
+      {
+        "threshold": 8500,
+        "charges_above": 4,
+        "employees_above": 4,
+        "usd_above": "50074.93",
+        "overlap_with_dups": 0,
+        "union_distinct": 4764,
+        "naive_sum": 4764
+      },
+      {
+        "threshold": 9000,
+        "charges_above": 3,
+        "employees_above": 3,
+        "usd_above": "41150.0",
+        "overlap_with_dups": 0,
+        "union_distinct": 4763,
+        "naive_sum": 4763
+      },
+      {
+        "threshold": 9500,
+        "charges_above": 3,
+        "employees_above": 3,
+        "usd_above": "41150.0",
+        "overlap_with_dups": 0,
+        "union_distinct": 4763,
+        "naive_sum": 4763
+      },
+      {
+        "threshold": 10000,
+        "charges_above": 3,
+        "employees_above": 3,
+        "usd_above": "41150.0",
+        "overlap_with_dups": 0,
+        "union_distinct": 4763,
+        "naive_sum": 4763
+      }
+    ]
+  },
+  "r5_critical_thinking_discoveries": {
+    "tax_audit": {
+      "total_tax_usd": "30284.84",
+      "positive_tax_postings": 7636,
+      "negative_tax_postings": 55,
+      "effective_tax_rate_overall_pct": 0.44,
+      "top_tax_states": [
+        [
+          "IL",
+          5142,
+          18176.09,
+          289011.56,
+          6.29
+        ],
+        [
+          "AZ",
+          79,
+          7528.72,
+          16018.59,
+          47.0
+        ],
+        [
+          "WA",
+          786,
+          4074.29,
+          71918.59,
+          5.67
+        ],
+        [
+          "NA",
+          24,
+          1580.48,
+          4387.87,
+          36.02
+        ],
+        [
+          "IA",
+          285,
+          1459.05,
+          24291.8,
+          6.01
+        ],
+        [
+          "MA",
+          57,
+          1009.61,
+          20263.83,
+          4.98
+        ],
+        [
+          "CA",
+          197,
+          971.39,
+          13907.02,
+          6.98
+        ],
+        [
+          "VA",
+          28,
+          631.08,
+          12485.24,
+          5.05
+        ],
+        [
+          "MN",
+          92,
+          582.81,
+          9026.47,
+          6.46
+        ],
+        [
+          "FL",
+          104,
+          537.93,
+          9497.8,
+          5.66
+        ]
+      ],
+      "top_tax_categories": [
+        [
+          "UTLTS-ELCTRC, GAS, HEATING OIL, SANITARY, WATER",
+          48,
+          7469.36,
+          15258.95,
+          48.95
+        ],
+        [
+          "BOOK STORES",
+          790,
+          4004.44,
+          71977.49,
+          5.56
+        ],
+        [
+          "GROCERY STORES, SUPERMARKETS",
+          1640,
+          3597.45,
+          84762.22,
+          4.24
+        ],
+        [
+          "FAST FOOD RESTAURANTS",
+          880,
+          2708.04,
+          39358.03,
+          6.88
+        ],
+        [
+          "FUEL DISPENSER, AUTOMATED",
+          1108,
+          2429.54,
+          31432.33,
+          7.73
+        ],
+        [
+          "PLUMBING AND HEATING EQUIPMENT",
+          227,
+          1556.65,
+          36076.99,
+          4.31
+        ],
+        [
+          "ELECTRONIC SALES",
+          104,
+          1371.13,
+          19151.39,
+          7.16
+        ],
+        [
+          "EATING PLACES, RESTAURANTS",
+          333,
+          1338.39,
+          15338.47,
+          8.73
+        ],
+        [
+          "INDUSTRIAL SUPPLIES NOT ELSEWHERE CLASSIFIED",
+          41,
+          1173.72,
+          13667.24,
+          8.59
+        ],
+        [
+          "HOME SUPPLY WAREHOUSE STORES",
+          198,
+          1040.38,
+          13936.96,
+          7.46
+        ]
+      ],
+      "high_tax_rate_over_15pct_count": 189,
+      "high_tax_rate_samples": [
+        [
+          25225,
+          "2018-02-01",
+          327,
+          "REPUBLIC SERVICES TRAS",
+          "AZ",
+          69.3,
+          202.6,
+          292.35
+        ],
+        [
+          30324,
+          "2018-04-04",
+          327,
+          "REPUBLIC SERVICES TRAS",
+          "AZ",
+          233.3,
+          509.79,
+          218.51
+        ],
+        [
+          47168,
+          "2018-11-06",
+          328,
+          "REPUBLIC SERVICES TRAS",
+          "AZ",
+          226.66,
+          389.89,
+          172.02
+        ],
+        [
+          28272,
+          "2018-03-08",
+          327,
+          "REPUBLIC SERVICES TRAS",
+          "AZ",
+          183.7,
+          255.32,
+          138.99
+        ],
+        [
+          21279,
+          "2017-11-30",
+          327,
+          "REPUBLIC SERVICES TRAS",
+          "AZ",
+          183.7,
+          244.85,
+          133.29
+        ],
+        [
+          16738,
+          "2017-10-09",
+          201,
+          "PILCHUCK SCHOOL",
+          "WA",
+          81.85,
+          81.85,
+          100.0
+        ],
+        [
+          37278,
+          "2018-07-02",
+          341,
+          "MARIAS GARDEN FAMILY R",
+          "MI",
+          26.65,
+          26.65,
+          100.0
+        ],
+        [
+          6730,
+          "2017-05-23",
+          106,
+          "USA BLUE BOOK",
+          "IL",
+          422.38,
+          422.38,
+          100.0
+        ],
+        [
+          11423,
+          "2017-08-07",
+          110,
+          "THE COLONY STORE.",
+          "IL",
+          77.13,
+          77.13,
+          100.0
+        ],
+        [
+          43301,
+          "2018-09-24",
+          191,
+          "RIVER VALLEY TURF INC",
+          "IL",
+          54.97,
+          54.97,
+          100.0
+        ]
+      ]
+    },
+    "split_purchase_structuring": {
+      "same_day_same_emp_merchant_each_le2500_sum_gt2500_groups": 131,
+      "same_day_same_emp_merchant_each_le2500_sum_gt2500_total_usd": 629794.43,
+      "top_split_2500": [
+        [
+          308,
+          "2018-04-19",
+          "UNITED AIRLINES",
+          51,
+          1449.81,
+          73940.31,
+          [
+            31661,
+            31662,
+            31663,
+            31664,
+            31665,
+            31666,
+            31667,
+            31668,
+            31669,
+            31670,
+            31671,
+            31672,
+            31673,
+            31674,
+            31675,
+            31676,
+            31677,
+            31678,
+            31679,
+            31680,
+            31681,
+            31682,
+            31683,
+            31684,
+            31685,
+            31686,
+            31687,
+            31688,
+            31689,
+            31690,
+            31691,
+            31692,
+            31693,
+            31694,
+            31695,
+            31696,
+            31697,
+            31698,
+            31699,
+            31700,
+            31701,
+            31702,
+            31703,
+            31704,
+            31705,
+            31706,
+            31707,
+            31708,
+            31709,
+            31710,
+            31711
+          ]
+        ],
+        [
+          421,
+          "2017-04-21",
+          "AMERICAN AIRLINES",
+          36,
+          1158.96,
+          31723.06,
+          [
+            4321,
+            4317,
+            4318,
+            4319,
+            4320,
+            4314,
+            4315,
+            4316,
+            4304,
+            4305,
+            4306,
+            4307,
+            4308,
+            4309,
+            4310,
+            4311,
+            4312,
+            4313,
+            4296,
+            4297,
+            4298,
+            4299,
+            4300,
+            4301,
+            4302,
+            4303,
+            4286,
+            4287,
+            4288,
+            4289,
+            4290,
+            4291,
+            4292,
+            4293,
+            4294,
+            4295
+          ]
+        ],
+        [
+          30,
+          "2017-04-20",
+          "UNITED AIRLINES",
+          17,
+          1272.66,
+          20362.56,
+          [
+            4246,
+            4247,
+            4248,
+            4249,
+            4250,
+            4251,
+            4252,
+            4253,
+            4254,
+            4255,
+            4256,
+            4257,
+            4258,
+            4259,
+            4260,
+            4245,
+            4244
+          ]
+        ],
+        [
+          328,
+          "2018-06-25",
+          "REPUBLIC SERVICES TRAS",
+          32,
+          1063.76,
+          12565.88,
+          [
+            36784,
+            36783,
+            36780,
+            36781,
+            36782,
+            36779,
+            36777,
+            36775,
+            36774,
+            36773,
+            36772,
+            36771,
+            36770,
+            36769,
+            36768,
+            36766,
+            36765,
+            36764,
+            36762,
+            36761,
+            36760,
+            36757,
+            36758,
+            36759,
+            36755,
+            36756,
+            36754,
+            36753,
+            36778,
+            36776,
+            36767,
+            36763
+          ]
+        ],
+        [
+          348,
+          "2018-01-17",
+          "SCANDINAVIAN AIRLINE SYSTEM (SAS)",
+          40,
+          297.36,
+          11894.4,
+          [
+            24012,
+            24013,
+            24014,
+            24015,
+            24016,
+            24017,
+            24018,
+            24019,
+            24020,
+            24021,
+            24022,
+            24023,
+            24024,
+            24025,
+            24026,
+            24027,
+            24028,
+            24029,
+            24030,
+            24031,
+            24032,
+            24033,
+            24034,
+            24035,
+            24036,
+            24037,
+            24038,
+            24039,
+            24040,
+            24041,
+            24042,
+            24043,
+            24044,
+            24045,
+            24046,
+            24047,
+            24048,
+            24049,
+            24050,
+            24051
+          ]
+        ],
+        [
+          404,
+          "2017-11-09",
+          "UNITED AIRLINES",
+          8,
+          1392.36,
+          11138.88,
+          [
+            19669,
+            19670,
+            19671,
+            19672,
+            19673,
+            19674,
+            19675,
+            19676
+          ]
+        ],
+        [
+          190,
+          "2018-05-14",
+          "TRUGREEN LP *5744",
+          31,
+          2402.26,
+          8666.08,
+          [
+            33874,
+            33875,
+            33876,
+            33873,
+            33870,
+            33871,
+            33872,
+            33869,
+            33868,
+            33864,
+            33865,
+            33866,
+            33867,
+            33861,
+            33862,
+            33863,
+            33859,
+            33860,
+            33851,
+            33852,
+            33853,
+            33854,
+            33855,
+            33856,
+            33857,
+            33858,
+            33846,
+            33847,
+            33848,
+            33849,
+            33850
+          ]
+        ],
+        [
+          181,
+          "2017-07-27",
+          "UNITED AIRLINES",
+          21,
+          482.05,
+          8575.05,
+          [
+            10689,
+            10669,
+            10670,
+            10671,
+            10672,
+            10673,
+            10674,
+            10675,
+            10676,
+            10677,
+            10678,
+            10679,
+            10680,
+            10681,
+            10682,
+            10683,
+            10684,
+            10685,
+            10686,
+            10687,
+            10688
+          ]
+        ],
+        [
+          205,
+          "2017-12-26",
+          "SOUTHWEST AIRLINES",
+          30,
+          277.8,
+          8076.4,
+          [
+            22904,
+            22905,
+            22906,
+            22907,
+            22908,
+            22909,
+            22910,
+            22911,
+            22912,
+            22913,
+            22914,
+            22915,
+            22916,
+            22917,
+            22918,
+            22919,
+            22920,
+            22921,
+            22922,
+            22923,
+            22924,
+            22925,
+            22926,
+            22927,
+            22928,
+            22929,
+            22930,
+            22931,
+            22932,
+            22903
+          ]
+        ],
+        [
+          158,
+          "2017-09-11",
+          "CELEBRATION RIVER CR",
+          4,
+          2000.0,
+          7612.5,
+          [
+            13929,
+            13930,
+            13931,
+            13928
+          ]
+        ],
+        [
+          160,
+          "2017-11-14",
+          "ALASKA AIRLINES INC.",
+          20,
+          376.11,
+          7522.2,
+          [
+            20025,
+            20026,
+            20027,
+            20028,
+            20029,
+            20030,
+            20031,
+            20032,
+            20033,
+            20034,
+            20035,
+            20036,
+            20037,
+            20038,
+            20039,
+            20040,
+            20041,
+            20042,
+            20043,
+            20044
+          ]
+        ],
+        [
+          198,
+          "2018-05-14",
+          "UNITED AIRLINES",
+          4,
+          1879.91,
+          7519.64,
+          [
+            33884,
+            33885,
+            33886,
+            33887
+          ]
+        ],
+        [
+          21,
+          "2017-04-12",
+          "UNITED AIRLINES",
+          15,
+          460.35,
+          6905.25,
+          [
+            3698,
+            3699,
+            3700,
+            3701,
+            3702,
+            3703,
+            3704,
+            3705,
+            3706,
+            3707,
+            3708,
+            3709,
+            3710,
+            3711,
+            3712
+          ]
+        ],
+        [
+          328,
+          "2018-11-08",
+          "REPUBLIC SERVICES TRAS",
+          14,
+          1015.49,
+          6639.62,
+          [
+            47396,
+            47395,
+            47394,
+            47391,
+            47390,
+            47389,
+            47388,
+            47387,
+            47386,
+            47384,
+            47383,
+            47393,
+            47392,
+            47385
+          ]
+        ],
+        [
+          73,
+          "2017-08-18",
+          "TAM AIRLINES - TAM",
+          28,
+          212.59,
+          5952.52,
+          [
+            12282,
+            12283,
+            12284,
+            12285,
+            12286,
+            12287,
+            12288,
+            12289,
+            12290,
+            12291,
+            12292,
+            12293,
+            12294,
+            12295,
+            12296,
+            12297,
+            12298,
+            12299,
+            12300,
+            12301,
+            12302,
+            12303,
+            12304,
+            12305,
+            12306,
+            12307,
+            12308,
+            12309
+          ]
+        ]
+      ],
+      "same_day_each_le1000_sum_gt1000_groups": 294,
+      "band_950_to_999": 129,
+      "band_1000_to_1049": 104,
+      "band_2400_to_2499": 14,
+      "band_2500_to_2599": 8
+    },
+    "fy1819_early_warning_pace": {
+      "fy1819_5m_rows": 11828,
+      "projected_over_50k_count": 8,
+      "new_entrants_not_over_in_fy1718": 6,
+      "projected_list": [
+        {
+          "empid": 190,
+          "fy1819_5m_ytd": 80635.28,
+          "projected_12m": 193524.67,
+          "projected_overspent": 143524.67,
+          "fy1718_actual": 190484.79,
+          "was_fy1718_over": true
+        },
+        {
+          "empid": 22,
+          "fy1819_5m_ytd": 69242.36,
+          "projected_12m": 166181.66,
+          "projected_overspent": 116181.66,
+          "fy1718_actual": 0.0,
+          "was_fy1718_over": false
+        },
+        {
+          "empid": 195,
+          "fy1819_5m_ytd": 49288.91,
+          "projected_12m": 118293.38,
+          "projected_overspent": 68293.38,
+          "fy1718_actual": 29756.05,
+          "was_fy1718_over": false
+        },
+        {
+          "empid": 328,
+          "fy1819_5m_ytd": 36939.26,
+          "projected_12m": 88654.22,
+          "projected_overspent": 38654.22,
+          "fy1718_actual": 13051.88,
+          "was_fy1718_over": false
+        },
+        {
+          "empid": 270,
+          "fy1819_5m_ytd": 32162.08,
+          "projected_12m": 77188.99,
+          "projected_overspent": 27188.99,
+          "fy1718_actual": 52077.08,
+          "was_fy1718_over": true
+        },
+        {
+          "empid": 280,
+          "fy1819_5m_ytd": 22000.61,
+          "projected_12m": 52801.46,
+          "projected_overspent": 2801.46,
+          "fy1718_actual": 26664.03,
+          "was_fy1718_over": false
+        },
+        {
+          "empid": 90,
+          "fy1819_5m_ytd": 21107.58,
+          "projected_12m": 50658.19,
+          "projected_overspent": 658.19,
+          "fy1718_actual": 12807.3,
+          "was_fy1718_over": false
+        },
+        {
+          "empid": 362,
+          "fy1819_5m_ytd": 20901.52,
+          "projected_12m": 50163.65,
+          "projected_overspent": 163.65,
+          "fy1718_actual": 42005.64,
+          "was_fy1718_over": false
+        }
+      ],
+      "fy1718_nearmiss_40k_50k": [
+        [
+          126,
+          47753.43
+        ],
+        [
+          362,
+          42005.64
+        ]
+      ]
+    },
+    "benford_law": {
+      "positive_postings": 48108,
+      "mad": 0.00541,
+      "digits": [
+        {
+          "digit": 1,
+          "count": 14324,
+          "observed_pct": 29.77,
+          "expected_pct": 30.1,
+          "diff_pp": -0.33
+        },
+        {
+          "digit": 2,
+          "count": 9298,
+          "observed_pct": 19.33,
+          "expected_pct": 17.61,
+          "diff_pp": 1.72
+        },
+        {
+          "digit": 3,
+          "count": 6036,
+          "observed_pct": 12.55,
+          "expected_pct": 12.49,
+          "diff_pp": 0.05
+        },
+        {
+          "digit": 4,
+          "count": 4826,
+          "observed_pct": 10.03,
+          "expected_pct": 9.69,
+          "diff_pp": 0.34
+        },
+        {
+          "digit": 5,
+          "count": 3638,
+          "observed_pct": 7.56,
+          "expected_pct": 7.92,
+          "diff_pp": -0.36
+        },
+        {
+          "digit": 6,
+          "count": 2851,
+          "observed_pct": 5.93,
+          "expected_pct": 6.69,
+          "diff_pp": -0.77
+        },
+        {
+          "digit": 7,
+          "count": 2599,
+          "observed_pct": 5.4,
+          "expected_pct": 5.8,
+          "diff_pp": -0.4
+        },
+        {
+          "digit": 8,
+          "count": 2179,
+          "observed_pct": 4.53,
+          "expected_pct": 5.12,
+          "diff_pp": -0.59
+        },
+        {
+          "digit": 9,
+          "count": 2357,
+          "observed_pct": 4.9,
+          "expected_pct": 4.58,
+          "diff_pp": 0.32
+        }
+      ]
+    },
+    "vendor_fragmentation": {
+      "AMAZON_FAMILY": {
+        "distinct_statement_names": 506,
+        "txns": 3864,
+        "net_usd": 279514.29,
+        "sample_names": [
+          "AMAZON DIGITAL SERVICE",
+          "AMAZON DIGITAL SVCS",
+          "AMAZON EU",
+          "AMAZON MKTPLACE PMTS",
+          "AMAZON PRIME",
+          "AMAZON SERVICES-KINDLE"
+        ]
+      },
+      "UNITED_AIRLINES_FAMILY": {
+        "distinct_statement_names": 1,
+        "txns": 548,
+        "net_usd": 250446.68,
+        "sample_names": [
+          "UNITED AIRLINES"
+        ]
+      },
+      "HILTON_FAMILY": {
+        "distinct_statement_names": 38,
+        "txns": 446,
+        "net_usd": 119006.9,
+        "sample_names": [
+          "32364 - CHICAGO HILTON",
+          "ABM PARKING HILTON LOT",
+          "DOUBLETREE",
+          "DOUBLETREE 350 FIRST",
+          "DOUBLETREE BY HILTN DM",
+          "DOUBLETREE FOOD/BEVERA"
+        ]
+      },
+      "AMERICAN_AIRLINES_FAMILY": {
+        "distinct_statement_names": 2,
+        "txns": 348,
+        "net_usd": 113871.65,
+        "sample_names": [
+          "AMERICAN AIRLINE INC.",
+          "AMERICAN AIRLINES"
+        ]
+      },
+      "MARRIOTT_FAMILY": {
+        "distinct_statement_names": 12,
+        "txns": 275,
+        "net_usd": 89310.73,
+        "sample_names": [
+          "AC MARRIOTT CHICAGO D/",
+          "COURTYARD BY MARRIOTT",
+          "COURTYARD MARRIOTT SAN",
+          "FAIRFIELD INN",
+          "HOTEL JW MARRIOTT / AM",
+          "JW MARRIOTT INDY FB"
+        ]
+      },
+      "WALMART_FAMILY": {
+        "distinct_statement_names": 70,
+        "txns": 675,
+        "net_usd": 46568.12,
+        "sample_names": [
+          "MURPHY5528ATWALMART",
+          "MURPHY5773ATWALMART",
+          "MURPHY6850ATWALMART",
+          "MURPHY6923ATWALMART",
+          "MURPHY6962ATWALMART",
+          "MURPHY6973ATWALMART"
+        ]
+      },
+      "LOWES_FAMILY": {
+        "distinct_statement_names": 5,
+        "txns": 266,
+        "net_usd": 24317.11,
+        "sample_names": [
+          "LOWES #00057*",
+          "LOWES #00104*",
+          "LOWES #00107*",
+          "LOWES #02503*",
+          "MARLOWES BAR"
+        ]
+      },
+      "HOME_DEPOT_FAMILY": {
+        "distinct_statement_names": 2,
+        "txns": 94,
+        "net_usd": 6945.26,
+        "sample_names": [
+          "THE HOME DEPOT #2111",
+          "THE HOME DEPOT 2111"
+        ]
+      }
+    },
+    "day_of_week": {
+      "Mon": {
+        "txns": 18051,
+        "net_usd": 2195929.31
+      },
+      "Tue": {
+        "txns": 6289,
+        "net_usd": 916626.0
+      },
+      "Wed": {
+        "txns": 7619,
+        "net_usd": 1115548.51
+      },
+      "Thu": {
+        "txns": 8416,
+        "net_usd": 1351628.59
+      },
+      "Fri": {
+        "txns": 8633,
+        "net_usd": 1296571.22
+      },
+      "Sat": {
+        "txns": 0,
+        "net_usd": 0.0
+      },
+      "Sun": {
+        "txns": 0,
+        "net_usd": 0.0
+      }
+    },
+    "cardholder_concentration": {
+      "top10_share_pct": 16.34,
+      "top20_share_pct": 25.34,
+      "top10pct_46_emps_share_pct": 42.14
+    }
+  }
+}
