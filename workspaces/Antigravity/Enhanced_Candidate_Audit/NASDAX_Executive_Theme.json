@@ -1,0 +1,153 @@
+{
+  "name": "NASDAX P-Card Executive Theme",
+  "dataColors": [
+    "#193C50",
+    "#11696A",
+    "#C88A2E",
+    "#9F4428",
+    "#3B7EA1",
+    "#5B8E7D",
+    "#784B12",
+    "#647A8A"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#193C50",
+  "tableAccent": "#11696A",
+  "good": "#11696A",
+  "neutral": "#C88A2E",
+  "bad": "#9F4428",
+  "maximum": "#9F4428",
+  "center": "#C88A2E",
+  "minimum": "#E2F0EC",
+  "textClasses": {
+    "callout": {
+      "fontSize": 22,
+      "fontFace": "Arial",
+      "color": "#193C50"
+    },
+    "title": {
+      "fontSize": 12,
+      "fontFace": "Arial",
+      "color": "#193C50"
+    },
+    "header": {
+      "fontSize": 10,
+      "fontFace": "Arial",
+      "color": "#193C50"
+    },
+    "label": {
+      "fontSize": 9,
+      "fontFace": "Arial",
+      "color": "#334E5E"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "color": { "solid": { "color": "#FFFFFF" } },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": { "solid": { "color": "#DCE4EA" } },
+            "radius": 4
+          }
+        ],
+        "dropShadow": [
+          {
+            "show": false
+          }
+        ]
+      }
+    },
+    "actionButton": {
+      "*": {
+        "visualHeader": [
+          {
+            "show": false
+          }
+        ],
+        "outline": [
+          {
+            "show": true
+          },
+          {
+            "$id": "default",
+            "lineColor": { "solid": { "color": "#D4A359" } },
+            "weight": 1
+          },
+          {
+            "$id": "hover",
+            "lineColor": { "solid": { "color": "#784B12" } },
+            "weight": 1.5
+          },
+          {
+            "$id": "disabled",
+            "lineColor": { "solid": { "color": "#D0DBE2" } },
+            "weight": 1
+          }
+        ],
+        "fill": [
+          {
+            "show": true
+          },
+          {
+            "$id": "default",
+            "fillColor": { "solid": { "color": "#FFF1D5" } },
+            "transparency": 0
+          },
+          {
+            "$id": "hover",
+            "fillColor": { "solid": { "color": "#FDE0A8" } },
+            "transparency": 0
+          },
+          {
+            "$id": "selected",
+            "fillColor": { "solid": { "color": "#F7CD7A" } },
+            "transparency": 0
+          },
+          {
+            "$id": "disabled",
+            "fillColor": { "solid": { "color": "#EDF2F5" } },
+            "transparency": 0
+          }
+        ],
+        "text": [
+          {
+            "$id": "default",
+            "fontColor": { "solid": { "color": "#784B12" } },
+            "fontFamily": "Arial",
+            "fontSize": 10
+          },
+          {
+            "$id": "hover",
+            "fontColor": { "solid": { "color": "#4A2D08" } },
+            "bold": true
+          },
+          {
+            "$id": "disabled",
+            "fontColor": { "solid": { "color": "#8A99A4" } }
+          }
+        ]
+      }
+    },
+    "textbox": {
+      "*": {
+        "border": [
+          {
+            "show": false
+          }
+        ],
+        "visualHeader": [
+          {
+            "show": false
+          }
+        ]
+      }
+    }
+  }
+}

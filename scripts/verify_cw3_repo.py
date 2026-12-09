@@ -223,6 +223,99 @@ def extract_textbox_text(single_visual: dict) -> str:
     return "\n".join(chunks).strip()
 
 
+def load_layout_sections(zf: zipfile.ZipFile) -> list[dict]:
+    """Read legacy sections or normalize PBIR page/visual files as in M3's d95d82c reader."""
+    names = set(zf.namelist())
+    if "Report/Layout" in names:
+        return json.loads(zf.read("Report/Layout").decode("utf-16-le")).get("sections", [])
+
+    page_paths = sorted(name for name in names if re.fullmatch(r"Report/definition/pages/[^/]+/page\.json", name))
+    if not page_paths:
+        raise ValueError("Missing Report/Layout or Report/definition pages inside .pbix archive.")
+    metadata = "Report/definition/pages/pages.json"
+    if metadata in names:
+        order = json.loads(zf.read(metadata)).get("pageOrder", [])
+        ordered_paths = [f"Report/definition/pages/{page_id}/page.json" for page_id in order]
+        page_paths = list(dict.fromkeys(ordered_paths + page_paths))
+
+    sections = []
+    for page_path in page_paths:
+        page = json.loads(zf.read(page_path))
+        visual_prefix = page_path.removesuffix("page.json") + "visuals/"
+        containers = []
+        for name in sorted(n for n in names if n.startswith(visual_prefix) and n.endswith("/visual.json")):
+            item = json.loads(zf.read(name))
+            containers.append({
+                "config": json.dumps({"singleVisual": item.get("visual") or {}}),
+                "filters": json.dumps((item.get("filterConfig") or {}).get("filters") or []),
+            })
+        sections.append({
+            "displayName": page["displayName"],
+            "filters": json.dumps((page.get("filterConfig") or {}).get("filters") or []),
+            "visualContainers": containers,
+        })
+    return sections
+
+
+def required_conditions(condition: dict) -> Iterable[dict]:
+    """Yield required predicates, without mistaking an OR branch for a filter."""
+    if "And" in condition:
+        yield from required_conditions(condition["And"]["Left"])
+        yield from required_conditions(condition["And"]["Right"])
+    else:
+        yield condition
+
+
+def saved_filter_terms(raw_filters: str) -> Iterable[tuple[dict, dict]]:
+    for spec in json.loads(raw_filters or "[]") or []:
+        definition = spec.get("filter") or {}
+        sources = {ref["Name"]: ref.get("Entity") for ref in definition.get("From", [])}
+        for clause in definition.get("Where", []):
+            for condition in required_conditions(clause["Condition"]):
+                yield condition, sources
+
+
+def transaction_field(expr: dict, kind: str, name: str, sources: dict) -> bool:
+    field = expr.get(kind, {})
+    ref = field.get("Expression", {}).get("SourceRef", {})
+    return field.get("Property") == name and ref.get("Entity", sources.get(ref.get("Source"))) == "TRANSACTIONS"
+
+
+def has_scatter_threshold(raw_filters: str) -> bool:
+    """Recognize the actual >= 100 predicate in the saved Power BI query."""
+    for condition, sources in saved_filter_terms(raw_filters):
+        comp = condition.get("Comparison", {})
+        # ComparisonKind 2 is >=; 4 is <= with the operands reversed.
+        operands = {2: ("Left", "Right"), 4: ("Right", "Left")}.get(comp.get("ComparisonKind"))
+        if operands:
+            measure, limit = (comp.get(key, {}) for key in operands)
+            literal = limit.get("Literal", {}).get("Value", "")
+            if transaction_field(measure, "Measure", "ScatterNumberTransactions", sources) and re.fullmatch(
+                r"100(?:\.0+)?[dDlLmM]?", literal
+            ):
+                return True
+    return False
+
+
+def has_usa_page_filter(raw_filters: str) -> bool:
+    """Recognize COUNTRY IN ('USA') or exact equality, scoped to one predicate."""
+    usa = {"Literal": {"Value": "'USA'"}}
+    for condition, sources in saved_filter_terms(raw_filters):
+        membership = condition.get("In", {})
+        fields = membership.get("Expressions", [])
+        if len(fields) == 1 and membership.get("Values") == [[usa]]:
+            if transaction_field(fields[0], "Column", "COUNTRY", sources):
+                return True
+        comp = condition.get("Comparison", {})
+        if comp.get("ComparisonKind") == 0:
+            left, right = comp.get("Left", {}), comp.get("Right", {})
+            if right == usa and transaction_field(left, "Column", "COUNTRY", sources):
+                return True
+            if left == usa and transaction_field(right, "Column", "COUNTRY", sources):
+                return True
+    return False
+
+
 def inspect_pbix_file(pbix_path: Path, repo_root: Path) -> list[CheckResult]:
     """Run CW3 static Power BI layout, no-map, filter, and <=600 word checks on a .pbix file."""
     rel = pbix_path.relative_to(repo_root).as_posix() if pbix_path.is_relative_to(repo_root) else str(pbix_path)
@@ -237,24 +330,28 @@ def inspect_pbix_file(pbix_path: Path, repo_root: Path) -> list[CheckResult]:
 
     try:
         with zipfile.ZipFile(pbix_path) as zf:
-            if "Report/Layout" not in zf.namelist():
-                return results + [CheckResult(f"pbix_layout:{rel}", "FAIL", "Missing Report/Layout inside .pbix archive.")]
-            layout = json.loads(zf.read("Report/Layout").decode("utf-16-le"))
+            sections = load_layout_sections(zf)
+        return results + check_layout_sections(sections, rel, is_starter)
     except Exception as exc:
-        return results + [CheckResult(f"pbix_layout:{rel}", "FAIL", f"Failed to parse .pbix Report/Layout: {exc}")]
+        return results + [CheckResult(f"pbix_layout:{rel}", "FAIL", f"Failed to parse .pbix layout: {exc}")]
 
-    sections = layout.get("sections", [])
+
+def check_layout_sections(sections: list[dict], rel: str, is_starter: bool) -> list[CheckResult]:
+    """Apply the same coursework constraints to either layout format."""
+    results: list[CheckResult] = []
     map_visuals: list[str] = []
-    p6_scatter_found = False
-    p6_scatter_filter_ok = False
+    has_p6_page = False
+    p6_scatter_checks: list[bool] = []
     usa_filter_pages: list[str] = []
     word_violations: list[str] = []
     word_summaries: list[str] = []
+    p7_counts: list[int] = []
 
     for section in sections:
         page_name = section.get("displayName", "<unnamed>")
-        page_filters_raw = section.get("filters") or "[]"
-        if "COUNTRY" in page_filters_raw and "USA" in page_filters_raw:
+        if "Problem 6" in page_name:
+            has_p6_page = True
+        if has_usa_page_filter(section.get("filters", "")):
             usa_filter_pages.append(page_name)
 
         page_text_chunks: list[str] = []
@@ -266,10 +363,7 @@ def inspect_pbix_file(pbix_path: Path, repo_root: Path) -> list[CheckResult]:
                 map_visuals.append(f"{page_name}:{vtype}")
 
             if "Problem 6" in page_name and vtype == "scatterChart":
-                p6_scatter_found = True
-                vc_filters = vc.get("filters") or ""
-                if "ScatterNumberTransactions" in vc_filters and "100" in vc_filters:
-                    p6_scatter_filter_ok = True
+                p6_scatter_checks.append(has_scatter_threshold(vc.get("filters", "")))
 
             if vtype == "textbox":
                 txt = extract_textbox_text(sv)
@@ -280,8 +374,16 @@ def inspect_pbix_file(pbix_path: Path, repo_root: Path) -> list[CheckResult]:
             combined = "\n".join(page_text_chunks)
             wc = count_english_words(combined)
             word_summaries.append(f"{page_name}={wc}w")
-            if wc > 600:
+            if "Problem 7" in page_name:
+                p7_counts.append(wc)
+            elif wc > 600:
                 word_violations.append(f"{page_name} has {wc} words (> 600 limit)")
+
+    if p7_counts:
+        total = sum(p7_counts)
+        word_summaries.append(f"Problem 7 combined={total}w")
+        if total > 600:
+            word_violations.append(f"Problem 7 combined has {total} words (> 600 limit)")
 
     if map_visuals:
         results.append(
@@ -290,8 +392,8 @@ def inspect_pbix_file(pbix_path: Path, repo_root: Path) -> list[CheckResult]:
     else:
         results.append(CheckResult(f"pbix_no_maps:{rel}", "PASS", f"0 map visuals across {len(sections)} page(s)."))
 
-    if p6_scatter_found:
-        if p6_scatter_filter_ok:
+    if has_p6_page:
+        if p6_scatter_checks and all(p6_scatter_checks):
             results.append(
                 CheckResult(
                     f"pbix_p6_scatter_filter:{rel}",
@@ -304,7 +406,7 @@ def inspect_pbix_file(pbix_path: Path, repo_root: Path) -> list[CheckResult]:
                 CheckResult(
                     f"pbix_p6_scatter_filter:{rel}",
                     "FAIL",
-                    "Problem 6 scatterChart is missing ScatterNumberTransactions >= 100 filter.",
+                    "Problem 6 is missing its scatterChart or a scatterChart lacks ScatterNumberTransactions >= 100.",
                 )
             )
 

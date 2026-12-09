@@ -1,0 +1,108 @@
+[
+  {
+    "file": "GroupNo_dataanalytics_R2_ButtonsFixed.pbix",
+    "sha256": "eb8aafaf8bf82b0b08f854ee422e02bb2cd6d107d8d59e0bb1d88ec7f8cec86a",
+    "pages": 10,
+    "data_model_identical": true,
+    "baseline_pages_0_9_changed_files": 13,
+    "baseline_data_visual_semantic_changes": 0,
+    "maps": 0,
+    "overlaps": 0,
+    "out_of_bounds": 0,
+    "buttons_total": 13,
+    "buttons_fully_repaired": 13,
+    "p6_words": 245,
+    "p7_and_review_words": 582,
+    "new_pages_words": {},
+    "status": "PASS",
+    "issues": []
+  },
+  {
+    "file": "GroupNo_dataanalytics_R5_BaselineSafe_Innovations.pbix",
+    "sha256": "5e18f55e4fdda34f4deb857bf03fc651e921093abf99d1b1a8c5d0b0cee66236",
+    "pages": 12,
+    "data_model_identical": true,
+    "baseline_pages_0_9_changed_files": 0,
+    "baseline_data_visual_semantic_changes": 0,
+    "maps": 0,
+    "overlaps": 0,
+    "out_of_bounds": 0,
+    "buttons_total": 18,
+    "buttons_fully_repaired": 6,
+    "p6_words": 245,
+    "p7_and_review_words": 582,
+    "new_pages_words": {
+      "Tax & cutoff audit": 15,
+      "FY19 pace & vendor": 17
+    },
+    "status": "PASS",
+    "issues": []
+  },
+  {
+    "file": "GroupNo_dataanalytics_Combined_R2_R5_Candidate.pbix",
+    "sha256": "f688aa45bb4fec3884d09c3307e4c9b33b73d6babdf247d7e9c51392f4ef7f5e",
+    "pages": 12,
+    "data_model_identical": true,
+    "baseline_pages_0_9_changed_files": 14,
+    "baseline_data_visual_semantic_changes": 0,
+    "maps": 0,
+    "overlaps": 0,
+    "out_of_bounds": 0,
+    "buttons_total": 20,
+    "buttons_fully_repaired": 20,
+    "p6_words": 245,
+    "p7_and_review_words": 582,
+    "new_pages_words": {
+      "Tax & cutoff audit": 15,
+      "FY19 pace & vendor": 17
+    },
+    "status": "PASS",
+    "issues": []
+  },
+  {
+    "file": "GroupNo_dataanalytics_Executive_Portal_Candidate.pbix",
+    "sha256": "174bd290d8975252a5c018c9802c8ba4a7b184d21fc9b20917d6d3133fdee717",
+    "pages": 13,
+    "data_model_identical": true,
+    "baseline_pages_0_9_changed_files": 83,
+    "baseline_data_visual_semantic_changes": 0,
+    "maps": 0,
+    "overlaps": 0,
+    "out_of_bounds": 0,
+    "buttons_total": 43,
+    "buttons_fully_repaired": 43,
+    "p6_words": 258,
+    "p7_and_review_words": 582,
+    "new_pages_words": {
+      "Home · Navigation": 331,
+      "Tax & cutoff audit": 14,
+      "FY19 pace & vendor": 14
+    },
+    "status": "PASS",
+    "issues": [],
+    "executive_portal_checks": {
+      "active_page": "Home · Navigation",
+      "page_order": [
+        "Home · Navigation",
+        "Problem 1",
+        "Problem 2",
+        "Problem 3",
+        "Problem 4",
+        "Problem 5",
+        "Problem 6 Analysis",
+        "Problem 7 Dashboard 1",
+        "Problem 7 Dashboard 2",
+        "Tax & cutoff audit",
+        "FY19 pace & vendor",
+        "Review queue",
+        "Case evidence"
+      ],
+      "home_links_covered": 11,
+      "pages_with_home_return": 12,
+      "p7d1_slider_h": 100,
+      "p7d1_merchant_h": 198,
+      "p7d1_city_col_w": 138.0,
+      "p7d2_credit_labels": true
+    }
+  }
+]
