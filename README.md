@@ -26,6 +26,8 @@
 
 ## 当前进度
 
+2026 年 12 月 9 日的 [Power BI 完善版](workspaces/Codex/Executive_Portal_Final/GroupNo_dataanalytics.pbix) 保留模板原工作簿路径，已在本机核对刷新、年终审计和事中监测。逐项结果见[压力测试与最终改动报告](workspaces/Codex/Executive_Portal_Final/Stress_Test_Report.md)。
+
 GitHub 已有 `main`、八条成员分支和两条辅助分支。[M1 基线与桌面证据](https://github.com/ccbin0910-rgb/BUSI2111-AIS_CW_3/blob/94081a527e810a0236cf5873dcca6a48bc20de00/workspaces/R1_Baseline/Model_Baseline_Freeze.md)（`role/M1@94081a5`，`PARTIAL`）已交付数据导出与桌面查询。M2 的正式对账、M6 的 P7 钻取实测、M8 的跨机签收及 D4、D5 仍待完成。
 
 ## 文件导航

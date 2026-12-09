@@ -1,0 +1,276 @@
+{
+  "tested_on": "2026-12-09, Asia/Shanghai",
+  "platform": "Windows / Microsoft Power BI Desktop 2.160.1233.0",
+  "published_file": "GroupNo_dataanalytics.pbix",
+  "source_reference": {
+    "branch_commit": "5cd9d175d64bfac9d353dbe780d9c50d948a38b3",
+    "starter_pbix_sha256": "6b228bb0060bf57709c0b79d0822f531dcb376de975273caf681e3dfb65ddc26",
+    "canonical_order": "ascending TRANSACTION NUMBER (T#) as model text",
+    "canonical_fields": [
+      "AMOUNT",
+      "CATEGORY",
+      "COUNTRY",
+      "DATE",
+      "EMPID",
+      "MERCHANT",
+      "TAX",
+      "TRANSACTION NUMBER (T#)",
+      "ZIP",
+      "CITY",
+      "STATE"
+    ]
+  },
+  "package_and_model": {
+    "zip_members": 175,
+    "changed_members": 25,
+    "changed_visual_definitions": 23,
+    "pages": 13,
+    "unchanged_pages": 10,
+    "changed_page_names": [
+      "Home · Navigation",
+      "Tax & cutoff audit",
+      "Fiscal pace & vendor"
+    ],
+    "visuals": 149,
+    "visual_positions_styles_types_checked": 149,
+    "buttons": {
+      "PageNavigation": 39,
+      "Drillthrough": 1,
+      "Back": 3
+    },
+    "unchanged_static_resources": [
+      "Report/StaticResources/SharedResources/BaseThemes/CY18SU07.json"
+    ],
+    "changed_parts": [
+      "DataModel",
+      "Report/definition/pages/ReportSectiona1b2c3d4e5f600000000/visuals/720bbb2a2ccd3eee7958/visual.json",
+      "Report/definition/pages/ReportSectiona1b2c3d4e5f600000000/visuals/141bff336e820bdad287/visual.json",
+      "Report/definition/pages/ReportSectiona1b2c3d4e5f600000000/visuals/50b34e37a9ee205a47ba/visual.json",
+      "Report/definition/pages/ReportSectiona1b2c3d4e5f600000000/visuals/0b51954a4589289503c5/visual.json",
+      "Report/definition/pages/ReportSectiona1b2c3d4e5f600000000/visuals/9f9e9ad3f81c407ce0a0/visual.json",
+      "Report/definition/pages/ReportSectiona1b2c3d4e5f600000010/visuals/fa62fede21aad82edcb2/visual.json",
+      "Report/definition/pages/ReportSectiona1b2c3d4e5f600000010/visuals/516aff3d9a32136e64a7/visual.json",
+      "Report/definition/pages/ReportSectiona1b2c3d4e5f600000010/visuals/961140c911be888fd782/visual.json",
+      "Report/definition/pages/ReportSectiona1b2c3d4e5f600000010/visuals/9ce65cdcb0ec80050e9d/visual.json",
+      "Report/definition/pages/ReportSectiona1b2c3d4e5f600000010/visuals/c81da876f105c4f94ec3/visual.json",
+      "Report/definition/pages/ReportSectiona1b2c3d4e5f600000010/visuals/a5e92a28b55262d910b5/visual.json",
+      "Report/definition/pages/ReportSectiona1b2c3d4e5f600000010/visuals/e9b08dc5b8f93b965b94/visual.json",
+      "Report/definition/pages/ReportSectiona1b2c3d4e5f600000010/visuals/ae76ed0019e6a55a3956/visual.json",
+      "Report/definition/pages/ReportSectiona1b2c3d4e5f600000010/visuals/d4f5062fad68bf445199/visual.json",
+      "Report/definition/pages/ReportSectiona1b2c3d4e5f600000010/visuals/427fb7deea6d09baea1b/visual.json",
+      "Report/definition/pages/ReportSectiona1b2c3d4e5f600000011/page.json",
+      "Report/definition/pages/ReportSectiona1b2c3d4e5f600000011/visuals/edbfa5657b67ddd4688f/visual.json",
+      "Report/definition/pages/ReportSectiona1b2c3d4e5f600000011/visuals/90df100d242026ae5499/visual.json",
+      "Report/definition/pages/ReportSectiona1b2c3d4e5f600000011/visuals/92e99492c7d9fff5d56a/visual.json",
+      "Report/definition/pages/ReportSectiona1b2c3d4e5f600000011/visuals/d6f23bb7b759eed0efa2/visual.json",
+      "Report/definition/pages/ReportSectiona1b2c3d4e5f600000011/visuals/6573495f9ba720982a8c/visual.json",
+      "Report/definition/pages/ReportSectiona1b2c3d4e5f600000011/visuals/6591a6379f36407e7b2d/visual.json",
+      "Report/definition/pages/ReportSectiona1b2c3d4e5f600000011/visuals/d64a1aadc7ccd846236f/visual.json",
+      "Report/definition/pages/ReportSectiona1b2c3d4e5f600000011/visuals/6cb7dca73c8c110487cd/visual.json"
+    ],
+    "original_measures_unchanged": 50,
+    "added_measures": 14,
+    "original_fact_columns_unchanged": 15,
+    "added_fact_columns": [
+      "Posting FY end year"
+    ],
+    "model_tables": 6,
+    "original_named_expressions_unchanged": true,
+    "original_excel_path_exact_and_unique": true,
+    "release_has_extra_workbook_parameter": false,
+    "source_rows": 49008,
+    "source_fields": 11,
+    "canonical_rows_sha256": "ce5c3d53ab251103dd61e8dbdb139b310f19251e1b1cf2fb0a18bf2a5ff1c996",
+    "candidate_sha256": "174bd290d8975252a5c018c9802c8ba4a7b184d21fc9b20917d6d3133fdee717",
+    "release_sha256": "717fe7fa09971eace0eef3bf36050838e4c348117e4b5fb6e9d9533f8b8892d9",
+    "base_bytes": 2399191,
+    "release_bytes": 3918259
+  },
+  "refresh_from_desktop_ribbon": {
+    "tag": "after_visible_home_refresh",
+    "recorded_utc": "2026-12-09T12:42:45.4369477Z",
+    "partition": "TRANSACTIONS-95a01f8e-9ec1-4203-bcd1-cf2c637e6f58",
+    "refreshed_time": "2026-12-09T12:39:49.3000000",
+    "state": "Ready"
+  },
+  "subsequent_native_full_refreshes": [
+    {
+      "round": 1,
+      "start_utc": "2026-12-09T12:46:25.0532029Z",
+      "elapsed_seconds": 1.868,
+      "partition_before": "2026-12-09T12:39:49.3000000",
+      "partition_after": "2026-12-09T12:46:26.5333330",
+      "state": "Ready"
+    },
+    {
+      "round": 2,
+      "start_utc": "2026-12-09T12:46:26.9309578Z",
+      "elapsed_seconds": 2.18,
+      "partition_before": "2026-12-09T12:46:26.5333330",
+      "partition_after": "2026-12-09T12:46:28.7566670",
+      "state": "Ready"
+    },
+    {
+      "round": 3,
+      "start_utc": "2026-12-09T12:46:29.1115242Z",
+      "elapsed_seconds": 2.182,
+      "partition_before": "2026-12-09T12:46:28.7566670",
+      "partition_after": "2026-12-09T12:46:30.9533330",
+      "state": "Ready"
+    }
+  ],
+  "source_fixture_scope": "The published literal path was absent on the local PC. Only in the disposable model was this one literal redirected to an isolated directory mirroring the original folder tree. The remainder of the query was identical; the release file was never altered by this test.",
+  "source_and_fiscal_fixture_tests": [
+    {
+      "case": "Published query: original path absent on this PC",
+      "expected": [
+        49008,
+        687630363,
+        3028484
+      ],
+      "actual": [
+        49008,
+        687630363.0,
+        3028484.0
+      ],
+      "status": "PASS"
+    },
+    {
+      "case": "Mirrored template path: existing Excel beats the embedded data",
+      "expected": [
+        49014,
+        688180313,
+        3037134
+      ],
+      "actual": [
+        49014,
+        688180313.0,
+        3037134.0
+      ],
+      "status": "PASS"
+    },
+    {
+      "case": "July posting rolls fiscal year forward",
+      "expected": [
+        20190701,
+        20190701,
+        416667,
+        469950,
+        1
+      ],
+      "actual": [
+        20190701,
+        20190701,
+        416667.0,
+        469950.0,
+        1
+      ],
+      "status": "PASS"
+    },
+    {
+      "case": "Previous fiscal year ends in June",
+      "expected": [
+        5000000,
+        20190630
+      ],
+      "actual": [
+        5000000.0,
+        20190630
+      ],
+      "status": "PASS"
+    },
+    {
+      "case": "New merchant alias, negative posting and ZIP text",
+      "expected": [
+        6,
+        549950,
+        "00123",
+        "Amazon · all posting dates · 1 statement names in selection"
+      ],
+      "actual": [
+        6,
+        549950.0,
+        "00123",
+        "Amazon · all posting dates · 1 statement names in selection"
+      ],
+      "status": "PASS"
+    },
+    {
+      "case": "New same-day group in the selected fiscal year",
+      "expected": [
+        "Same-day groups · FY ending 2020 · 1 in selection · at least 4 positive postings totalling over $2,500",
+        469950
+      ],
+      "actual": [
+        "Same-day groups · FY ending 2020 · 1 in selection · at least 4 positive postings totalling over $2,500",
+        469950.0
+      ],
+      "status": "PASS"
+    },
+    {
+      "case": "Existing Excel edited in place: the next refresh reads the new contents",
+      "expected": [
+        1,
+        12345,
+        678
+      ],
+      "actual": [
+        1,
+        12345.0,
+        678.0
+      ],
+      "status": "PASS"
+    },
+    {
+      "case": "Existing workbook with wrong sheet: no silent fallback",
+      "expected": "refresh raises workbook error",
+      "actual": "refresh raises workbook error",
+      "diagnostic": "Failed to save modifications to the server. Error returned: 'OLE DB 或 ODBC 错误 : [Expression.Error] 该键与表中的任何行均不匹配。。 出现异常。",
+      "status": "PASS"
+    },
+    {
+      "case": "Existing damaged workbook: no silent fallback",
+      "expected": "refresh raises workbook error",
+      "actual": "refresh raises workbook error",
+      "diagnostic": "Failed to save modifications to the server. Error returned: 'OLE DB 或 ODBC 错误 : [DataFormat.Error] 外部表不是预期的格式。。 出现异常。",
+      "status": "PASS"
+    },
+    {
+      "case": "Mirrored file removed: embedded baseline restored",
+      "expected": [
+        49008,
+        687630363,
+        3028484
+      ],
+      "actual": [
+        49008,
+        687630363.0,
+        3028484.0
+      ],
+      "status": "PASS"
+    }
+  ],
+  "pressure": {
+    "cases": 36,
+    "rounds_per_connection": 3,
+    "connections": 4,
+    "peak_simultaneous_query_intervals": 4,
+    "queries": 432,
+    "failures": 0,
+    "timeouts": 0,
+    "timeout_seconds": 20,
+    "per_query_ms": {
+      "median": 4.508,
+      "p95": 21.587,
+      "max": 55.453
+    },
+    "by_connection": {
+      "1": 108,
+      "3": 108,
+      "2": 108,
+      "4": 108
+    },
+    "first_start_utc": "2026-12-09T12:44:56.7535821Z",
+    "last_end_utc": "2026-12-09T12:44:57.6383720Z"
+  }
+}

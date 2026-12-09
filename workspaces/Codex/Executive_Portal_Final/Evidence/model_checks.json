@@ -1,0 +1,309 @@
+[
+  {
+    "name": "home_baseline",
+    "dax": "EVALUATE ROW(\"v1\", [ScatterNumberTransactions], \"v2\", ROUND(([Scattersumamount])*100,0), \"v3\", [Total Cardholders], \"v4\", ROUND((SUM('TRANSACTIONS'[TAX]))*100,0))",
+    "expected": [
+      49008,
+      687630363,
+      464,
+      3028484
+    ]
+  },
+  {
+    "name": "il_signed",
+    "dax": "EVALUATE CALCULATETABLE(ROW(\"v1\", [ScatterNumberTransactions], \"v2\", ROUND((SUM('TRANSACTIONS'[TAX]))*100,0)), 'TRANSACTIONS'[STATE]=\"IL\")",
+    "expected": [
+      24773,
+      1817609
+    ]
+  },
+  {
+    "name": "il_positive_tax",
+    "dax": "EVALUATE CALCULATETABLE(ROW(\"v1\", [ScatterNumberTransactions], \"v2\", ROUND((SUM('TRANSACTIONS'[TAX]))*100,0)), 'TRANSACTIONS'[STATE]=\"IL\", 'TRANSACTIONS'[TAX]>0)",
+    "expected": [
+      5111,
+      1845580
+    ]
+  },
+  {
+    "name": "az_tax_over_100",
+    "dax": "EVALUATE CALCULATETABLE(ROW(\"v1\", [ScatterNumberTransactions], \"v2\", ROUND(([Scattersumamount])*100,0), \"v3\", ROUND((SUM('TRANSACTIONS'[TAX]))*100,0)), 'TRANSACTIONS'[STATE]=\"AZ\", 'TRANSACTIONS'[TAX]>100)",
+    "expected": [
+      28,
+      969534,
+      670220
+    ]
+  },
+  {
+    "name": "july_2_postings",
+    "dax": "EVALUATE CALCULATETABLE(ROW(\"v1\", [ScatterNumberTransactions], \"v2\", ROUND(([Scattersumamount])*100,0)), 'TRANSACTIONS'[DATE]=DATE(2018,7,2))",
+    "expected": [
+      149,
+      2344638
+    ]
+  },
+  {
+    "name": "il_july_2_positive_tax",
+    "dax": "EVALUATE CALCULATETABLE(ROW(\"v1\", [ScatterNumberTransactions], \"v2\", ROUND(([Scattersumamount])*100,0)), 'TRANSACTIONS'[DATE]=DATE(2018,7,2), 'TRANSACTIONS'[STATE]=\"IL\", 'TRANSACTIONS'[TAX]>0)",
+    "expected": [
+      14,
+      43051
+    ]
+  },
+  {
+    "name": "weekend_without_rows",
+    "dax": "EVALUATE CALCULATETABLE(ROW(\"v1\", ISBLANK([Scattersumamount]), \"v2\", COALESCE(COUNTROWS(TRANSACTIONS),0)), 'TRANSACTIONS'[DATE]>=DATE(2018,6,30) && 'TRANSACTIONS'[DATE]<=DATE(2018,7,1))",
+    "expected": [
+      true,
+      0
+    ]
+  },
+  {
+    "name": "fy19_five_months",
+    "dax": "EVALUATE CALCULATETABLE(ROW(\"v1\", [ScatterNumberTransactions], \"v2\", ROUND(([Scattersumamount])*100,0), \"v3\", [Total Cardholders]), 'TRANSACTIONS'[DATE] >= DATE(2018,7,1) && 'TRANSACTIONS'[DATE] <= DATE(2018,11,30))",
+    "expected": [
+      11828,
+      162934734,
+      334
+    ]
+  },
+  {
+    "name": "pace_by_employee",
+    "dax": "EVALUATE\nVAR emps = CALCULATETABLE(ADDCOLUMNS(VALUES('TRANSACTIONS'[EMPID]), \"@net\", [Scattersumamount]), 'TRANSACTIONS'[DATE] >= DATE(2018,7,1) && 'TRANSACTIONS'[DATE] <= DATE(2018,11,30))\nVAR alerts = FILTER(emps, [@net] >= 20833.33)\nRETURN ROW(\"v1\", COUNTROWS(alerts), \"v2\", COUNTROWS(FILTER(alerts, [@net]>50000)), \"v3\", ROUND((SUMX(alerts, [@net]))*100,0))",
+    "expected": [
+      8,
+      2,
+      33227760
+    ]
+  },
+  {
+    "name": "amazon_21_months",
+    "dax": "EVALUATE CALCULATETABLE(ROW(\"v1\", [ScatterNumberTransactions], \"v2\", ROUND(([Scattersumamount])*100,0)), FILTER(ALL('TRANSACTIONS'[MERCHANT]), CONTAINSSTRING('TRANSACTIONS'[MERCHANT],\"AMAZON\") || CONTAINSSTRING('TRANSACTIONS'[MERCHANT],\"AMZN\")))",
+    "expected": [
+      3864,
+      27951429
+    ]
+  },
+  {
+    "name": "amazon_5_months",
+    "dax": "EVALUATE CALCULATETABLE(ROW(\"v1\", [ScatterNumberTransactions], \"v2\", ROUND(([Scattersumamount])*100,0)), FILTER(ALL('TRANSACTIONS'[MERCHANT]), CONTAINSSTRING('TRANSACTIONS'[MERCHANT],\"AMAZON\") || CONTAINSSTRING('TRANSACTIONS'[MERCHANT],\"AMZN\")), 'TRANSACTIONS'[DATE] >= DATE(2018,7,1) && 'TRANSACTIONS'[DATE] <= DATE(2018,11,30))",
+    "expected": [
+      1031,
+      6692348
+    ]
+  },
+  {
+    "name": "amazon_fy_employee190",
+    "dax": "EVALUATE CALCULATETABLE(ROW(\"v1\", [ScatterNumberTransactions], \"v2\", ROUND(([Scattersumamount])*100,0)), FILTER(ALL('TRANSACTIONS'[MERCHANT]), CONTAINSSTRING('TRANSACTIONS'[MERCHANT],\"AMAZON\") || CONTAINSSTRING('TRANSACTIONS'[MERCHANT],\"AMZN\")), 'TRANSACTIONS'[DATE] >= DATE(2018,7,1) && 'TRANSACTIONS'[DATE] <= DATE(2018,11,30), 'TRANSACTIONS'[EMPID]=\"190\")",
+    "expected": [
+      13,
+      34115
+    ]
+  },
+  {
+    "name": "batch_21_months",
+    "dax": "EVALUATE\nVAR groupedRows = CALCULATETABLE(SUMMARIZECOLUMNS('TRANSACTIONS'[DATE], 'TRANSACTIONS'[EMPID], 'TRANSACTIONS'[MERCHANT], \"@n\", [ScatterNumberTransactions], \"@net\", [Scattersumamount]), 'TRANSACTIONS'[AMOUNT]>0)\nVAR batches = FILTER(groupedRows, [@n]>=4 && [@net]>2500)\nRETURN ROW(\"v1\", COUNTROWS(batches), \"v2\", ROUND((SUMX(batches, [@net]))*100,0))",
+    "expected": [
+      79,
+      46053575
+    ]
+  },
+  {
+    "name": "batch_5_months",
+    "dax": "EVALUATE\nVAR groupedRows = CALCULATETABLE(SUMMARIZECOLUMNS('TRANSACTIONS'[DATE], 'TRANSACTIONS'[EMPID], 'TRANSACTIONS'[MERCHANT], \"@n\", [ScatterNumberTransactions], \"@net\", [Scattersumamount]), 'TRANSACTIONS'[AMOUNT]>0, 'TRANSACTIONS'[DATE] >= DATE(2018,7,1) && 'TRANSACTIONS'[DATE] <= DATE(2018,11,30))\nVAR batches = FILTER(groupedRows, [@n]>=4 && [@net]>2500)\nRETURN ROW(\"v1\", COUNTROWS(batches), \"v2\", ROUND((SUMX(batches, [@net]))*100,0))",
+    "expected": [
+      14,
+      5120160
+    ]
+  },
+  {
+    "name": "queue_threshold_500",
+    "dax": "EVALUATE CALCULATETABLE(ROW(\"v1\", [Charge count above], \"v2\", [Employees above], \"v3\", ROUND(([Charge USD above])*100,0)), 'Review threshold'[Value]=500)",
+    "expected": [
+      3181,
+      366,
+      326496331
+    ]
+  },
+  {
+    "name": "queue_threshold_2500",
+    "dax": "EVALUATE CALCULATETABLE(ROW(\"v1\", [Charge count above], \"v2\", [Employees above], \"v3\", ROUND(([Charge USD above])*100,0)), 'Review threshold'[Value]=2500)",
+    "expected": [
+      88,
+      53,
+      36983450
+    ]
+  },
+  {
+    "name": "queue_threshold_10000",
+    "dax": "EVALUATE CALCULATETABLE(ROW(\"v1\", [Charge count above], \"v2\", [Employees above], \"v3\", ROUND(([Charge USD above])*100,0)), 'Review threshold'[Value]=10000)",
+    "expected": [
+      3,
+      3,
+      4115000
+    ]
+  },
+  {
+    "name": "audit_signed_vs_positive_IL",
+    "dax": "EVALUATE CALCULATETABLE(ROW(\"v1\", ROUND(([Audit net tax USD])*100,0), \"v2\", ROUND(([Audit positive tax USD])*100,0), \"v3\", CONTAINSSTRING([Audit high-tax title],\"9 postings\")), TRANSACTIONS[STATE]=\"IL\")",
+    "expected": [
+      1817609,
+      1845580,
+      true
+    ]
+  },
+  {
+    "name": "audit_IL_full_cutoff",
+    "dax": "EVALUATE CALCULATETABLE(ROW(\"v1\", COUNTROWS(TRANSACTIONS), \"v2\", ROUND(([Audit posting net USD])*100,0)), TRANSACTIONS[STATE]=\"IL\", TRANSACTIONS[DATE]=DATE(2018,7,2))",
+    "expected": [
+      57,
+      765137
+    ]
+  },
+  {
+    "name": "audit_AZ_no_cutoff",
+    "dax": "EVALUATE CALCULATETABLE(ROW(\"v1\", ROUND(([Audit posting net USD])*100,0), \"v2\", ROUND(([Audit net tax USD])*100,0)), TRANSACTIONS[STATE]=\"AZ\", TRANSACTIONS[DATE]=DATE(2018,7,2))",
+    "expected": [
+      0,
+      0
+    ]
+  },
+  {
+    "name": "audit_high_tax_AZ",
+    "dax": "EVALUATE CALCULATETABLE(ROW(\"v1\", CONTAINSSTRING([Audit high-tax title],\"28 postings\")), TRANSACTIONS[STATE]=\"AZ\")",
+    "expected": [
+      true
+    ]
+  },
+  {
+    "name": "monitor_default_period",
+    "dax": "EVALUATE ROW(\"v1\", INT(FORMAT([Monitor as of],\"yyyymmdd\")), \"v2\", INT(FORMAT([Monitor FY beginning],\"yyyymmdd\")), \"v3\", ROUND(([Monitor FY net USD])*100,0), \"v4\", [Monitor FY holders], \"v5\", ROUND(([Monitor pace limit USD])*100,0))",
+    "expected": [
+      20181130,
+      20180701,
+      162934734,
+      334,
+      2083333
+    ]
+  },
+  {
+    "name": "monitor_pace_flags",
+    "dax": "EVALUATE VAR e=FILTER(ADDCOLUMNS(VALUES(TRANSACTIONS[EMPID]),\"@a\",[Monitor flagged FY net USD]),NOT ISBLANK([@a])) RETURN ROW(\"v1\", COUNTROWS(e), \"v2\", COUNTROWS(FILTER(e,[@a]>50000)), \"v3\", ROUND((SUMX(e,[@a]))*100,0))",
+    "expected": [
+      8,
+      2,
+      33227760
+    ]
+  },
+  {
+    "name": "monitor_global_labels",
+    "dax": "EVALUATE ROW(\"v1\", CONTAINSSTRING([Monitor Amazon title],\"506 statement names\"), \"v2\", CONTAINSSTRING([Monitor batch title],\"79 in selection\"), \"v3\", CONTAINSSTRING([Monitor vendor period],\"all posting dates\"))",
+    "expected": [
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "name": "monitor_FY19_labels",
+    "dax": "EVALUATE CALCULATETABLE(ROW(\"v1\", CONTAINSSTRING([Monitor Amazon title],\"499 statement names\"), \"v2\", CONTAINSSTRING([Monitor batch title],\"14 in selection\"), \"v3\", CONTAINSSTRING([Monitor vendor period],\"FY ending 2019\")), TRANSACTIONS[Posting FY end year]=2019)",
+    "expected": [
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "name": "monitor_FY19_vendor",
+    "dax": "EVALUATE CALCULATETABLE(ROW(\"v1\", COUNTROWS(TRANSACTIONS), \"v2\", ROUND(([Scattersumamount])*100,0)), TRANSACTIONS[Posting FY end year]=2019, FILTER(ALL(TRANSACTIONS[MERCHANT]), CONTAINSSTRING(TRANSACTIONS[MERCHANT],\"AMAZON\") || CONTAINSSTRING(TRANSACTIONS[MERCHANT],\"AMZN\")))",
+    "expected": [
+      1031,
+      6692348
+    ]
+  },
+  {
+    "name": "monitor_employee190_all",
+    "dax": "EVALUATE CALCULATETABLE(ROW(\"v1\", CONTAINSSTRING([Monitor Amazon title],\"13 statement names\"), \"v2\", CONTAINSSTRING([Monitor batch title],\"4 in selection\")), TRANSACTIONS[EMPID]=\"190\")",
+    "expected": [
+      true,
+      true
+    ]
+  },
+  {
+    "name": "monitor_employee190_fy",
+    "dax": "EVALUATE CALCULATETABLE(ROW(\"v1\", ROUND(([Monitor FY net USD])*100,0), \"v2\", [Monitor FY holders], \"v3\", CONTAINSSTRING([Monitor Amazon title],\"12 statement names\"), \"v4\", CONTAINSSTRING([Monitor batch title],\"1 in selection\")), TRANSACTIONS[Posting FY end year]=2019, TRANSACTIONS[EMPID]=\"190\")",
+    "expected": [
+      8063528,
+      1,
+      true,
+      true
+    ]
+  },
+  {
+    "name": "monitor_prior_fiscal_year",
+    "dax": "EVALUATE CALCULATETABLE(ROW(\"v1\", INT(FORMAT([Monitor as of],\"yyyymmdd\")), \"v2\", ROUND(([Monitor pace limit USD])*100,0), \"v3\", ROUND(([Monitor FY net USD])*100,0)), TRANSACTIONS[Posting FY end year]=2018)",
+    "expected": [
+      20180629,
+      5000000,
+      391341922
+    ]
+  },
+  {
+    "name": "P1_overview",
+    "dax": "EVALUATE ROW(\"v1\", [Total Transactions], \"v2\", ROUND(([Total Amount Spent])*100,0), \"v3\", ROUND(([Average Amount per Transaction])*100,0), \"v4\", [Total Cardholders])",
+    "expected": [
+      49008,
+      687630363,
+      14031,
+      464
+    ]
+  },
+  {
+    "name": "P2_hotels",
+    "dax": "EVALUATE CALCULATETABLE(ROW(\"v1\", [ScatterNumberTransactions], \"v2\", ROUND(([Scattersumamount])*100,0)), TRANSACTIONS[CATEGORY]=\"HOTELS/MOTELS/INNS/RESORT\")",
+    "expected": [
+      2166,
+      65147839
+    ]
+  },
+  {
+    "name": "P3_restaurants",
+    "dax": "EVALUATE CALCULATETABLE(ROW(\"v1\", [ScatterNumberTransactions], \"v2\", ROUND(([ScatterAverageAmount])*100,0)), TRANSACTIONS[CATEGORY]=\"EATING PLACES, RESTAURANTS\")",
+    "expected": [
+      5268,
+      8171
+    ]
+  },
+  {
+    "name": "P4_airline_refunds",
+    "dax": "EVALUATE VAR e=SUMMARIZECOLUMNS(TRANSACTIONS[EMPID],\"@n\",[Airline Return Transactions]) RETURN ROW(\"v1\", COUNTROWS(e), \"v2\", SUMX(e,[@n]), \"v3\", MAXX(e,[@n]))",
+    "expected": [
+      3,
+      29,
+      20
+    ]
+  },
+  {
+    "name": "P5_employee_cap",
+    "dax": "EVALUATE VAR e=SUMMARIZECOLUMNS(TRANSACTIONS[EMPID],\"@n\",[OVERSPENT]) RETURN ROW(\"v1\", COUNTROWS(e), \"v2\", ROUND((SUMX(e,[@n]))*100,0))",
+    "expected": [
+      10,
+      25700038
+    ]
+  },
+  {
+    "name": "P6_eligible_scatter_categories",
+    "dax": "EVALUATE VAR t=SUMMARIZECOLUMNS(TRANSACTIONS[CATEGORY],\"@n\",[ScatterNumberTransactions]) RETURN ROW(\"v1\", COUNTROWS(FILTER(t,[@n]>=100)))",
+    "expected": [
+      70
+    ]
+  },
+  {
+    "name": "P7_decline_top_five",
+    "dax": "EVALUATE ROW(\"v1\", ROUND(([P7 Change USD])*100,0), \"v2\", ROUND(([P7 Top five merchant net USD])*100,0))",
+    "expected": [
+      -14668031,
+      71424114
+    ]
+  }
+]
